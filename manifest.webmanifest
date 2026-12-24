@@ -1,12 +1,12 @@
 {
-  "name": "gomoku",
-  "short_name": "gomoku",
+  "name": "Gomoku",
+  "short_name": "Gomoku",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
   "icons": [
     {
       "src": "./icons/app-192.png",

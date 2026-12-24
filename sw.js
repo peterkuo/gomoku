@@ -2,9 +2,9 @@
 const prefix = 'webapp:' + self.registration.scope + ':';
 const installed = prefix + 'manual';
 const files = [
-  './', './index.html', './style.css', './app.js', './manifest.webmanifest',
-  './version.js', './locales.js', './site.js', './download.js', './versions.js', './offline.html', './LICENSE',
-  './icons/app-180.png', './icons/app-192.png', './icons/app-512.png'
+  './', './index.html', './style.css', './engine.js', './ai.js', './classics.js', './qr.js', './pvp.js', './app.js',
+  './manifest.webmanifest', './version.js', './locales.js', './site.js', './download.js', './versions.js',
+  './offline.html', './LICENSE', './icons/app-180.png', './icons/app-192.png', './icons/app-512.png'
 ];
 
 async function versionOf(response) {
