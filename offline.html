@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Gomoku — a calm, offline-ready 15x15 Five in a Row game with Free-style and Renju rules, VCF/PVS 6-level AI, move evaluation, and online P2P rooms.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gomoku">
+  <meta property="og:description" content="Gomoku — a calm, offline-ready 15x15 Five in a Row game with Free-style and Renju rules, VCF/PVS 6-level AI, move evaluation, and online P2P rooms.">
   <title>Gomoku</title>
   <meta name="robots" content="noindex">
   <style>
@@ -14,14 +17,18 @@
   --bg: #f4f1e8;
   --surface: #fbf9f3;
   --btn: #e7e2d5;
+  --btn-hover: #dfd9ca;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5f584e;
   --line: #d6cfc0;
   --accent: #38574a;
+  --accent-hover: #2f4b3f;
   --accent-ink: #ffffff;
   --danger: #a53d33;
-  --board-frame: #b5884a;
+  --radius: 12px;
+  --tap-min: 44px;
+  --board-frame: linear-gradient(145deg, #c29556, #a77a3f);
   --top-gap: 24px;
   background: var(--bg);
   color: var(--ink);
@@ -76,8 +83,8 @@ main {
 }
 
 .topbar button, .topbar select {
-  min-height: 36px;
-  padding: 4px 8px;
+  min-height: var(--tap-min);
+  padding: 4px 10px;
 }
 
 .title-group {
@@ -137,8 +144,8 @@ main {
 }
 
 button, select, input, #offline {
-  min-width: 36px;
-  min-height: 38px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   font: inherit;
   border: 0;
   border-radius: 10px;
@@ -152,26 +159,38 @@ button, select, input, #offline {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 90ms ease;
 }
 
 select {
   font-size: 0.86rem;
-  padding-inline: 7px;
+  padding-inline: 8px;
   min-width: 0;
-  max-width: 8.5rem;
+  max-width: 9rem;
 }
 
-#language { max-width: 7.4rem; }
-#levelSelect { max-width: 7.4rem; }
+#language { max-width: 8rem; }
+#levelSelect { max-width: 8.5rem; }
 
-#quickShareBtn {
-  min-width: 36px;
-  min-height: 36px;
+#quickShareBtn, #help {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
-button:active { background: var(--btn-active); }
+@media (hover: hover) {
+  button:hover:not(:disabled), #offline:hover { background: var(--btn-hover); }
+  .primary-btn:hover:not(:disabled) { background: var(--accent-hover); }
+  .action-bar button:hover:not(:disabled):not([aria-pressed="true"]),
+  .study-controls button:hover:not(:disabled):not([aria-pressed="true"]) {
+    border-color: var(--accent);
+    background: var(--bg);
+  }
+}
+
+button:active:not(:disabled), #offline:active { background: var(--btn-active); transform: scale(0.98); }
 button:disabled { opacity: 0.42; cursor: default; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -254,6 +273,14 @@ button:disabled { opacity: 0.42; cursor: default; }
   color: #7c4a0a;
   border-color: #d4b078;
 }
+.share-pill {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+@media (hover: hover) {
+  .share-pill:hover:not(:disabled) { background: var(--accent-hover); }
+}
 
 .mini-sel {
   min-width: 0;
@@ -288,8 +315,8 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 .small-btn {
   min-width: 0;
-  min-height: 28px;
-  padding: 3px 10px;
+  min-height: 36px;
+  padding: 4px 12px;
   font-size: 0.78rem;
   font-weight: 600;
   border-radius: 8px;
@@ -384,13 +411,13 @@ button:disabled { opacity: 0.42; cursor: default; }
 .board-wrap {
   width: 100%;
   height: auto;
-  max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 188px));
+  max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 204px));
   max-height: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 4px;
   background: var(--board-frame);
-  box-shadow: 0 6px 20px rgba(64, 46, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(52, 36, 16, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.42);
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
@@ -406,12 +433,17 @@ button:disabled { opacity: 0.42; cursor: default; }
 .board-hit {
   fill: transparent;
   cursor: pointer;
+  transition: fill 110ms ease;
 }
 .board-hit:hover {
-  fill: rgba(56, 87, 74, 0.14);
+  fill: rgba(56, 87, 74, 0.16);
 }
 .eval-badge-hit {
   cursor: pointer;
+}
+.eval-badge-hit:hover circle {
+  stroke: #f5e6cc;
+  stroke-width: 2;
 }
 
 /* Joined Action Bar */
@@ -434,9 +466,9 @@ button:disabled { opacity: 0.42; cursor: default; }
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  min-height: 46px;
+  min-height: max(var(--tap-min), 46px);
   padding: 5px 2px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
 }
@@ -510,7 +542,7 @@ button:disabled { opacity: 0.42; cursor: default; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
 }
-.setup-actions button { min-height: 38px; font-size: 0.8rem; padding: 4px 6px; min-width: 0; }
+.setup-actions button { min-height: var(--tap-min); font-size: 0.8rem; padding: 4px 6px; min-width: 0; }
 
 .pill-btn {
   flex: 1 1 auto;
@@ -546,7 +578,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 .study-controls button {
   flex-direction: column;
   gap: 1px;
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 4px 2px;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -593,13 +625,13 @@ dialog {
   width: min(92vw, 27rem);
   max-height: 86dvh;
   overflow: auto;
-  border: 0;
+  border: 1px solid rgba(44, 42, 38, 0.08);
   border-radius: 18px;
   background: #fffef9;
   padding: 18px 20px;
-  box-shadow: 0 12px 36px rgba(24, 22, 18, 0.22);
+  box-shadow: 0 16px 44px rgba(24, 22, 18, 0.24);
 }
-dialog::backdrop { background: rgba(38, 45, 41, 0.36); }
+dialog::backdrop { background: rgba(38, 45, 41, 0.4); }
 
 .dialog-head {
   display: flex;
@@ -609,10 +641,10 @@ dialog::backdrop { background: rgba(38, 45, 41, 0.36); }
   margin-bottom: 12px;
 }
 .icon-close {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
 }
 h2 { margin: 0; font-size: 1.16rem; }
 h3 { margin: 1rem 0 0.25rem; font-size: 0.98rem; }
@@ -639,7 +671,7 @@ p { margin: 0.25rem 0 0.75rem; }
 
 .seg-btn {
   min-width: 0;
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 5px 12px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -695,6 +727,18 @@ p { margin: 0.25rem 0 0.75rem; }
 .export-card strong { font-size: 0.88rem; font-weight: 600; }
 .export-card span { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
 .export-card-wide { grid-column: 1 / -1; }
+.export-card-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.export-card-accent span { color: rgba(255, 255, 255, 0.9); }
+@media (hover: hover) {
+  .export-card-accent:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+}
 
 .export-pair-card {
   display: flex;
@@ -811,10 +855,38 @@ p { margin: 0.25rem 0 0.75rem; }
   text-align: center;
   pointer-events: none;
   z-index: 9999;
+  opacity: 1;
+  transition: opacity 220ms ease;
 }
 .app-toast.anchored { transform: none; }
 .app-toast.is-warn { background: var(--danger); }
+.app-toast.is-fading { opacity: 0; }
 .app-toast:not(:popover-open):not(.is-open) { display: none; }
+
+/* Global runtime error escape hatch */
+.error-escape {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px) + 8px);
+  transform: translateX(-50%);
+  width: min(calc(100vw - 20px), 30rem);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--danger);
+  border-inline-start: 4px solid var(--danger);
+  background: #fffef9;
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(24, 22, 18, 0.24);
+  z-index: 10000;
+}
+.error-escape-copy { display: flex; flex-direction: column; gap: 2px; font-size: 0.86rem; }
+.error-escape-copy span { color: var(--muted); font-size: 0.8rem; }
+.error-escape-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.error-escape-actions .danger-btn,
+.error-escape-actions .primary-btn { flex: 1 1 auto; min-height: var(--tap-min); font-size: 0.85rem; font-weight: 600; }
 
 /* Help & PWA install controls */
 #offline {
@@ -863,8 +935,8 @@ footer a, summary { color: var(--accent); cursor: pointer; }
   main {
     width: 100%;
     height: 100%;
-    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(12px, env(safe-area-inset-bottom))) + 19.5rem));
-    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(12px, env(safe-area-inset-bottom))) + 20.5rem));
+    grid-template-columns: minmax(0, 1fr) 18.5rem;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 18px;
     row-gap: 8px;
@@ -1015,6 +1087,15 @@ footer a, summary { color: var(--accent); cursor: pointer; }
     overflow-y: auto;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1050,6 +1131,7 @@ footer a, summary { color: var(--accent); cursor: pointer; }
           </select>
           <button id="pvpRulesBtn" type="button" class="mini-pill subtle-pill" hidden data-text="assistRule">Computer assist</button>
           <button id="forbiddenToggleBtn" type="button" class="mini-pill subtle-pill" hidden data-text="forbiddenHints">Forbidden ✕</button>
+          <button id="shareGameBtn" type="button" class="mini-pill share-pill" hidden data-text="share">Share</button>
           <span id="statusMeta" dir="ltr"></span>
         </div>
       </div>
@@ -1317,6 +1399,10 @@ SOFTWARE.</pre></details>
       <span id="shareRoomDesc" class="export-pair-desc"></span>
     </div>
     <div class="export-grid">
+      <button id="shareLinkBtn" type="button" class="export-card export-card-wide export-card-accent">
+        <strong data-text="shareLink">Share link</strong>
+        <span data-text="shareLinkDesc">Use system share sheet or copy a clean link</span>
+      </button>
       <button id="shareBoardBtn" type="button" class="export-card export-card-wide">
         <strong data-text="shareBoard">Share board image + link</strong>
         <span data-text="shareBoardDesc">Export crisp PNG board with position link</span>
@@ -1430,8 +1516,20 @@ SOFTWARE.</pre></details>
   </dialog>
 
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <aside id="errorEscape" class="error-escape" hidden role="alert" aria-live="assertive">
+    <div class="error-escape-copy">
+      <strong data-text="errorTitle">Something went wrong.</strong>
+      <span data-text="errorHint">Your current page hit an unexpected error. You can reload or reset saved settings.</span>
+    </div>
+    <div class="error-escape-actions">
+      <button id="errorResetBtn" type="button" class="danger-btn" data-text="errorReset">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="primary-btn" data-text="errorReload">Reload</button>
+      <button id="errorDismissBtn" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+  </aside>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1611,7 +1709,18 @@ const messages = {
     "assistUpdated": "Computer assist set to: {mode}",
     "assistDeclined": "Opponent declined the assist change.",
     "pvpAccept": "Accept",
-    "pvpDecline": "Decline"
+    "pvpDecline": "Decline",
+    "shareLink": "Share link",
+    "shareLinkDesc": "Use system share sheet or copy a clean link",
+    "sharedLink": "Link shared!",
+    "errorTitle": "Something went wrong.",
+    "errorHint": "The page hit an unexpected error. Reload or reset saved settings.",
+    "errorReload": "Reload",
+    "errorReset": "Reset settings",
+    "undoReqSent": "Undo request sent. Waiting for opponent…",
+    "undoReqPrompt": "Your opponent asks to undo the last move.",
+    "undoAccepted": "Undo accepted.",
+    "undoDeclined": "Opponent declined the undo request."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1787,7 +1896,18 @@ const messages = {
     "assistUpdated": "電腦輔助已更新為：{mode}",
     "assistDeclined": "對手拒絕變更電腦輔助。",
     "pvpAccept": "同意",
-    "pvpDecline": "拒絕"
+    "pvpDecline": "拒絕",
+    "shareLink": "分享連結",
+    "shareLinkDesc": "呼叫系統分享，或複製乾淨連結",
+    "sharedLink": "已分享連結！",
+    "errorTitle": "發生未預期的錯誤。",
+    "errorHint": "頁面遇到異常，你可以重新載入，或重設已儲存的偏好設定。",
+    "errorReload": "重新載入",
+    "errorReset": "重設設定",
+    "undoReqSent": "已送出悔棋請求，等待對手同意…",
+    "undoReqPrompt": "對手請求悔棋一步，是否同意？",
+    "undoAccepted": "已同意悔棋。",
+    "undoDeclined": "對手拒絕悔棋。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1963,7 +2083,18 @@ const messages = {
     "assistUpdated": "电脑辅助已更新为：{mode}",
     "assistDeclined": "对手拒绝变更电脑辅助。",
     "pvpAccept": "同意",
-    "pvpDecline": "拒绝"
+    "pvpDecline": "拒绝",
+    "shareLink": "分享链接",
+    "shareLinkDesc": "调用系统分享，或复制干净链接",
+    "sharedLink": "已分享链接！",
+    "errorTitle": "发生未预期的错误。",
+    "errorHint": "页面遇到异常，你可以重新加载，或重设已保存的偏好设置。",
+    "errorReload": "重新加载",
+    "errorReset": "重设设置",
+    "undoReqSent": "已发送悔棋请求，等待对手同意…",
+    "undoReqPrompt": "对手请求悔棋一步，是否同意？",
+    "undoAccepted": "已同意悔棋。",
+    "undoDeclined": "对手拒绝悔棋。"
   },
   "ja": {
     "name": "日本語",
@@ -2139,7 +2270,18 @@ const messages = {
     "assistUpdated": "AIアシストを変更しました：{mode}",
     "assistDeclined": "相手が変更を辞退しました。",
     "pvpAccept": "同意",
-    "pvpDecline": "拒否"
+    "pvpDecline": "拒否",
+    "shareLink": "リンクを共有",
+    "shareLinkDesc": "システム共有を開くか、URL をコピー",
+    "sharedLink": "リンクを共有しました！",
+    "errorTitle": "予期しないエラーが発生しました。",
+    "errorHint": "再読み込みするか、保存した設定を初期化してください。",
+    "errorReload": "再読み込み",
+    "errorReset": "設定をリセット",
+    "undoReqSent": "待ったの申請を送信しました。相手の承認待ち…",
+    "undoReqPrompt": "相手が「待った」を申請しています。承認しますか？",
+    "undoAccepted": "待ったが承認されました。",
+    "undoDeclined": "相手が待ったを辞退しました。"
   },
   "ko": {
     "name": "한국어",
@@ -2315,7 +2457,18 @@ const messages = {
     "assistUpdated": "AI 지원 설정됨: {mode}",
     "assistDeclined": "상대가 변경 요청을 거절했습니다.",
     "pvpAccept": "수락",
-    "pvpDecline": "거절"
+    "pvpDecline": "거절",
+    "shareLink": "링크 공유",
+    "shareLinkDesc": "시스템 공유를 열거나 깔끔한 링크를 복사",
+    "sharedLink": "링크를 공유했습니다!",
+    "errorTitle": "예상치 못한 오류가 발생했습니다.",
+    "errorHint": "페이지를 다시 불러오거나 저장된 설정을 초기화하세요.",
+    "errorReload": "다시 불러오기",
+    "errorReset": "설정 초기화",
+    "undoReqSent": "무르기 요청을 보냈습니다. 상대 응답 대기 중…",
+    "undoReqPrompt": "상대가 한 수 무르기를 요청했습니다.",
+    "undoAccepted": "무르기가 수락되었습니다.",
+    "undoDeclined": "상대가 무르기를 거절했습니다."
   },
   "es": {
     "name": "Español",
@@ -2491,7 +2644,18 @@ const messages = {
     "assistUpdated": "Asistencia IA cambiada a: {mode}",
     "assistDeclined": "El rival rechazó el cambio.",
     "pvpAccept": "Aceptar",
-    "pvpDecline": "Rechazar"
+    "pvpDecline": "Rechazar",
+    "shareLink": "Compartir enlace",
+    "shareLinkDesc": "Usa el menú del sistema o copia un enlace limpio",
+    "sharedLink": "¡Enlace compartido!",
+    "errorTitle": "Algo salió mal.",
+    "errorHint": "La página encontró un error inesperado. Recarga o restablece los ajustes.",
+    "errorReload": "Recargar",
+    "errorReset": "Restablecer ajustes",
+    "undoReqSent": "Solicitud enviada. Esperando al oponente…",
+    "undoReqPrompt": "Tu oponente pide deshacer la última jugada.",
+    "undoAccepted": "Deshacer aceptado.",
+    "undoDeclined": "El oponente rechazó deshacer la jugada."
   },
   "pt": {
     "name": "Português",
@@ -2667,7 +2831,18 @@ const messages = {
     "assistUpdated": "Assistência IA definida para: {mode}",
     "assistDeclined": "O oponente recusou a alteração.",
     "pvpAccept": "Aceitar",
-    "pvpDecline": "Recusar"
+    "pvpDecline": "Recusar",
+    "shareLink": "Compartilhar link",
+    "shareLinkDesc": "Use o menu do sistema ou copie um link limpo",
+    "sharedLink": "Link compartilhado!",
+    "errorTitle": "Algo deu errado.",
+    "errorHint": "A página encontrou um erro inesperado. Recarregue ou redefina as opções.",
+    "errorReload": "Recarregar",
+    "errorReset": "Redefinir ajustes",
+    "undoReqSent": "Pedido enviado. Aguardando o oponente…",
+    "undoReqPrompt": "Seu oponente pediu para desfazer a última jogada.",
+    "undoAccepted": "Desfazer aceito.",
+    "undoDeclined": "O oponente recusou desfazer a jogada."
   },
   "fr": {
     "name": "Français",
@@ -2843,7 +3018,18 @@ const messages = {
     "assistUpdated": "Assistance IA réglée sur : {mode}",
     "assistDeclined": "L’adversaire a refusé le changement.",
     "pvpAccept": "Accepter",
-    "pvpDecline": "Refuser"
+    "pvpDecline": "Refuser",
+    "shareLink": "Partager le lien",
+    "shareLinkDesc": "Utiliser le partage système ou copier un lien propre",
+    "sharedLink": "Lien partagé !",
+    "errorTitle": "Une erreur est survenue.",
+    "errorHint": "La page a rencontré une erreur. Rechargez ou réinitialisez les réglages.",
+    "errorReload": "Recharger",
+    "errorReset": "Réinitialiser",
+    "undoReqSent": "Demande envoyée. En attente de l’adversaire…",
+    "undoReqPrompt": "Votre adversaire demande à annuler le dernier coup.",
+    "undoAccepted": "Annulation acceptée.",
+    "undoDeclined": "L’adversaire a refusé l’annulation."
   },
   "de": {
     "name": "Deutsch",
@@ -3019,7 +3205,18 @@ const messages = {
     "assistUpdated": "Computerhilfe geändert auf: {mode}",
     "assistDeclined": "Gegner hat die Änderung abgelehnt.",
     "pvpAccept": "Annehmen",
-    "pvpDecline": "Ablehnen"
+    "pvpDecline": "Ablehnen",
+    "shareLink": "Link teilen",
+    "shareLinkDesc": "Systemfreigabe öffnen oder sauberen Link kopieren",
+    "sharedLink": "Link geteilt!",
+    "errorTitle": "Etwas ist schiefgelaufen.",
+    "errorHint": "Unerwarteter Fehler. Neu laden oder Einstellungen zurücksetzen.",
+    "errorReload": "Neu laden",
+    "errorReset": "Zurücksetzen",
+    "undoReqSent": "Rücknahme angefragt. Warte auf den Gegner…",
+    "undoReqPrompt": "Der Gegner möchte den letzten Zug zurücknehmen.",
+    "undoAccepted": "Rücknahme akzeptiert.",
+    "undoDeclined": "Der Gegner hat die Rücknahme abgelehnt."
   },
   "it": {
     "name": "Italiano",
@@ -3195,7 +3392,18 @@ const messages = {
     "assistUpdated": "Assistenza IA impostata su: {mode}",
     "assistDeclined": "L’avversario ha rifiutato la modifica.",
     "pvpAccept": "Accetta",
-    "pvpDecline": "Rifiuta"
+    "pvpDecline": "Rifiuta",
+    "shareLink": "Condividi link",
+    "shareLinkDesc": "Usa la condivisione di sistema o copia un link pulito",
+    "sharedLink": "Link condiviso!",
+    "errorTitle": "Qualcosa è andato storto.",
+    "errorHint": "Si è verificato un errore. Ricarica o ripristina le impostazioni.",
+    "errorReload": "Ricarica",
+    "errorReset": "Ripristina",
+    "undoReqSent": "Richiesta inviata. In attesa dell’avversario…",
+    "undoReqPrompt": "L’avversario chiede di annullare l’ultima mossa.",
+    "undoAccepted": "Annullamento accettato.",
+    "undoDeclined": "L’avversario ha rifiutato l’annullamento."
   },
   "ru": {
     "name": "Русский",
@@ -3371,7 +3579,18 @@ const messages = {
     "assistUpdated": "Помощь ИИ изменена: {mode}",
     "assistDeclined": "Соперник отклонил изменение.",
     "pvpAccept": "Принять",
-    "pvpDecline": "Отклонить"
+    "pvpDecline": "Отклонить",
+    "shareLink": "Поделиться ссылкой",
+    "shareLinkDesc": "Системное меню или копирование чистой ссылки",
+    "sharedLink": "Ссылка отправлена!",
+    "errorTitle": "Произошла ошибка.",
+    "errorHint": "Перезагрузите страницу или сбросьте сохранённые настройки.",
+    "errorReload": "Перезагрузить",
+    "errorReset": "Сбросить настройки",
+    "undoReqSent": "Запрос отправлен. Ожидание соперника…",
+    "undoReqPrompt": "Соперник просит отменить последний ход.",
+    "undoAccepted": "Отмена хода принята.",
+    "undoDeclined": "Соперник отклонил отмену хода."
   },
   "tr": {
     "name": "Türkçe",
@@ -3547,7 +3766,18 @@ const messages = {
     "assistUpdated": "YZ desteği ayarlandı: {mode}",
     "assistDeclined": "Rakip değişikliği reddetti.",
     "pvpAccept": "Kabul et",
-    "pvpDecline": "Reddet"
+    "pvpDecline": "Reddet",
+    "shareLink": "Bağlantıyı paylaş",
+    "shareLinkDesc": "Sistem paylaşımını kullan veya temiz bağlantı kopyala",
+    "sharedLink": "Bağlantı paylaşıldı!",
+    "errorTitle": "Bir hata oluştu.",
+    "errorHint": "Sayfayı yenileyin veya kayıtlı ayarları sıfırlayın.",
+    "errorReload": "Yenile",
+    "errorReset": "Ayarları sıfırla",
+    "undoReqSent": "Geri alma isteği gönderildi. Rakip bekleniyor…",
+    "undoReqPrompt": "Rakibiniz son hamleyi geri almak istiyor.",
+    "undoAccepted": "Geri alma kabul edildi.",
+    "undoDeclined": "Rakip geri alma isteğini reddetti."
   },
   "ar": {
     "name": "العربية",
@@ -3723,7 +3953,18 @@ const messages = {
     "assistUpdated": "تم ضبط مساعدة الحاسوب على: {mode}",
     "assistDeclined": "رفض الخصم تغيير المساعدة.",
     "pvpAccept": "قبول",
-    "pvpDecline": "رفض"
+    "pvpDecline": "رفض",
+    "shareLink": "مشاركة الرابط",
+    "shareLinkDesc": "استخدم قائمة المشاركة أو انسخ رابطًا نظيفًا",
+    "sharedLink": "تمت مشاركة الرابط!",
+    "errorTitle": "حدث خطأ غير متوقع.",
+    "errorHint": "أعد تحميل الصفحة أو أعد ضبط الإعدادات المحفوظة.",
+    "errorReload": "إعادة التحميل",
+    "errorReset": "إعادة الضبط",
+    "undoReqSent": "تم إرسال طلب التراجع. بانتظار الخصم…",
+    "undoReqPrompt": "يطلب الخصم التراجع عن النقلة الأخيرة.",
+    "undoAccepted": "تم قبول التراجع.",
+    "undoDeclined": "رفض الخصم طلب التراجع."
   },
   "hi": {
     "name": "हिन्दी",
@@ -3899,7 +4140,18 @@ const messages = {
     "assistUpdated": "कंप्यूटर सहायता सेट की गई: {mode}",
     "assistDeclined": "प्रतिद्वंद्वी ने बदलाव अस्वीकार कर दिया।",
     "pvpAccept": "स्वीकार करें",
-    "pvpDecline": "अस्वीकार करें"
+    "pvpDecline": "अस्वीकार करें",
+    "shareLink": "लिंक साझा करें",
+    "shareLinkDesc": "सिस्टम शेयर खोलें या साफ़ लिंक कॉपी करें",
+    "sharedLink": "लिंक साझा किया गया!",
+    "errorTitle": "कुछ गलत हो गया।",
+    "errorHint": "पेज रीलोड करें या सहेजी गई सेटिंग रीसेट करें।",
+    "errorReload": "रीलोड करें",
+    "errorReset": "सेटिंग रीसेट करें",
+    "undoReqSent": "वापसी अनुरोध भेजा गया। प्रतिद्वंद्वी की प्रतीक्षा…",
+    "undoReqPrompt": "प्रतिद्वंद्वी पिछली चाल वापस लेना चाहता है।",
+    "undoAccepted": "चाल वापसी स्वीकार की गई।",
+    "undoDeclined": "प्रतिद्वंद्वी ने वापसी अस्वीकार कर दी।"
   },
   "bn": {
     "name": "বাংলা",
@@ -4075,7 +4327,18 @@ const messages = {
     "assistUpdated": "কম্পিউটার সহায়তা নির্ধারিত: {mode}",
     "assistDeclined": "প্রতিপক্ষ পরিবর্তনটি প্রত্যাখ্যান করেছে।",
     "pvpAccept": "গ্রহণ",
-    "pvpDecline": "প্রত্যাখ্যান"
+    "pvpDecline": "প্রত্যাখ্যান",
+    "shareLink": "লিঙ্ক শেয়ার করুন",
+    "shareLinkDesc": "সিস্টেম শেয়ার খুলুন বা পরিষ্কার লিঙ্ক কপি করুন",
+    "sharedLink": "লিঙ্ক শেয়ার হয়েছে!",
+    "errorTitle": "একটি ত্রুটি ঘটেছে।",
+    "errorHint": "পৃষ্ঠাটি রিলোড করুন অথবা সংরক্ষিত সেটিংস রিসেট করুন।",
+    "errorReload": "রিলোড",
+    "errorReset": "সেটিংস রিসেট",
+    "undoReqSent": "পূর্বাবস্থার অনুরোধ পাঠানো হয়েছে। প্রতিপক্ষের অপেক্ষায়…",
+    "undoReqPrompt": "প্রতিপক্ষ শেষ চালটি ফিরিয়ে নিতে চাইছে।",
+    "undoAccepted": "অনুরোধ গৃহীত হয়েছে।",
+    "undoDeclined": "প্রতিপক্ষ অনুরোধ প্রত্যাখ্যান করেছে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4251,7 +4514,18 @@ const messages = {
     "assistUpdated": "Bantuan AI diatur ke: {mode}",
     "assistDeclined": "Lawan menolak perubahan bantuan.",
     "pvpAccept": "Terima",
-    "pvpDecline": "Tolak"
+    "pvpDecline": "Tolak",
+    "shareLink": "Bagikan tautan",
+    "shareLinkDesc": "Gunakan menu berbagi sistem atau salin tautan bersih",
+    "sharedLink": "Tautan dibagikan!",
+    "errorTitle": "Terjadi kesalahan.",
+    "errorHint": "Muat ulang halaman atau reset pengaturan tersimpan.",
+    "errorReload": "Muat ulang",
+    "errorReset": "Reset pengaturan",
+    "undoReqSent": "Permintaan urungkan dikirim. Menunggu lawan…",
+    "undoReqPrompt": "Lawan meminta untuk mengurungkan langkah terakhir.",
+    "undoAccepted": "Urungkan diterima.",
+    "undoDeclined": "Lawan menolak permintaan urungkan."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4427,7 +4701,18 @@ const messages = {
     "assistUpdated": "Hỗ trợ AI đã đổi thành: {mode}",
     "assistDeclined": "Đối thủ đã từ chối thay đổi.",
     "pvpAccept": "Đồng ý",
-    "pvpDecline": "Từ chối"
+    "pvpDecline": "Từ chối",
+    "shareLink": "Chia sẻ liên kết",
+    "shareLinkDesc": "Dùng chia sẻ hệ thống hoặc sao chép liên kết sạch",
+    "sharedLink": "Đã chia sẻ liên kết!",
+    "errorTitle": "Đã xảy ra lỗi.",
+    "errorHint": "Tải lại trang hoặc đặt lại cài đặt đã lưu.",
+    "errorReload": "Tải lại",
+    "errorReset": "Đặt lại cài đặt",
+    "undoReqSent": "Đã gửi yêu cầu đi lại. Đang chờ đối thủ…",
+    "undoReqPrompt": "Đối thủ xin đi lại nước vừa rồi.",
+    "undoAccepted": "Đã chấp nhận đi lại.",
+    "undoDeclined": "Đối thủ từ chối đi lại."
   },
   "th": {
     "name": "ไทย",
@@ -4603,7 +4888,18 @@ const messages = {
     "assistUpdated": "เปลี่ยนตัวช่วยคอมพิวเตอร์เป็น: {mode}",
     "assistDeclined": "คู่แข่งปฏิเสธการเปลี่ยนแปลง",
     "pvpAccept": "ตกลง",
-    "pvpDecline": "ปฏิเสธ"
+    "pvpDecline": "ปฏิเสธ",
+    "shareLink": "แชร์ลิงก์",
+    "shareLinkDesc": "เปิดเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
+    "sharedLink": "แชร์ลิงก์แล้ว!",
+    "errorTitle": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+    "errorHint": "โหลดหน้าใหม่หรือรีเซ็ตการตั้งค่าที่บันทึกไว้",
+    "errorReload": "โหลดใหม่",
+    "errorReset": "รีเซ็ตการตั้งค่า",
+    "undoReqSent": "ส่งคำขอเดินใหม่แล้ว กำลังรอคู่แข่ง…",
+    "undoReqPrompt": "คู่แข่งขอเดินตาที่แล้วใหม่ คุณยอมรับหรือไม่?",
+    "undoAccepted": "ยอมรับการเดินใหม่แล้ว",
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอเดินใหม่"
   }
 };
 
@@ -8260,16 +8556,79 @@ if (typeof module !== 'undefined' && module.exports) {
   const LEVEL_KEY = 'gomoku.level';
   const RULE_KEY = 'gomoku.rule';
   const EVAL_STRENGTH_KEY = 'gomoku.evalStrength';
+  const PREFS_KEY = 'gomoku.prefs';
+  const PREFS_SCHEMA = 1;
+  const CANONICAL_URL = 'https://peterkuo.github.io/gomoku/';
 
   const E = GomokuEngine;
   const AI = GomokuAI;
   const Classics = typeof GomokuClassics !== 'undefined' ? GomokuClassics : { GAMES: [], getTitle: g => g.id, getNote: () => '' };
   const P2P = GomokuP2P;
 
+  // --- Safe versioned preferences persistence ---
+  function loadPrefs() {
+    const defaults = {
+      schemaVersion: PREFS_SCHEMA,
+      lang: null,
+      level: 3,
+      rule: E.RULES.FREE,
+      evalStrength: 'deep',
+      showForbidden: true
+    };
+    let parsed = null;
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        const candidate = JSON.parse(raw);
+        if (candidate && typeof candidate === 'object' && candidate.schemaVersion === PREFS_SCHEMA) {
+          parsed = candidate;
+        }
+      }
+    } catch {}
+    if (parsed) {
+      return {
+        schemaVersion: PREFS_SCHEMA,
+        lang: matchLanguage(parsed.lang) || null,
+        level: (Number.isInteger(parsed.level) && parsed.level >= 1 && parsed.level <= 6) ? parsed.level : defaults.level,
+        rule: (parsed.rule === E.RULES.RENJU || parsed.rule === E.RULES.FREE) ? parsed.rule : defaults.rule,
+        evalStrength: (parsed.evalStrength === 'fast' || parsed.evalStrength === 'deep' || parsed.evalStrength === 'ultra')
+          ? parsed.evalStrength : defaults.evalStrength,
+        showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden
+      };
+    }
+    // Migrate legacy individual keys safely if present
+    try {
+      defaults.lang = matchLanguage(localStorage.getItem(LANG_KEY)) || null;
+      const lv = Number(localStorage.getItem(LEVEL_KEY));
+      if (lv >= 1 && lv <= 6) defaults.level = lv;
+      const rl = localStorage.getItem(RULE_KEY);
+      if (rl === E.RULES.RENJU || rl === E.RULES.FREE) defaults.rule = rl;
+      const es = localStorage.getItem(EVAL_STRENGTH_KEY);
+      if (es === 'fast' || es === 'deep' || es === 'ultra') defaults.evalStrength = es;
+    } catch {}
+    return defaults;
+  }
+
+  const prefs = loadPrefs();
+  function savePrefs(patch) {
+    Object.assign(prefs, patch, { schemaVersion: PREFS_SCHEMA });
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch {}
+  }
+  function resetPrefs() {
+    for (const k of [PREFS_KEY, LANG_KEY, LEVEL_KEY, RULE_KEY, EVAL_STRENGTH_KEY]) {
+      try { localStorage.removeItem(k); } catch {}
+    }
+  }
+  function safeReload() {
+    if (typeof window.__gomokuReload === 'function') window.__gomokuReload();
+    else history.go(0);
+  }
+
   // --- Language setup ---
   const languageEl = el('language');
-  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-  try { langChoice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang')) || prefs.lang;
   el('version').textContent = RELEASE;
   languageEl.add(new Option('', 'auto'));
   for (const [code, text] of Object.entries(messages)) languageEl.add(new Option(text.name, code));
@@ -8283,17 +8642,9 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   // --- App state ---
-  let savedLevel = 3;
-  let savedRule = E.RULES.FREE;
-  let savedEvalStrength = 'deep';
-  try {
-    const lv = Number(localStorage.getItem(LEVEL_KEY));
-    if (lv >= 1 && lv <= 6) savedLevel = lv;
-    const rl = localStorage.getItem(RULE_KEY);
-    if (rl === E.RULES.RENJU || rl === E.RULES.FREE) savedRule = rl;
-    const es = localStorage.getItem(EVAL_STRENGTH_KEY);
-    if (es === 'fast' || es === 'deep' || es === 'ultra') savedEvalStrength = es;
-  } catch {}
+  let savedLevel = prefs.level;
+  let savedRule = prefs.rule;
+  let savedEvalStrength = prefs.evalStrength;
 
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'study' | 'setup'
   let aiLevel = savedLevel;
@@ -8304,8 +8655,9 @@ if (typeof module !== 'undefined' && module.exports) {
   let evalOn = false;
   let evalResults = [];
   let evalStrength = savedEvalStrength;
-  let showForbidden = true;
+  let showForbidden = prefs.showForbidden;
   let toastTimer = null;
+  let toastFadeTimer = null;
   let lastActionEl = null;
 
   // Study mode state
@@ -8364,9 +8716,13 @@ if (typeof module !== 'undefined' && module.exports) {
     el('pvpConsentText').textContent = '';
   }
 
-  function showConsentBanner(nextAssist) {
-    pendingConsent = { type: 'assist', assist: nextAssist };
-    el('pvpConsentText').textContent = tr('assistReqPrompt').replace('{mode}', assistLabel(nextAssist));
+  function showConsentBanner(consent) {
+    pendingConsent = consent;
+    if (consent.type === 'undo') {
+      el('pvpConsentText').textContent = tr('undoReqPrompt');
+    } else {
+      el('pvpConsentText').textContent = tr('assistReqPrompt').replace('{mode}', assistLabel(consent.assist));
+    }
     el('pvpConsentBanner').hidden = false;
   }
 
@@ -8395,14 +8751,27 @@ if (typeof module !== 'undefined' && module.exports) {
   el('pvpLocalRuleSelect').value = state.rule;
 
   // --- Anchored Top-Layer Toast (#appToast) ---
+  function hideToast() {
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    const toast = el('appToast');
+    if (!toast) return;
+    toast.classList.remove('is-fading', 'is-open');
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }
+
   function showToast(msg, opts = {}) {
     if (!msg) return;
     const toast = el('appToast');
     if (!toast) return;
     const prefix = opts.warn ? '⚠ ' : '✓ ';
     toast.textContent = prefix + msg;
+    toast.classList.remove('is-fading');
     toast.classList.toggle('is-warn', Boolean(opts.warn));
-    if (toastTimer) clearTimeout(toastTimer);
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
     if (typeof toast.showPopover === 'function') {
       try {
         if (toast.matches(':popover-open')) toast.hidePopover();
@@ -8439,14 +8808,36 @@ if (typeof module !== 'undefined' && module.exports) {
       toast.style.bottom = '';
     }
 
-    toastTimer = setTimeout(() => {
-      if (typeof toast.hidePopover === 'function') {
-        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-      }
-      toast.classList.remove('is-open');
-      toastTimer = null;
-    }, opts.ms || 2500);
+    const duration = opts.ms || (opts.warn ? 2600 : 1800);
+    toastFadeTimer = setTimeout(() => {
+      toast.classList.add('is-fading');
+      toastFadeTimer = null;
+    }, Math.max(200, duration - 220));
+    toastTimer = setTimeout(hideToast, duration);
   }
+
+  // --- Global error escape hatch ---
+  function showErrorEscape() {
+    const box = el('errorEscape');
+    if (box) box.hidden = false;
+  }
+  const errorReloadBtn = el('errorReloadBtn');
+  if (errorReloadBtn) errorReloadBtn.onclick = () => safeReload();
+  const errorResetBtn = el('errorResetBtn');
+  if (errorResetBtn) errorResetBtn.onclick = () => { resetPrefs(); safeReload(); };
+  const errorDismissBtn = el('errorDismissBtn');
+  if (errorDismissBtn) errorDismissBtn.onclick = () => { el('errorEscape').hidden = true; };
+
+  window.addEventListener('error', event => {
+    const msg = String(event && event.message || '');
+    if (/ResizeObserver loop/i.test(msg)) return;
+    showErrorEscape();
+  });
+  window.addEventListener('unhandledrejection', event => {
+    const reason = event && event.reason;
+    if (reason && reason.name === 'AbortError') return;
+    showErrorEscape();
+  });
 
   async function copyText(str, okMsg, anchorEl) {
     let copied = false;
@@ -8769,6 +9160,11 @@ if (typeof module !== 'undefined' && module.exports) {
     forbBtn.hidden = state.rule !== E.RULES.RENJU || mode === 'setup';
     forbBtn.classList.toggle('active', showForbidden);
 
+    const shareGameBtn = el('shareGameBtn');
+    if (shareGameBtn) {
+      shareGameBtn.hidden = !((state.status === 'win' || state.status === 'draw') && mode !== 'setup');
+    }
+
     // Show "▶ Let AI move" when reviewing history (or after swap/undo) on AI's turn
     const canResumeAi = mode === 'ai' && state.status === 'playing' && !aiThinking && state.turn !== humanColor;
     el('resumeAiBtn').hidden = !canResumeAi;
@@ -8913,7 +9309,7 @@ if (typeof module !== 'undefined' && module.exports) {
     studyReturnBackup = null;
     if (mode === 'study' || mode === 'setup') mode = 'ai';
     const nextRule = ruleOverride || state.rule;
-    try { localStorage.setItem(RULE_KEY, nextRule); } catch {}
+    savePrefs({ rule: nextRule });
     state = E.createState(nextRule);
     el('pvpRuleSelect').value = state.rule;
     el('pvpLocalRuleSelect').value = state.rule;
@@ -8933,11 +9329,8 @@ if (typeof module !== 'undefined' && module.exports) {
     if (aiThinking || state.history.length === 0) return;
     if (mode === 'online') {
       if (!pvpSession || !pvpConnected || pvpRole === 'spectator') return;
-      E.undoMove(state);
-      const pkt = { type: 'undo', ply: state.history.length };
-      pvpSession.send(pkt);
-      if (pvpRole === 'host') pvpSession.sendToSpectators(pkt);
-      renderAll();
+      pvpSession.send({ type: 'undo_req', ply: state.history.length });
+      showToast(tr('undoReqSent'), { anchor: el('undoBtn') });
       return;
     }
     if (mode === 'ai') {
@@ -8989,18 +9382,19 @@ if (typeof module !== 'undefined' && module.exports) {
 
   el('evalStrengthSelect').onchange = () => {
     evalStrength = el('evalStrengthSelect').value || 'deep';
-    try { localStorage.setItem(EVAL_STRENGTH_KEY, evalStrength); } catch {}
+    savePrefs({ evalStrength });
     if (evalOn) renderAll();
   };
 
   el('forbiddenToggleBtn').onclick = () => {
     showForbidden = !showForbidden;
+    savePrefs({ showForbidden });
     renderAll();
   };
 
   levelSelect.onchange = () => {
     aiLevel = Number(levelSelect.value) || 3;
-    try { localStorage.setItem(LEVEL_KEY, String(aiLevel)); } catch {}
+    savePrefs({ level: aiLevel });
     if (evalOn && mode === 'ai') renderAll();
   };
 
@@ -9325,7 +9719,7 @@ if (typeof module !== 'undefined' && module.exports) {
     mode = 'ai';
     humanColor = setupTurn;
     studyReturnBackup = null;
-    try { localStorage.setItem(RULE_KEY, setupRule); } catch {}
+    savePrefs({ rule: setupRule });
     renderAll();
   };
 
@@ -9389,34 +9783,42 @@ if (typeof module !== 'undefined' && module.exports) {
   const shareDialog = el('shareDialog');
   const qrDialog = el('qrDialog');
 
+  function cleanBaseUrl() {
+    if (location.protocol === 'file:') return CANONICAL_URL;
+    return location.origin + location.pathname;
+  }
+
   function buildPositionUrl() {
+    const u = new URL(cleanBaseUrl());
     const isCustom = Boolean(state.baseBoard) || mode === 'setup';
     if (isCustom) {
-      const pos = E.encodeBoard(state.board);
-      const turn = state.turn === E.WHITE ? 'w' : 'b';
-      if (location.protocol === 'file:') {
-        return '?pos=' + pos + '&turn=' + turn + '&rule=' + state.rule;
-      }
-      const u = new URL(location.href);
-      u.searchParams.delete('room');
-      u.searchParams.delete('m');
-      u.searchParams.set('pos', pos);
-      u.searchParams.set('turn', turn);
+      u.searchParams.set('pos', E.encodeBoard(state.board));
+      u.searchParams.set('turn', state.turn === E.WHITE ? 'w' : 'b');
       u.searchParams.set('rule', state.rule);
       return u.toString();
     }
     const movesStr = state.history.map(m => E.coordLabel(m.r, m.c)).join(',');
-    if (location.protocol === 'file:') {
-      return '?rule=' + state.rule + (movesStr ? '&m=' + movesStr : '');
+    if (movesStr) {
+      u.searchParams.set('rule', state.rule);
+      u.searchParams.set('m', movesStr);
+    } else if (state.rule === E.RULES.RENJU) {
+      u.searchParams.set('rule', state.rule);
     }
-    const u = new URL(location.href);
-    u.searchParams.delete('room');
-    u.searchParams.delete('pos');
-    u.searchParams.delete('turn');
-    u.searchParams.set('rule', state.rule);
-    if (movesStr) u.searchParams.set('m', movesStr);
-    else u.searchParams.delete('m');
     return u.toString();
+  }
+
+  async function shareCurrentLink(anchorEl) {
+    const url = buildPositionUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: tr('appTitle'), url });
+        showToast(tr('sharedLink'), { anchor: anchorEl });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(url, tr('copiedLink'), anchorEl);
   }
 
   function buildNotationText() {
@@ -9456,6 +9858,9 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   el('quickShareBtn').onclick = () => openShareDialog();
+  const shareGameBtnEl = el('shareGameBtn');
+  if (shareGameBtnEl) shareGameBtnEl.onclick = () => shareCurrentLink(shareGameBtnEl);
+  el('shareLinkBtn').onclick = () => shareCurrentLink(el('shareLinkBtn'));
 
   el('shareRoomLinkBtn').onclick = () => {
     if (!pvpSession) return;
@@ -9539,7 +9944,9 @@ if (typeof module !== 'undefined' && module.exports) {
         await navigator.share({ title: tr('appTitle'), url, files: [file] });
         showToast(tr('sharedBoard'), { anchor: btn });
         return;
-      } catch {}
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
     }
     if (file) {
       const dlUrl = URL.createObjectURL(file);
@@ -9714,13 +10121,28 @@ if (typeof module !== 'undefined' && module.exports) {
           if (state.history.length > 0) E.undoMove(state);
           if (pvpRole === 'host') pvpSession.sendToSpectators(msg);
           renderAll();
+        } else if (msg.type === 'undo_req') {
+          if (pvpRole !== 'spectator' && state.history.length > 0) {
+            showConsentBanner({ type: 'undo', ply: msg.ply });
+          }
+        } else if (msg.type === 'undo_res') {
+          if (msg.accept) {
+            if (state.history.length > 0) E.undoMove(state);
+            hideConsentBanner();
+            if (pvpRole === 'host') pvpSession.sendToSpectators({ type: 'undo', ply: state.history.length });
+            renderAll();
+            showToast(tr('undoAccepted'));
+          } else {
+            showToast(tr('undoDeclined'), { warn: true });
+          }
         } else if (msg.type === 'newgame') {
+          hideConsentBanner();
           state = E.createState(msg.rule === E.RULES.RENJU ? E.RULES.RENJU : E.RULES.FREE);
           if (pvpRole === 'host') pvpSession.sendToSpectators(msg);
           renderAll();
         } else if (msg.type === 'assist_req') {
           if (pvpRole !== 'spectator') {
-            showConsentBanner(P2P.normalizeAssistMode(msg.assist));
+            showConsentBanner({ type: 'assist', assist: P2P.normalizeAssistMode(msg.assist) });
           }
         } else if (msg.type === 'assist_res') {
           if (msg.accept) {
@@ -9796,8 +10218,17 @@ if (typeof module !== 'undefined' && module.exports) {
       hideConsentBanner();
       return;
     }
-    const next = P2P.normalizeAssistMode(pendingConsent.assist);
+    const req = pendingConsent;
     hideConsentBanner();
+    if (req.type === 'undo') {
+      if (state.history.length > 0) E.undoMove(state);
+      pvpSession.send({ type: 'undo_res', accept: true, ply: state.history.length });
+      if (pvpRole === 'host') pvpSession.sendToSpectators({ type: 'undo', ply: state.history.length });
+      renderAll();
+      showToast(tr('undoAccepted'));
+      return;
+    }
+    const next = P2P.normalizeAssistMode(req.assist);
     pvpAssistMode = next;
     el('pvpMidAssistSelect').value = pvpAssistMode;
     if (!canUseEval()) evalOn = false;
@@ -9810,7 +10241,11 @@ if (typeof module !== 'undefined' && module.exports) {
 
   el('pvpDeclineBtn').onclick = () => {
     if (pendingConsent && pvpSession && pvpConnected) {
-      pvpSession.send({ type: 'assist_res', accept: false, assist: pendingConsent.assist });
+      if (pendingConsent.type === 'undo') {
+        pvpSession.send({ type: 'undo_res', accept: false });
+      } else {
+        pvpSession.send({ type: 'assist_res', accept: false, assist: pendingConsent.assist });
+      }
     }
     hideConsentBanner();
   };
@@ -9840,6 +10275,7 @@ if (typeof module !== 'undefined' && module.exports) {
     languageEl.value = langChoice || 'auto';
     for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
     el('pvpCloseBtn').setAttribute('aria-label', t.close);
+    if (el('errorDismissBtn')) el('errorDismissBtn').setAttribute('aria-label', t.close);
     el('quickShareBtn').setAttribute('aria-label', t.share);
     el('quickShareBtn').title = t.share;
     levelSelect.setAttribute('aria-label', t.difficulty);
@@ -9851,7 +10287,9 @@ if (typeof module !== 'undefined' && module.exports) {
     el('pvpCodeInput').placeholder = t.pvpEnterCode;
     el('ioImportInput').placeholder = t.ioImportPlaceholder;
     if (pendingConsent) {
-      el('pvpConsentText').textContent = t.assistReqPrompt.replace('{mode}', assistLabel(pendingConsent.assist));
+      el('pvpConsentText').textContent = pendingConsent.type === 'undo'
+        ? t.undoReqPrompt
+        : t.assistReqPrompt.replace('{mode}', assistLabel(pendingConsent.assist));
     }
     for (const node of document.querySelectorAll('[data-text]')) {
       const val = t[node.dataset.text];
@@ -9867,10 +10305,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   languageEl.onchange = () => {
     langChoice = matchLanguage(languageEl.value);
-    try {
-      if (langChoice) localStorage.setItem(LANG_KEY, langChoice);
-      else localStorage.removeItem(LANG_KEY);
-    } catch {}
+    savePrefs({ lang: langChoice || null });
     if (location.protocol !== 'file:') {
       const url = new URL(location.href);
       url.searchParams.delete('lang');
@@ -9880,6 +10315,21 @@ if (typeof module !== 'undefined' && module.exports) {
   };
   window.addEventListener('languagechange', () => { if (!langChoice) translate(); });
   el('help').onclick = () => helpDialog.showModal();
+
+  // Unified keyboard shortcuts: '?' opens Help, 'Esc' clears transient toast (dialogs handle Esc natively).
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented) return;
+    const tgt = event.target;
+    const isEditing = tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
+    if (event.key === '?' && !isEditing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (!document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        helpDialog.showModal();
+      }
+    } else if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+      hideToast();
+    }
+  });
 
   // --- Load shared URL position or room on startup ---
   const params = new URLSearchParams(location.search);

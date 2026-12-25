@@ -175,7 +175,18 @@ const messages = {
     "assistUpdated": "Computer assist set to: {mode}",
     "assistDeclined": "Opponent declined the assist change.",
     "pvpAccept": "Accept",
-    "pvpDecline": "Decline"
+    "pvpDecline": "Decline",
+    "shareLink": "Share link",
+    "shareLinkDesc": "Use system share sheet or copy a clean link",
+    "sharedLink": "Link shared!",
+    "errorTitle": "Something went wrong.",
+    "errorHint": "The page hit an unexpected error. Reload or reset saved settings.",
+    "errorReload": "Reload",
+    "errorReset": "Reset settings",
+    "undoReqSent": "Undo request sent. Waiting for opponent…",
+    "undoReqPrompt": "Your opponent asks to undo the last move.",
+    "undoAccepted": "Undo accepted.",
+    "undoDeclined": "Opponent declined the undo request."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -351,7 +362,18 @@ const messages = {
     "assistUpdated": "電腦輔助已更新為：{mode}",
     "assistDeclined": "對手拒絕變更電腦輔助。",
     "pvpAccept": "同意",
-    "pvpDecline": "拒絕"
+    "pvpDecline": "拒絕",
+    "shareLink": "分享連結",
+    "shareLinkDesc": "呼叫系統分享，或複製乾淨連結",
+    "sharedLink": "已分享連結！",
+    "errorTitle": "發生未預期的錯誤。",
+    "errorHint": "頁面遇到異常，你可以重新載入，或重設已儲存的偏好設定。",
+    "errorReload": "重新載入",
+    "errorReset": "重設設定",
+    "undoReqSent": "已送出悔棋請求，等待對手同意…",
+    "undoReqPrompt": "對手請求悔棋一步，是否同意？",
+    "undoAccepted": "已同意悔棋。",
+    "undoDeclined": "對手拒絕悔棋。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -527,7 +549,18 @@ const messages = {
     "assistUpdated": "电脑辅助已更新为：{mode}",
     "assistDeclined": "对手拒绝变更电脑辅助。",
     "pvpAccept": "同意",
-    "pvpDecline": "拒绝"
+    "pvpDecline": "拒绝",
+    "shareLink": "分享链接",
+    "shareLinkDesc": "调用系统分享，或复制干净链接",
+    "sharedLink": "已分享链接！",
+    "errorTitle": "发生未预期的错误。",
+    "errorHint": "页面遇到异常，你可以重新加载，或重设已保存的偏好设置。",
+    "errorReload": "重新加载",
+    "errorReset": "重设设置",
+    "undoReqSent": "已发送悔棋请求，等待对手同意…",
+    "undoReqPrompt": "对手请求悔棋一步，是否同意？",
+    "undoAccepted": "已同意悔棋。",
+    "undoDeclined": "对手拒绝悔棋。"
   },
   "ja": {
     "name": "日本語",
@@ -703,7 +736,18 @@ const messages = {
     "assistUpdated": "AIアシストを変更しました：{mode}",
     "assistDeclined": "相手が変更を辞退しました。",
     "pvpAccept": "同意",
-    "pvpDecline": "拒否"
+    "pvpDecline": "拒否",
+    "shareLink": "リンクを共有",
+    "shareLinkDesc": "システム共有を開くか、URL をコピー",
+    "sharedLink": "リンクを共有しました！",
+    "errorTitle": "予期しないエラーが発生しました。",
+    "errorHint": "再読み込みするか、保存した設定を初期化してください。",
+    "errorReload": "再読み込み",
+    "errorReset": "設定をリセット",
+    "undoReqSent": "待ったの申請を送信しました。相手の承認待ち…",
+    "undoReqPrompt": "相手が「待った」を申請しています。承認しますか？",
+    "undoAccepted": "待ったが承認されました。",
+    "undoDeclined": "相手が待ったを辞退しました。"
   },
   "ko": {
     "name": "한국어",
@@ -879,7 +923,18 @@ const messages = {
     "assistUpdated": "AI 지원 설정됨: {mode}",
     "assistDeclined": "상대가 변경 요청을 거절했습니다.",
     "pvpAccept": "수락",
-    "pvpDecline": "거절"
+    "pvpDecline": "거절",
+    "shareLink": "링크 공유",
+    "shareLinkDesc": "시스템 공유를 열거나 깔끔한 링크를 복사",
+    "sharedLink": "링크를 공유했습니다!",
+    "errorTitle": "예상치 못한 오류가 발생했습니다.",
+    "errorHint": "페이지를 다시 불러오거나 저장된 설정을 초기화하세요.",
+    "errorReload": "다시 불러오기",
+    "errorReset": "설정 초기화",
+    "undoReqSent": "무르기 요청을 보냈습니다. 상대 응답 대기 중…",
+    "undoReqPrompt": "상대가 한 수 무르기를 요청했습니다.",
+    "undoAccepted": "무르기가 수락되었습니다.",
+    "undoDeclined": "상대가 무르기를 거절했습니다."
   },
   "es": {
     "name": "Español",
@@ -1055,7 +1110,18 @@ const messages = {
     "assistUpdated": "Asistencia IA cambiada a: {mode}",
     "assistDeclined": "El rival rechazó el cambio.",
     "pvpAccept": "Aceptar",
-    "pvpDecline": "Rechazar"
+    "pvpDecline": "Rechazar",
+    "shareLink": "Compartir enlace",
+    "shareLinkDesc": "Usa el menú del sistema o copia un enlace limpio",
+    "sharedLink": "¡Enlace compartido!",
+    "errorTitle": "Algo salió mal.",
+    "errorHint": "La página encontró un error inesperado. Recarga o restablece los ajustes.",
+    "errorReload": "Recargar",
+    "errorReset": "Restablecer ajustes",
+    "undoReqSent": "Solicitud enviada. Esperando al oponente…",
+    "undoReqPrompt": "Tu oponente pide deshacer la última jugada.",
+    "undoAccepted": "Deshacer aceptado.",
+    "undoDeclined": "El oponente rechazó deshacer la jugada."
   },
   "pt": {
     "name": "Português",
@@ -1231,7 +1297,18 @@ const messages = {
     "assistUpdated": "Assistência IA definida para: {mode}",
     "assistDeclined": "O oponente recusou a alteração.",
     "pvpAccept": "Aceitar",
-    "pvpDecline": "Recusar"
+    "pvpDecline": "Recusar",
+    "shareLink": "Compartilhar link",
+    "shareLinkDesc": "Use o menu do sistema ou copie um link limpo",
+    "sharedLink": "Link compartilhado!",
+    "errorTitle": "Algo deu errado.",
+    "errorHint": "A página encontrou um erro inesperado. Recarregue ou redefina as opções.",
+    "errorReload": "Recarregar",
+    "errorReset": "Redefinir ajustes",
+    "undoReqSent": "Pedido enviado. Aguardando o oponente…",
+    "undoReqPrompt": "Seu oponente pediu para desfazer a última jogada.",
+    "undoAccepted": "Desfazer aceito.",
+    "undoDeclined": "O oponente recusou desfazer a jogada."
   },
   "fr": {
     "name": "Français",
@@ -1407,7 +1484,18 @@ const messages = {
     "assistUpdated": "Assistance IA réglée sur : {mode}",
     "assistDeclined": "L’adversaire a refusé le changement.",
     "pvpAccept": "Accepter",
-    "pvpDecline": "Refuser"
+    "pvpDecline": "Refuser",
+    "shareLink": "Partager le lien",
+    "shareLinkDesc": "Utiliser le partage système ou copier un lien propre",
+    "sharedLink": "Lien partagé !",
+    "errorTitle": "Une erreur est survenue.",
+    "errorHint": "La page a rencontré une erreur. Rechargez ou réinitialisez les réglages.",
+    "errorReload": "Recharger",
+    "errorReset": "Réinitialiser",
+    "undoReqSent": "Demande envoyée. En attente de l’adversaire…",
+    "undoReqPrompt": "Votre adversaire demande à annuler le dernier coup.",
+    "undoAccepted": "Annulation acceptée.",
+    "undoDeclined": "L’adversaire a refusé l’annulation."
   },
   "de": {
     "name": "Deutsch",
@@ -1583,7 +1671,18 @@ const messages = {
     "assistUpdated": "Computerhilfe geändert auf: {mode}",
     "assistDeclined": "Gegner hat die Änderung abgelehnt.",
     "pvpAccept": "Annehmen",
-    "pvpDecline": "Ablehnen"
+    "pvpDecline": "Ablehnen",
+    "shareLink": "Link teilen",
+    "shareLinkDesc": "Systemfreigabe öffnen oder sauberen Link kopieren",
+    "sharedLink": "Link geteilt!",
+    "errorTitle": "Etwas ist schiefgelaufen.",
+    "errorHint": "Unerwarteter Fehler. Neu laden oder Einstellungen zurücksetzen.",
+    "errorReload": "Neu laden",
+    "errorReset": "Zurücksetzen",
+    "undoReqSent": "Rücknahme angefragt. Warte auf den Gegner…",
+    "undoReqPrompt": "Der Gegner möchte den letzten Zug zurücknehmen.",
+    "undoAccepted": "Rücknahme akzeptiert.",
+    "undoDeclined": "Der Gegner hat die Rücknahme abgelehnt."
   },
   "it": {
     "name": "Italiano",
@@ -1759,7 +1858,18 @@ const messages = {
     "assistUpdated": "Assistenza IA impostata su: {mode}",
     "assistDeclined": "L’avversario ha rifiutato la modifica.",
     "pvpAccept": "Accetta",
-    "pvpDecline": "Rifiuta"
+    "pvpDecline": "Rifiuta",
+    "shareLink": "Condividi link",
+    "shareLinkDesc": "Usa la condivisione di sistema o copia un link pulito",
+    "sharedLink": "Link condiviso!",
+    "errorTitle": "Qualcosa è andato storto.",
+    "errorHint": "Si è verificato un errore. Ricarica o ripristina le impostazioni.",
+    "errorReload": "Ricarica",
+    "errorReset": "Ripristina",
+    "undoReqSent": "Richiesta inviata. In attesa dell’avversario…",
+    "undoReqPrompt": "L’avversario chiede di annullare l’ultima mossa.",
+    "undoAccepted": "Annullamento accettato.",
+    "undoDeclined": "L’avversario ha rifiutato l’annullamento."
   },
   "ru": {
     "name": "Русский",
@@ -1935,7 +2045,18 @@ const messages = {
     "assistUpdated": "Помощь ИИ изменена: {mode}",
     "assistDeclined": "Соперник отклонил изменение.",
     "pvpAccept": "Принять",
-    "pvpDecline": "Отклонить"
+    "pvpDecline": "Отклонить",
+    "shareLink": "Поделиться ссылкой",
+    "shareLinkDesc": "Системное меню или копирование чистой ссылки",
+    "sharedLink": "Ссылка отправлена!",
+    "errorTitle": "Произошла ошибка.",
+    "errorHint": "Перезагрузите страницу или сбросьте сохранённые настройки.",
+    "errorReload": "Перезагрузить",
+    "errorReset": "Сбросить настройки",
+    "undoReqSent": "Запрос отправлен. Ожидание соперника…",
+    "undoReqPrompt": "Соперник просит отменить последний ход.",
+    "undoAccepted": "Отмена хода принята.",
+    "undoDeclined": "Соперник отклонил отмену хода."
   },
   "tr": {
     "name": "Türkçe",
@@ -2111,7 +2232,18 @@ const messages = {
     "assistUpdated": "YZ desteği ayarlandı: {mode}",
     "assistDeclined": "Rakip değişikliği reddetti.",
     "pvpAccept": "Kabul et",
-    "pvpDecline": "Reddet"
+    "pvpDecline": "Reddet",
+    "shareLink": "Bağlantıyı paylaş",
+    "shareLinkDesc": "Sistem paylaşımını kullan veya temiz bağlantı kopyala",
+    "sharedLink": "Bağlantı paylaşıldı!",
+    "errorTitle": "Bir hata oluştu.",
+    "errorHint": "Sayfayı yenileyin veya kayıtlı ayarları sıfırlayın.",
+    "errorReload": "Yenile",
+    "errorReset": "Ayarları sıfırla",
+    "undoReqSent": "Geri alma isteği gönderildi. Rakip bekleniyor…",
+    "undoReqPrompt": "Rakibiniz son hamleyi geri almak istiyor.",
+    "undoAccepted": "Geri alma kabul edildi.",
+    "undoDeclined": "Rakip geri alma isteğini reddetti."
   },
   "ar": {
     "name": "العربية",
@@ -2287,7 +2419,18 @@ const messages = {
     "assistUpdated": "تم ضبط مساعدة الحاسوب على: {mode}",
     "assistDeclined": "رفض الخصم تغيير المساعدة.",
     "pvpAccept": "قبول",
-    "pvpDecline": "رفض"
+    "pvpDecline": "رفض",
+    "shareLink": "مشاركة الرابط",
+    "shareLinkDesc": "استخدم قائمة المشاركة أو انسخ رابطًا نظيفًا",
+    "sharedLink": "تمت مشاركة الرابط!",
+    "errorTitle": "حدث خطأ غير متوقع.",
+    "errorHint": "أعد تحميل الصفحة أو أعد ضبط الإعدادات المحفوظة.",
+    "errorReload": "إعادة التحميل",
+    "errorReset": "إعادة الضبط",
+    "undoReqSent": "تم إرسال طلب التراجع. بانتظار الخصم…",
+    "undoReqPrompt": "يطلب الخصم التراجع عن النقلة الأخيرة.",
+    "undoAccepted": "تم قبول التراجع.",
+    "undoDeclined": "رفض الخصم طلب التراجع."
   },
   "hi": {
     "name": "हिन्दी",
@@ -2463,7 +2606,18 @@ const messages = {
     "assistUpdated": "कंप्यूटर सहायता सेट की गई: {mode}",
     "assistDeclined": "प्रतिद्वंद्वी ने बदलाव अस्वीकार कर दिया।",
     "pvpAccept": "स्वीकार करें",
-    "pvpDecline": "अस्वीकार करें"
+    "pvpDecline": "अस्वीकार करें",
+    "shareLink": "लिंक साझा करें",
+    "shareLinkDesc": "सिस्टम शेयर खोलें या साफ़ लिंक कॉपी करें",
+    "sharedLink": "लिंक साझा किया गया!",
+    "errorTitle": "कुछ गलत हो गया।",
+    "errorHint": "पेज रीलोड करें या सहेजी गई सेटिंग रीसेट करें।",
+    "errorReload": "रीलोड करें",
+    "errorReset": "सेटिंग रीसेट करें",
+    "undoReqSent": "वापसी अनुरोध भेजा गया। प्रतिद्वंद्वी की प्रतीक्षा…",
+    "undoReqPrompt": "प्रतिद्वंद्वी पिछली चाल वापस लेना चाहता है।",
+    "undoAccepted": "चाल वापसी स्वीकार की गई।",
+    "undoDeclined": "प्रतिद्वंद्वी ने वापसी अस्वीकार कर दी।"
   },
   "bn": {
     "name": "বাংলা",
@@ -2639,7 +2793,18 @@ const messages = {
     "assistUpdated": "কম্পিউটার সহায়তা নির্ধারিত: {mode}",
     "assistDeclined": "প্রতিপক্ষ পরিবর্তনটি প্রত্যাখ্যান করেছে।",
     "pvpAccept": "গ্রহণ",
-    "pvpDecline": "প্রত্যাখ্যান"
+    "pvpDecline": "প্রত্যাখ্যান",
+    "shareLink": "লিঙ্ক শেয়ার করুন",
+    "shareLinkDesc": "সিস্টেম শেয়ার খুলুন বা পরিষ্কার লিঙ্ক কপি করুন",
+    "sharedLink": "লিঙ্ক শেয়ার হয়েছে!",
+    "errorTitle": "একটি ত্রুটি ঘটেছে।",
+    "errorHint": "পৃষ্ঠাটি রিলোড করুন অথবা সংরক্ষিত সেটিংস রিসেট করুন।",
+    "errorReload": "রিলোড",
+    "errorReset": "সেটিংস রিসেট",
+    "undoReqSent": "পূর্বাবস্থার অনুরোধ পাঠানো হয়েছে। প্রতিপক্ষের অপেক্ষায়…",
+    "undoReqPrompt": "প্রতিপক্ষ শেষ চালটি ফিরিয়ে নিতে চাইছে।",
+    "undoAccepted": "অনুরোধ গৃহীত হয়েছে।",
+    "undoDeclined": "প্রতিপক্ষ অনুরোধ প্রত্যাখ্যান করেছে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2815,7 +2980,18 @@ const messages = {
     "assistUpdated": "Bantuan AI diatur ke: {mode}",
     "assistDeclined": "Lawan menolak perubahan bantuan.",
     "pvpAccept": "Terima",
-    "pvpDecline": "Tolak"
+    "pvpDecline": "Tolak",
+    "shareLink": "Bagikan tautan",
+    "shareLinkDesc": "Gunakan menu berbagi sistem atau salin tautan bersih",
+    "sharedLink": "Tautan dibagikan!",
+    "errorTitle": "Terjadi kesalahan.",
+    "errorHint": "Muat ulang halaman atau reset pengaturan tersimpan.",
+    "errorReload": "Muat ulang",
+    "errorReset": "Reset pengaturan",
+    "undoReqSent": "Permintaan urungkan dikirim. Menunggu lawan…",
+    "undoReqPrompt": "Lawan meminta untuk mengurungkan langkah terakhir.",
+    "undoAccepted": "Urungkan diterima.",
+    "undoDeclined": "Lawan menolak permintaan urungkan."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2991,7 +3167,18 @@ const messages = {
     "assistUpdated": "Hỗ trợ AI đã đổi thành: {mode}",
     "assistDeclined": "Đối thủ đã từ chối thay đổi.",
     "pvpAccept": "Đồng ý",
-    "pvpDecline": "Từ chối"
+    "pvpDecline": "Từ chối",
+    "shareLink": "Chia sẻ liên kết",
+    "shareLinkDesc": "Dùng chia sẻ hệ thống hoặc sao chép liên kết sạch",
+    "sharedLink": "Đã chia sẻ liên kết!",
+    "errorTitle": "Đã xảy ra lỗi.",
+    "errorHint": "Tải lại trang hoặc đặt lại cài đặt đã lưu.",
+    "errorReload": "Tải lại",
+    "errorReset": "Đặt lại cài đặt",
+    "undoReqSent": "Đã gửi yêu cầu đi lại. Đang chờ đối thủ…",
+    "undoReqPrompt": "Đối thủ xin đi lại nước vừa rồi.",
+    "undoAccepted": "Đã chấp nhận đi lại.",
+    "undoDeclined": "Đối thủ từ chối đi lại."
   },
   "th": {
     "name": "ไทย",
@@ -3167,7 +3354,18 @@ const messages = {
     "assistUpdated": "เปลี่ยนตัวช่วยคอมพิวเตอร์เป็น: {mode}",
     "assistDeclined": "คู่แข่งปฏิเสธการเปลี่ยนแปลง",
     "pvpAccept": "ตกลง",
-    "pvpDecline": "ปฏิเสธ"
+    "pvpDecline": "ปฏิเสธ",
+    "shareLink": "แชร์ลิงก์",
+    "shareLinkDesc": "เปิดเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
+    "sharedLink": "แชร์ลิงก์แล้ว!",
+    "errorTitle": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+    "errorHint": "โหลดหน้าใหม่หรือรีเซ็ตการตั้งค่าที่บันทึกไว้",
+    "errorReload": "โหลดใหม่",
+    "errorReset": "รีเซ็ตการตั้งค่า",
+    "undoReqSent": "ส่งคำขอเดินใหม่แล้ว กำลังรอคู่แข่ง…",
+    "undoReqPrompt": "คู่แข่งขอเดินตาที่แล้วใหม่ คุณยอมรับหรือไม่?",
+    "undoAccepted": "ยอมรับการเดินใหม่แล้ว",
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอเดินใหม่"
   }
 };
 

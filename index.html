@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Gomoku — a calm, offline-ready 15x15 Five in a Row game with Free-style and Renju rules, VCF/PVS 6-level AI, move evaluation, and online P2P rooms.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gomoku">
+  <meta property="og:description" content="Gomoku — a calm, offline-ready 15x15 Five in a Row game with Free-style and Renju rules, VCF/PVS 6-level AI, move evaluation, and online P2P rooms.">
   <title>Gomoku</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -58,6 +61,7 @@
           </select>
           <button id="pvpRulesBtn" type="button" class="mini-pill subtle-pill" hidden data-text="assistRule">Computer assist</button>
           <button id="forbiddenToggleBtn" type="button" class="mini-pill subtle-pill" hidden data-text="forbiddenHints">Forbidden ✕</button>
+          <button id="shareGameBtn" type="button" class="mini-pill share-pill" hidden data-text="share">Share</button>
           <span id="statusMeta" dir="ltr"></span>
         </div>
       </div>
@@ -325,6 +329,10 @@
       <span id="shareRoomDesc" class="export-pair-desc"></span>
     </div>
     <div class="export-grid">
+      <button id="shareLinkBtn" type="button" class="export-card export-card-wide export-card-accent">
+        <strong data-text="shareLink">Share link</strong>
+        <span data-text="shareLinkDesc">Use system share sheet or copy a clean link</span>
+      </button>
       <button id="shareBoardBtn" type="button" class="export-card export-card-wide">
         <strong data-text="shareBoard">Share board image + link</strong>
         <span data-text="shareBoardDesc">Export crisp PNG board with position link</span>
@@ -438,5 +446,17 @@
   </dialog>
 
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <aside id="errorEscape" class="error-escape" hidden role="alert" aria-live="assertive">
+    <div class="error-escape-copy">
+      <strong data-text="errorTitle">Something went wrong.</strong>
+      <span data-text="errorHint">Your current page hit an unexpected error. You can reload or reset saved settings.</span>
+    </div>
+    <div class="error-escape-actions">
+      <button id="errorResetBtn" type="button" class="danger-btn" data-text="errorReset">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="primary-btn" data-text="errorReload">Reload</button>
+      <button id="errorDismissBtn" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+  </aside>
 </body>
 </html>

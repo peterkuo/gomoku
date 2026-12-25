@@ -7,16 +7,79 @@
   const LEVEL_KEY = 'gomoku.level';
   const RULE_KEY = 'gomoku.rule';
   const EVAL_STRENGTH_KEY = 'gomoku.evalStrength';
+  const PREFS_KEY = 'gomoku.prefs';
+  const PREFS_SCHEMA = 1;
+  const CANONICAL_URL = 'https://peterkuo.github.io/gomoku/';
 
   const E = GomokuEngine;
   const AI = GomokuAI;
   const Classics = typeof GomokuClassics !== 'undefined' ? GomokuClassics : { GAMES: [], getTitle: g => g.id, getNote: () => '' };
   const P2P = GomokuP2P;
 
+  // --- Safe versioned preferences persistence ---
+  function loadPrefs() {
+    const defaults = {
+      schemaVersion: PREFS_SCHEMA,
+      lang: null,
+      level: 3,
+      rule: E.RULES.FREE,
+      evalStrength: 'deep',
+      showForbidden: true
+    };
+    let parsed = null;
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        const candidate = JSON.parse(raw);
+        if (candidate && typeof candidate === 'object' && candidate.schemaVersion === PREFS_SCHEMA) {
+          parsed = candidate;
+        }
+      }
+    } catch {}
+    if (parsed) {
+      return {
+        schemaVersion: PREFS_SCHEMA,
+        lang: matchLanguage(parsed.lang) || null,
+        level: (Number.isInteger(parsed.level) && parsed.level >= 1 && parsed.level <= 6) ? parsed.level : defaults.level,
+        rule: (parsed.rule === E.RULES.RENJU || parsed.rule === E.RULES.FREE) ? parsed.rule : defaults.rule,
+        evalStrength: (parsed.evalStrength === 'fast' || parsed.evalStrength === 'deep' || parsed.evalStrength === 'ultra')
+          ? parsed.evalStrength : defaults.evalStrength,
+        showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden
+      };
+    }
+    // Migrate legacy individual keys safely if present
+    try {
+      defaults.lang = matchLanguage(localStorage.getItem(LANG_KEY)) || null;
+      const lv = Number(localStorage.getItem(LEVEL_KEY));
+      if (lv >= 1 && lv <= 6) defaults.level = lv;
+      const rl = localStorage.getItem(RULE_KEY);
+      if (rl === E.RULES.RENJU || rl === E.RULES.FREE) defaults.rule = rl;
+      const es = localStorage.getItem(EVAL_STRENGTH_KEY);
+      if (es === 'fast' || es === 'deep' || es === 'ultra') defaults.evalStrength = es;
+    } catch {}
+    return defaults;
+  }
+
+  const prefs = loadPrefs();
+  function savePrefs(patch) {
+    Object.assign(prefs, patch, { schemaVersion: PREFS_SCHEMA });
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch {}
+  }
+  function resetPrefs() {
+    for (const k of [PREFS_KEY, LANG_KEY, LEVEL_KEY, RULE_KEY, EVAL_STRENGTH_KEY]) {
+      try { localStorage.removeItem(k); } catch {}
+    }
+  }
+  function safeReload() {
+    if (typeof window.__gomokuReload === 'function') window.__gomokuReload();
+    else history.go(0);
+  }
+
   // --- Language setup ---
   const languageEl = el('language');
-  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-  try { langChoice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+  let langChoice = matchLanguage(new URLSearchParams(location.search).get('lang')) || prefs.lang;
   el('version').textContent = RELEASE;
   languageEl.add(new Option('', 'auto'));
   for (const [code, text] of Object.entries(messages)) languageEl.add(new Option(text.name, code));
@@ -30,17 +93,9 @@
   }
 
   // --- App state ---
-  let savedLevel = 3;
-  let savedRule = E.RULES.FREE;
-  let savedEvalStrength = 'deep';
-  try {
-    const lv = Number(localStorage.getItem(LEVEL_KEY));
-    if (lv >= 1 && lv <= 6) savedLevel = lv;
-    const rl = localStorage.getItem(RULE_KEY);
-    if (rl === E.RULES.RENJU || rl === E.RULES.FREE) savedRule = rl;
-    const es = localStorage.getItem(EVAL_STRENGTH_KEY);
-    if (es === 'fast' || es === 'deep' || es === 'ultra') savedEvalStrength = es;
-  } catch {}
+  let savedLevel = prefs.level;
+  let savedRule = prefs.rule;
+  let savedEvalStrength = prefs.evalStrength;
 
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'study' | 'setup'
   let aiLevel = savedLevel;
@@ -51,8 +106,9 @@
   let evalOn = false;
   let evalResults = [];
   let evalStrength = savedEvalStrength;
-  let showForbidden = true;
+  let showForbidden = prefs.showForbidden;
   let toastTimer = null;
+  let toastFadeTimer = null;
   let lastActionEl = null;
 
   // Study mode state
@@ -111,9 +167,13 @@
     el('pvpConsentText').textContent = '';
   }
 
-  function showConsentBanner(nextAssist) {
-    pendingConsent = { type: 'assist', assist: nextAssist };
-    el('pvpConsentText').textContent = tr('assistReqPrompt').replace('{mode}', assistLabel(nextAssist));
+  function showConsentBanner(consent) {
+    pendingConsent = consent;
+    if (consent.type === 'undo') {
+      el('pvpConsentText').textContent = tr('undoReqPrompt');
+    } else {
+      el('pvpConsentText').textContent = tr('assistReqPrompt').replace('{mode}', assistLabel(consent.assist));
+    }
     el('pvpConsentBanner').hidden = false;
   }
 
@@ -142,14 +202,27 @@
   el('pvpLocalRuleSelect').value = state.rule;
 
   // --- Anchored Top-Layer Toast (#appToast) ---
+  function hideToast() {
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    const toast = el('appToast');
+    if (!toast) return;
+    toast.classList.remove('is-fading', 'is-open');
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }
+
   function showToast(msg, opts = {}) {
     if (!msg) return;
     const toast = el('appToast');
     if (!toast) return;
     const prefix = opts.warn ? '⚠ ' : '✓ ';
     toast.textContent = prefix + msg;
+    toast.classList.remove('is-fading');
     toast.classList.toggle('is-warn', Boolean(opts.warn));
-    if (toastTimer) clearTimeout(toastTimer);
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
     if (typeof toast.showPopover === 'function') {
       try {
         if (toast.matches(':popover-open')) toast.hidePopover();
@@ -186,14 +259,36 @@
       toast.style.bottom = '';
     }
 
-    toastTimer = setTimeout(() => {
-      if (typeof toast.hidePopover === 'function') {
-        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-      }
-      toast.classList.remove('is-open');
-      toastTimer = null;
-    }, opts.ms || 2500);
+    const duration = opts.ms || (opts.warn ? 2600 : 1800);
+    toastFadeTimer = setTimeout(() => {
+      toast.classList.add('is-fading');
+      toastFadeTimer = null;
+    }, Math.max(200, duration - 220));
+    toastTimer = setTimeout(hideToast, duration);
   }
+
+  // --- Global error escape hatch ---
+  function showErrorEscape() {
+    const box = el('errorEscape');
+    if (box) box.hidden = false;
+  }
+  const errorReloadBtn = el('errorReloadBtn');
+  if (errorReloadBtn) errorReloadBtn.onclick = () => safeReload();
+  const errorResetBtn = el('errorResetBtn');
+  if (errorResetBtn) errorResetBtn.onclick = () => { resetPrefs(); safeReload(); };
+  const errorDismissBtn = el('errorDismissBtn');
+  if (errorDismissBtn) errorDismissBtn.onclick = () => { el('errorEscape').hidden = true; };
+
+  window.addEventListener('error', event => {
+    const msg = String(event && event.message || '');
+    if (/ResizeObserver loop/i.test(msg)) return;
+    showErrorEscape();
+  });
+  window.addEventListener('unhandledrejection', event => {
+    const reason = event && event.reason;
+    if (reason && reason.name === 'AbortError') return;
+    showErrorEscape();
+  });
 
   async function copyText(str, okMsg, anchorEl) {
     let copied = false;
@@ -516,6 +611,11 @@
     forbBtn.hidden = state.rule !== E.RULES.RENJU || mode === 'setup';
     forbBtn.classList.toggle('active', showForbidden);
 
+    const shareGameBtn = el('shareGameBtn');
+    if (shareGameBtn) {
+      shareGameBtn.hidden = !((state.status === 'win' || state.status === 'draw') && mode !== 'setup');
+    }
+
     // Show "▶ Let AI move" when reviewing history (or after swap/undo) on AI's turn
     const canResumeAi = mode === 'ai' && state.status === 'playing' && !aiThinking && state.turn !== humanColor;
     el('resumeAiBtn').hidden = !canResumeAi;
@@ -660,7 +760,7 @@
     studyReturnBackup = null;
     if (mode === 'study' || mode === 'setup') mode = 'ai';
     const nextRule = ruleOverride || state.rule;
-    try { localStorage.setItem(RULE_KEY, nextRule); } catch {}
+    savePrefs({ rule: nextRule });
     state = E.createState(nextRule);
     el('pvpRuleSelect').value = state.rule;
     el('pvpLocalRuleSelect').value = state.rule;
@@ -680,11 +780,8 @@
     if (aiThinking || state.history.length === 0) return;
     if (mode === 'online') {
       if (!pvpSession || !pvpConnected || pvpRole === 'spectator') return;
-      E.undoMove(state);
-      const pkt = { type: 'undo', ply: state.history.length };
-      pvpSession.send(pkt);
-      if (pvpRole === 'host') pvpSession.sendToSpectators(pkt);
-      renderAll();
+      pvpSession.send({ type: 'undo_req', ply: state.history.length });
+      showToast(tr('undoReqSent'), { anchor: el('undoBtn') });
       return;
     }
     if (mode === 'ai') {
@@ -736,18 +833,19 @@
 
   el('evalStrengthSelect').onchange = () => {
     evalStrength = el('evalStrengthSelect').value || 'deep';
-    try { localStorage.setItem(EVAL_STRENGTH_KEY, evalStrength); } catch {}
+    savePrefs({ evalStrength });
     if (evalOn) renderAll();
   };
 
   el('forbiddenToggleBtn').onclick = () => {
     showForbidden = !showForbidden;
+    savePrefs({ showForbidden });
     renderAll();
   };
 
   levelSelect.onchange = () => {
     aiLevel = Number(levelSelect.value) || 3;
-    try { localStorage.setItem(LEVEL_KEY, String(aiLevel)); } catch {}
+    savePrefs({ level: aiLevel });
     if (evalOn && mode === 'ai') renderAll();
   };
 
@@ -1072,7 +1170,7 @@
     mode = 'ai';
     humanColor = setupTurn;
     studyReturnBackup = null;
-    try { localStorage.setItem(RULE_KEY, setupRule); } catch {}
+    savePrefs({ rule: setupRule });
     renderAll();
   };
 
@@ -1136,34 +1234,42 @@
   const shareDialog = el('shareDialog');
   const qrDialog = el('qrDialog');
 
+  function cleanBaseUrl() {
+    if (location.protocol === 'file:') return CANONICAL_URL;
+    return location.origin + location.pathname;
+  }
+
   function buildPositionUrl() {
+    const u = new URL(cleanBaseUrl());
     const isCustom = Boolean(state.baseBoard) || mode === 'setup';
     if (isCustom) {
-      const pos = E.encodeBoard(state.board);
-      const turn = state.turn === E.WHITE ? 'w' : 'b';
-      if (location.protocol === 'file:') {
-        return '?pos=' + pos + '&turn=' + turn + '&rule=' + state.rule;
-      }
-      const u = new URL(location.href);
-      u.searchParams.delete('room');
-      u.searchParams.delete('m');
-      u.searchParams.set('pos', pos);
-      u.searchParams.set('turn', turn);
+      u.searchParams.set('pos', E.encodeBoard(state.board));
+      u.searchParams.set('turn', state.turn === E.WHITE ? 'w' : 'b');
       u.searchParams.set('rule', state.rule);
       return u.toString();
     }
     const movesStr = state.history.map(m => E.coordLabel(m.r, m.c)).join(',');
-    if (location.protocol === 'file:') {
-      return '?rule=' + state.rule + (movesStr ? '&m=' + movesStr : '');
+    if (movesStr) {
+      u.searchParams.set('rule', state.rule);
+      u.searchParams.set('m', movesStr);
+    } else if (state.rule === E.RULES.RENJU) {
+      u.searchParams.set('rule', state.rule);
     }
-    const u = new URL(location.href);
-    u.searchParams.delete('room');
-    u.searchParams.delete('pos');
-    u.searchParams.delete('turn');
-    u.searchParams.set('rule', state.rule);
-    if (movesStr) u.searchParams.set('m', movesStr);
-    else u.searchParams.delete('m');
     return u.toString();
+  }
+
+  async function shareCurrentLink(anchorEl) {
+    const url = buildPositionUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: tr('appTitle'), url });
+        showToast(tr('sharedLink'), { anchor: anchorEl });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(url, tr('copiedLink'), anchorEl);
   }
 
   function buildNotationText() {
@@ -1203,6 +1309,9 @@
   }
 
   el('quickShareBtn').onclick = () => openShareDialog();
+  const shareGameBtnEl = el('shareGameBtn');
+  if (shareGameBtnEl) shareGameBtnEl.onclick = () => shareCurrentLink(shareGameBtnEl);
+  el('shareLinkBtn').onclick = () => shareCurrentLink(el('shareLinkBtn'));
 
   el('shareRoomLinkBtn').onclick = () => {
     if (!pvpSession) return;
@@ -1286,7 +1395,9 @@
         await navigator.share({ title: tr('appTitle'), url, files: [file] });
         showToast(tr('sharedBoard'), { anchor: btn });
         return;
-      } catch {}
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
     }
     if (file) {
       const dlUrl = URL.createObjectURL(file);
@@ -1461,13 +1572,28 @@
           if (state.history.length > 0) E.undoMove(state);
           if (pvpRole === 'host') pvpSession.sendToSpectators(msg);
           renderAll();
+        } else if (msg.type === 'undo_req') {
+          if (pvpRole !== 'spectator' && state.history.length > 0) {
+            showConsentBanner({ type: 'undo', ply: msg.ply });
+          }
+        } else if (msg.type === 'undo_res') {
+          if (msg.accept) {
+            if (state.history.length > 0) E.undoMove(state);
+            hideConsentBanner();
+            if (pvpRole === 'host') pvpSession.sendToSpectators({ type: 'undo', ply: state.history.length });
+            renderAll();
+            showToast(tr('undoAccepted'));
+          } else {
+            showToast(tr('undoDeclined'), { warn: true });
+          }
         } else if (msg.type === 'newgame') {
+          hideConsentBanner();
           state = E.createState(msg.rule === E.RULES.RENJU ? E.RULES.RENJU : E.RULES.FREE);
           if (pvpRole === 'host') pvpSession.sendToSpectators(msg);
           renderAll();
         } else if (msg.type === 'assist_req') {
           if (pvpRole !== 'spectator') {
-            showConsentBanner(P2P.normalizeAssistMode(msg.assist));
+            showConsentBanner({ type: 'assist', assist: P2P.normalizeAssistMode(msg.assist) });
           }
         } else if (msg.type === 'assist_res') {
           if (msg.accept) {
@@ -1543,8 +1669,17 @@
       hideConsentBanner();
       return;
     }
-    const next = P2P.normalizeAssistMode(pendingConsent.assist);
+    const req = pendingConsent;
     hideConsentBanner();
+    if (req.type === 'undo') {
+      if (state.history.length > 0) E.undoMove(state);
+      pvpSession.send({ type: 'undo_res', accept: true, ply: state.history.length });
+      if (pvpRole === 'host') pvpSession.sendToSpectators({ type: 'undo', ply: state.history.length });
+      renderAll();
+      showToast(tr('undoAccepted'));
+      return;
+    }
+    const next = P2P.normalizeAssistMode(req.assist);
     pvpAssistMode = next;
     el('pvpMidAssistSelect').value = pvpAssistMode;
     if (!canUseEval()) evalOn = false;
@@ -1557,7 +1692,11 @@
 
   el('pvpDeclineBtn').onclick = () => {
     if (pendingConsent && pvpSession && pvpConnected) {
-      pvpSession.send({ type: 'assist_res', accept: false, assist: pendingConsent.assist });
+      if (pendingConsent.type === 'undo') {
+        pvpSession.send({ type: 'undo_res', accept: false });
+      } else {
+        pvpSession.send({ type: 'assist_res', accept: false, assist: pendingConsent.assist });
+      }
     }
     hideConsentBanner();
   };
@@ -1587,6 +1726,7 @@
     languageEl.value = langChoice || 'auto';
     for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
     el('pvpCloseBtn').setAttribute('aria-label', t.close);
+    if (el('errorDismissBtn')) el('errorDismissBtn').setAttribute('aria-label', t.close);
     el('quickShareBtn').setAttribute('aria-label', t.share);
     el('quickShareBtn').title = t.share;
     levelSelect.setAttribute('aria-label', t.difficulty);
@@ -1598,7 +1738,9 @@
     el('pvpCodeInput').placeholder = t.pvpEnterCode;
     el('ioImportInput').placeholder = t.ioImportPlaceholder;
     if (pendingConsent) {
-      el('pvpConsentText').textContent = t.assistReqPrompt.replace('{mode}', assistLabel(pendingConsent.assist));
+      el('pvpConsentText').textContent = pendingConsent.type === 'undo'
+        ? t.undoReqPrompt
+        : t.assistReqPrompt.replace('{mode}', assistLabel(pendingConsent.assist));
     }
     for (const node of document.querySelectorAll('[data-text]')) {
       const val = t[node.dataset.text];
@@ -1614,10 +1756,7 @@
 
   languageEl.onchange = () => {
     langChoice = matchLanguage(languageEl.value);
-    try {
-      if (langChoice) localStorage.setItem(LANG_KEY, langChoice);
-      else localStorage.removeItem(LANG_KEY);
-    } catch {}
+    savePrefs({ lang: langChoice || null });
     if (location.protocol !== 'file:') {
       const url = new URL(location.href);
       url.searchParams.delete('lang');
@@ -1627,6 +1766,21 @@
   };
   window.addEventListener('languagechange', () => { if (!langChoice) translate(); });
   el('help').onclick = () => helpDialog.showModal();
+
+  // Unified keyboard shortcuts: '?' opens Help, 'Esc' clears transient toast (dialogs handle Esc natively).
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented) return;
+    const tgt = event.target;
+    const isEditing = tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
+    if (event.key === '?' && !isEditing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (!document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        helpDialog.showModal();
+      }
+    } else if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+      hideToast();
+    }
+  });
 
   // --- Load shared URL position or room on startup ---
   const params = new URLSearchParams(location.search);

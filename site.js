@@ -1,6 +1,9 @@
 'use strict';
 
 // Preserve any game in progress before applying an installed-app update.
+if (typeof window !== 'undefined') {
+  window.__gomokuReload = () => location.reload();
+}
 function canApplyUpdate() {
   if (typeof window !== 'undefined' && typeof window.__gomokuCanUpdate === 'function') {
     return window.__gomokuCanUpdate();

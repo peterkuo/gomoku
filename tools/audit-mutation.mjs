@@ -83,8 +83,8 @@ const mutations = [
     id: 'M11-break-draw-detection',
     severity: 'P1',
     desc: 'Break full-board draw detection (225 -> 226)',
-    find: 'else if (state.history.length >= CELLS)',
-    replace: 'else if (state.history.length >= CELLS + 1)'
+    find: 'let full = !state.baseBoard && state.history.length >= CELLS;',
+    replace: 'let full = !state.baseBoard && state.history.length >= CELLS + 1;'
   },
   {
     id: 'M12-break-undo-clear',

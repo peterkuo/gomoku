@@ -1,0 +1,44 @@
+name: Verify Web App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Static, offline & unit verification
+        run: node --test tools/verify.mjs tests/gomoku.test.mjs
+      - name: 6-layer reference, symmetry, tactical & P2P fault audit
+        run: node tools/audit-gomoku.mjs
+      - name: Targeted mutation audit
+        run: node tools/audit-mutation.mjs
+      - name: Post-deploy Pages smoke check (public main push)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+        continue-on-error: true
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          sleep 20
+          node -e "
+            const fs = require('node:fs');
+            const expected = fs.readFileSync('version.js','utf8').match(/RELEASE\s*=\s*'([^']+)'/)?.[1] || '';
+            const base = 'https://${OWNER}.github.io/${REPO}/';
+            Promise.all([fetch(base), fetch(base+'version.js'), fetch(base+'offline.html')]).then(async ([h,v,o]) => {
+              const vt = v.ok ? await v.text() : '';
+              const issues = [];
+              if (!h.ok) issues.push('index HTTP ' + h.status);
+              if (!v.ok) issues.push('version.js HTTP ' + v.status);
+              if (!o.ok) issues.push('offline.html HTTP ' + o.status);
+              if (expected && !vt.includes(expected)) issues.push('version mismatch: ' + expected);
+              if (issues.length) { console.error('FAIL pages-smoke:', issues.join('; ')); process.exit(1); }
+              console.log('PASS pages-smoke:', base, expected);
+            });
+          "
