@@ -16,6 +16,12 @@
   const Classics = typeof GomokuClassics !== 'undefined' ? GomokuClassics : { GAMES: [], getTitle: g => g.id, getNote: () => '' };
   const P2P = GomokuP2P;
 
+  function isCoarsePointer() {
+    try {
+      return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    } catch { return false; }
+  }
+
   // --- Safe versioned preferences persistence ---
   function loadPrefs() {
     const defaults = {
@@ -24,7 +30,8 @@
       level: 3,
       rule: E.RULES.FREE,
       evalStrength: 'deep',
-      showForbidden: true
+      showForbidden: true,
+      tapConfirm: null
     };
     let parsed = null;
     try {
@@ -44,7 +51,8 @@
         rule: (parsed.rule === E.RULES.RENJU || parsed.rule === E.RULES.FREE) ? parsed.rule : defaults.rule,
         evalStrength: (parsed.evalStrength === 'fast' || parsed.evalStrength === 'deep' || parsed.evalStrength === 'ultra')
           ? parsed.evalStrength : defaults.evalStrength,
-        showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden
+        showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden,
+        tapConfirm: typeof parsed.tapConfirm === 'boolean' ? parsed.tapConfirm : null
       };
     }
     // Migrate legacy individual keys safely if present
@@ -105,11 +113,20 @@
   let aiTimer = null;
   let evalOn = false;
   let evalResults = [];
+  let evalThinking = false;
+  let evalTimer = null;
+  let evalToken = 0;
   let evalStrength = savedEvalStrength;
   let showForbidden = prefs.showForbidden;
+  let tapConfirmChoice = prefs.tapConfirm; // null = auto (on for coarse pointer)
+  let pendingTap = null; // { r, c } preview before confirmation
   let toastTimer = null;
   let toastFadeTimer = null;
   let lastActionEl = null;
+
+  function isTapConfirmEnabled() {
+    return typeof tapConfirmChoice === 'boolean' ? tapConfirmChoice : isCoarsePointer();
+  }
 
   // Study mode state
   let studyGame = null;
@@ -200,6 +217,16 @@
   el('evalStrengthSelect').value = evalStrength;
   el('pvpRuleSelect').value = state.rule;
   el('pvpLocalRuleSelect').value = state.rule;
+  const tapConfirmToggle = el('tapConfirmToggle');
+  if (tapConfirmToggle) {
+    tapConfirmToggle.checked = isTapConfirmEnabled();
+    tapConfirmToggle.onchange = () => {
+      tapConfirmChoice = Boolean(tapConfirmToggle.checked);
+      pendingTap = null;
+      savePrefs({ tapConfirm: tapConfirmChoice });
+      renderBoard();
+    };
+  }
 
   // --- Anchored Top-Layer Toast (#appToast) ---
   function hideToast() {
@@ -444,13 +471,32 @@
         if (lastMove && lastMove.r === r && lastMove.c === c) {
           stoneGroup.appendChild(svgEl('circle', {
             cx: x, cy: y, r: 3.4,
-            fill: cell === E.BLACK ? '#f2c14e' : '#c64638',
-            'data-share-omit': '1'
+            fill: cell === E.BLACK ? '#f2c14e' : '#c64638'
           }));
         }
       }
     }
     svg.appendChild(stoneGroup);
+
+    // Tap-to-confirm ghost stone preview
+    if (pendingTap && state.status === 'playing' && mode !== 'setup' &&
+        state.board[pendingTap.r * E.SIZE + pendingTap.c] === E.EMPTY) {
+      const { x, y } = coordXY(pendingTap.r, pendingTap.c);
+      const pg = svgEl('g', { 'data-share-omit': '1', 'pointer-events': 'none' });
+      pg.appendChild(svgEl('circle', {
+        cx: x, cy: y, r: 12.6,
+        fill: state.turn === E.BLACK ? 'url(#blackStone)' : 'url(#whiteStone)',
+        opacity: 0.48
+      }));
+      pg.appendChild(svgEl('circle', {
+        cx: x, cy: y, r: 14.2,
+        fill: 'none',
+        stroke: '#38574a',
+        'stroke-width': 2,
+        'stroke-dasharray': '4 3'
+      }));
+      svg.appendChild(pg);
+    }
 
     // Interactive click targets on empty cells (or all 225 cells in setup mode)
     const hitGroup = svgEl('g', { 'data-share-omit': '1' });
@@ -485,7 +531,7 @@
         });
         label.textContent = ev.forcedWin ? tr('forcedWinTag') : (ev.winPct + '%');
         g.appendChild(label);
-        g.addEventListener('click', () => handleCellClick(ev.r, ev.c));
+        g.addEventListener('click', () => handleCellClick(ev.r, ev.c, { direct: true }));
         eg.appendChild(g);
       });
       svg.appendChild(eg);
@@ -589,7 +635,8 @@
       modeBadge.textContent = tr('modeLocal') + ' · ' + ruleTxt;
       modeBadge.className = 'mode-badge' + (state.rule === E.RULES.RENJU ? ' is-renju' : '');
     } else {
-      modeBadge.textContent = tr('modeAi') + ' · ' + ruleTxt;
+      const sideMark = humanColor === E.BLACK ? '● ' : '○ ';
+      modeBadge.textContent = sideMark + tr('modeAi') + ' · ' + ruleTxt;
       modeBadge.className = 'mode-badge' + (state.rule === E.RULES.RENJU ? ' is-renju' : '');
     }
 
@@ -637,15 +684,23 @@
       const turnLabel = state.turn === E.BLACK ? tr('turnBlack') : tr('turnWhite');
       const specTxt = pvpSpectatorCount > 0 ? ' · ' + tr('pvpSpectators') + ' ' + pvpSpectatorCount : '';
       st.textContent = turnLabel + specTxt;
+    } else if (mode === 'ai') {
+      dot.className = 'stone-dot ' + (state.turn === E.BLACK ? 'black' : 'white');
+      const turnLabel = state.turn === E.BLACK ? tr('turnBlack') : tr('turnWhite');
+      st.textContent = state.turn === humanColor
+        ? (turnLabel + ' (' + tr('youTag') + ')')
+        : (turnLabel + ' (AI)');
     } else {
       dot.className = 'stone-dot ' + (state.turn === E.BLACK ? 'black' : 'white');
       st.textContent = state.turn === E.BLACK ? tr('turnBlack') : tr('turnWhite');
     }
 
     const totalPlies = state.history.length + state.redoStack.length;
-    el('statusMeta').textContent = state.redoStack.length > 0
-      ? (state.history.length + ' / ' + totalPlies)
-      : (tr('movesCount') + ' ' + state.history.length);
+    el('statusMeta').textContent = evalThinking
+      ? tr('evalThinking')
+      : (state.redoStack.length > 0
+        ? (state.history.length + ' / ' + totalPlies)
+        : (tr('movesCount') + ' ' + state.history.length));
 
     el('undoBtn').disabled = aiThinking || state.history.length === 0 || (mode === 'online' && pvpRole === 'spectator');
     el('redoBtn').disabled = aiThinking || state.redoStack.length === 0 || mode === 'online';
@@ -658,23 +713,64 @@
     return 1100;
   }
 
-  function refreshEval() {
+  function cancelEval() {
+    evalToken++;
+    if (evalTimer) { clearTimeout(evalTimer); evalTimer = null; }
+    evalThinking = false;
+  }
+
+  function scheduleEval() {
+    cancelEval();
     evalResults = [];
-    if (evalOn && state.status === 'playing' && !aiThinking && canUseEval()) {
-      evalResults = AI.evaluateMoves(state, 6, {
-        timeMs: evalBudgetMs(),
-        opponentLevel: mode === 'ai' ? aiLevel : 6
+    if (!(evalOn && state.status === 'playing' && !aiThinking && canUseEval())) return;
+    evalThinking = true;
+    const myToken = evalToken;
+    const expectedKey = E.positionKey(state);
+    const snapshot = E.cloneState(state);
+    const budget = evalBudgetMs();
+    const oppLevel = mode === 'ai' ? aiLevel : 6;
+
+    const run = () => {
+      evalTimer = setTimeout(() => {
+        evalTimer = null;
+        if (myToken !== evalToken) return;
+        const results = AI.evaluateMoves(snapshot, 6, {
+          timeMs: budget,
+          opponentLevel: oppLevel
+        });
+        if (myToken !== evalToken || !evalOn || aiThinking || state.status !== 'playing' || !canUseEval()) return;
+        if (E.positionKey(state) !== expectedKey) return;
+        evalResults = results;
+        evalThinking = false;
+        updateStatus();
+        renderBoard();
+      }, 0);
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        if (myToken === evalToken) run();
       });
+    } else {
+      run();
     }
   }
 
   function renderAll() {
-    refreshEval();
+    cancelEval();
+    evalResults = [];
+    if (pendingTap && (state.status !== 'playing' || mode === 'setup' ||
+        state.board[pendingTap.r * E.SIZE + pendingTap.c] !== E.EMPTY)) {
+      pendingTap = null;
+    }
+    const shouldEval = evalOn && state.status === 'playing' && !aiThinking && canUseEval();
+    if (shouldEval) evalThinking = true;
     updateStatus();
     if (mode === 'study') renderStudyBar();
     else if (mode === 'setup') updateSetupUI();
     else renderMoveLog();
     renderBoard();
+    if (shouldEval) scheduleEval();
   }
 
   function cancelAI() {
@@ -686,6 +782,8 @@
     if (mode !== 'ai' || state.status !== 'playing') return;
     if (state.turn === humanColor) return;
     cancelAI();
+    cancelEval();
+    evalResults = [];
     aiThinking = true;
     updateStatus();
     aiTimer = setTimeout(() => {
@@ -699,8 +797,9 @@
     }, 50);
   }
 
-  function handleCellClick(r, c) {
+  function handleCellClick(r, c, opts) {
     if (mode === 'setup') {
+      pendingTap = null;
       const idx = E.idxOf(r, c);
       setupBoard[idx] = setupBoard[idx] === setupBrush ? E.EMPTY : setupBrush;
       state = E.loadCustomPosition(setupBoard, setupTurn, setupRule);
@@ -710,6 +809,14 @@
 
     if (mode === 'study') {
       if (!studyGuess || studyPly >= studyStates.length - 1 || !studyGame) return;
+      if (isTapConfirmEnabled() && !(opts && opts.direct)) {
+        if (!pendingTap || pendingTap.r !== r || pendingTap.c !== c) {
+          pendingTap = { r, c };
+          renderBoard();
+          return;
+        }
+        pendingTap = null;
+      }
       const expected = String(studyGame.moves[studyPly] || '').toUpperCase();
       const clicked = E.coordLabel(r, c);
       if (clicked === expected) {
@@ -718,6 +825,7 @@
         el('studyStatus').textContent = tr('studyGuessRight');
       } else {
         el('studyStatus').textContent = tr('studyGuessWrong');
+        renderBoard();
       }
       return;
     }
@@ -727,9 +835,19 @@
       if (!pvpSession || !pvpConnected || pvpRole === 'spectator') return;
       if (state.turn !== pvpMyColor) return;
     } else if (mode === 'ai' && state.turn !== humanColor) {
-      // Allow playing from a reviewed historical position on AI's turn by switching human side? No, let user click board directly to branch!
       // If reviewing history (redoStack > 0), allow branching freely; otherwise wait for AI.
       if (state.redoStack.length === 0) return;
+    }
+
+    if (isTapConfirmEnabled() && !(opts && opts.direct)) {
+      if (!pendingTap || pendingTap.r !== r || pendingTap.c !== c) {
+        pendingTap = { r, c };
+        renderBoard();
+        return;
+      }
+      pendingTap = null;
+    } else {
+      pendingTap = null;
     }
 
     const plyBefore = state.history.length;
@@ -902,10 +1020,6 @@
   el('ioModeBtn').onclick = () => {
     modesDialog.close();
     openIoDialog();
-  };
-  el('notationModeBtn').onclick = () => {
-    modesDialog.close();
-    openShareDialog();
   };
 
   // --- Study Mode (名局打譜) ---
@@ -1368,9 +1482,11 @@
         ctx.font = '600 26px system-ui, -apple-system, sans-serif';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
-        const caption = tr('appTitle') + ' · ' + (state.rule === E.RULES.RENJU ? tr('ruleRenju') : tr('ruleFree')) + ' (' + state.history.length + ')';
+        let caption = tr('appTitle') + ' · ' + (state.rule === E.RULES.RENJU ? tr('ruleRenju') : tr('ruleFree')) + ' (' + state.history.length + ')';
+        if (state.status === 'win') caption += ' · ' + (state.winner === E.BLACK ? tr('winBlack') : tr('winWhite'));
+        else if (state.status === 'draw') caption += ' · ' + tr('drawGame');
         ctx.fillText(caption, 24, 960 + footerH / 2);
-        ctx.fillStyle = '#6c655a';
+        ctx.fillStyle = '#5f584e';
         ctx.font = '500 22px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText('TaiOne Gomoku', 936, 960 + footerH / 2);

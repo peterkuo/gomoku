@@ -158,8 +158,8 @@ const messages = {
     "ioDownloadTxtDesc": "Save the move list as a plain text file",
     "ioDownloadedTxt": "Notation .txt downloaded!",
     "ioImportTitle": "Import notation / position",
-    "ioImportHint": "Paste a move list (1. H8 2. I9), board code, or share URL (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... or ?pos=... or ?m=...",
+    "ioImportHint": "Paste a move list (1. H8 2. I9), board code, or share link.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Load notation / board",
     "ioImportLoaded": "Position loaded!",
     "ioImportEmpty": "Paste a move list, board code, or share URL first.",
@@ -186,7 +186,11 @@ const messages = {
     "undoReqSent": "Undo request sent. Waiting for opponent…",
     "undoReqPrompt": "Your opponent asks to undo the last move.",
     "undoAccepted": "Undo accepted.",
-    "undoDeclined": "Opponent declined the undo request."
+    "undoDeclined": "Opponent declined the undo request.",
+    "evalThinking": "Evaluating…",
+    "youTag": "You",
+    "tapConfirmLabel": "Tap twice to confirm move",
+    "tapConfirmHint": "Tap once to preview, tap again to place"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -345,8 +349,8 @@ const messages = {
     "ioDownloadTxtDesc": "將目前著手紀錄存為純文字檔",
     "ioDownloadedTxt": "已下載 .txt 棋譜！",
     "ioImportTitle": "匯入棋譜／盤面",
-    "ioImportHint": "貼上著手紀錄（如 1. H8 2. I9）、RLE 盤面代碼，或完整分享連結（?pos= / ?m=）。",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... 或貼上盤面代碼／分享連結",
+    "ioImportHint": "貼上棋譜（1. H8 2. I9）、盤面代碼或分享連結。",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "載入棋譜／盤面",
     "ioImportLoaded": "已載入棋譜／盤面！",
     "ioImportEmpty": "請先貼上棋譜、盤面代碼或分享連結。",
@@ -373,7 +377,11 @@ const messages = {
     "undoReqSent": "已送出悔棋請求，等待對手同意…",
     "undoReqPrompt": "對手請求悔棋一步，是否同意？",
     "undoAccepted": "已同意悔棋。",
-    "undoDeclined": "對手拒絕悔棋。"
+    "undoDeclined": "對手拒絕悔棋。",
+    "evalThinking": "評估中…",
+    "youTag": "你",
+    "tapConfirmLabel": "點選確認落子",
+    "tapConfirmHint": "點一下預覽落點，再點同格確認落子"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -532,8 +540,8 @@ const messages = {
     "ioDownloadTxtDesc": "将当前着法记录保存为纯文本文件",
     "ioDownloadedTxt": "已下载 .txt 棋谱！",
     "ioImportTitle": "导入棋谱／盘面",
-    "ioImportHint": "粘贴着法记录（如 1. H8 2. I9）、RLE 盘面代码，或完整分享链接（?pos= / ?m=）。",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... 或粘贴盘面代码／分享链接",
+    "ioImportHint": "粘贴棋谱（1. H8 2. I9）、盘面代码或分享链接。",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "载入棋谱／盘面",
     "ioImportLoaded": "已载入棋谱／盘面！",
     "ioImportEmpty": "请先粘贴棋谱、盘面代码或分享链接。",
@@ -560,7 +568,11 @@ const messages = {
     "undoReqSent": "已发送悔棋请求，等待对手同意…",
     "undoReqPrompt": "对手请求悔棋一步，是否同意？",
     "undoAccepted": "已同意悔棋。",
-    "undoDeclined": "对手拒绝悔棋。"
+    "undoDeclined": "对手拒绝悔棋。",
+    "evalThinking": "评估中…",
+    "youTag": "你",
+    "tapConfirmLabel": "点选确认落子",
+    "tapConfirmHint": "点一下预览落点，再点同格确认落子"
   },
   "ja": {
     "name": "日本語",
@@ -719,8 +731,8 @@ const messages = {
     "ioDownloadTxtDesc": "手順をテキストファイルとして保存",
     "ioDownloadedTxt": ".txt 棋譜を保存しました！",
     "ioImportTitle": "棋譜／局面の読込",
-    "ioImportHint": "手順（1. H8 2. I9）、局面コード、または共有URL（?pos= / ?m=）を貼り付けます。",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... または ?pos= / ?m=",
+    "ioImportHint": "棋譜（1. H8 2. I9）、局面コード、または共有リンクを貼り付け。",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "棋譜／局面を読み込む",
     "ioImportLoaded": "局面を読み込みました！",
     "ioImportEmpty": "手順、局面コード、または共有URLを貼り付けてください。",
@@ -747,7 +759,11 @@ const messages = {
     "undoReqSent": "待ったの申請を送信しました。相手の承認待ち…",
     "undoReqPrompt": "相手が「待った」を申請しています。承認しますか？",
     "undoAccepted": "待ったが承認されました。",
-    "undoDeclined": "相手が待ったを辞退しました。"
+    "undoDeclined": "相手が待ったを辞退しました。",
+    "evalThinking": "評価中…",
+    "youTag": "あなた",
+    "tapConfirmLabel": "2回タップで着手確定",
+    "tapConfirmHint": "1回目でプレビュー、同じ交点を再タップで確定"
   },
   "ko": {
     "name": "한국어",
@@ -906,8 +922,8 @@ const messages = {
     "ioDownloadTxtDesc": "수순을 텍스트 파일로 저장",
     "ioDownloadedTxt": ".txt 기보를 저장했습니다!",
     "ioImportTitle": "기보／국면 불러오기",
-    "ioImportHint": "수순(1. H8 2. I9), 국면 코드 또는 공유 링크(?pos= / ?m=)를 붙여넣으세요.",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... 또는 ?pos= / ?m=",
+    "ioImportHint": "기보(1. H8 2. I9), 보드 코드 또는 공유 링크를 붙여넣으세요.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "기보／국면 불러오기",
     "ioImportLoaded": "국면을 불러왔습니다!",
     "ioImportEmpty": "수순, 국면 코드 또는 공유 링크를 먼저 붙여넣으세요.",
@@ -934,7 +950,11 @@ const messages = {
     "undoReqSent": "무르기 요청을 보냈습니다. 상대 응답 대기 중…",
     "undoReqPrompt": "상대가 한 수 무르기를 요청했습니다.",
     "undoAccepted": "무르기가 수락되었습니다.",
-    "undoDeclined": "상대가 무르기를 거절했습니다."
+    "undoDeclined": "상대가 무르기를 거절했습니다.",
+    "evalThinking": "평가 중…",
+    "youTag": "나",
+    "tapConfirmLabel": "두 번 탭하여 착수 확인",
+    "tapConfirmHint": "한 번 탭해 미리 보고, 같은 자리를 다시 탭해 착수"
   },
   "es": {
     "name": "Español",
@@ -1093,8 +1113,8 @@ const messages = {
     "ioDownloadTxtDesc": "Guarda la lista de jugadas como archivo de texto",
     "ioDownloadedTxt": "¡Notación .txt descargada!",
     "ioImportTitle": "Importar notación / posición",
-    "ioImportHint": "Pega una lista de jugadas (1. H8 2. I9), código de tablero o enlace (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... o ?pos= / ?m=",
+    "ioImportHint": "Pega una lista de jugadas (1. H8 2. I9), código de tablero o enlace compartido.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Cargar notación / tablero",
     "ioImportLoaded": "¡Posición cargada!",
     "ioImportEmpty": "Pega primero una lista de jugadas, código o enlace.",
@@ -1121,7 +1141,11 @@ const messages = {
     "undoReqSent": "Solicitud enviada. Esperando al oponente…",
     "undoReqPrompt": "Tu oponente pide deshacer la última jugada.",
     "undoAccepted": "Deshacer aceptado.",
-    "undoDeclined": "El oponente rechazó deshacer la jugada."
+    "undoDeclined": "El oponente rechazó deshacer la jugada.",
+    "evalThinking": "Evaluando…",
+    "youTag": "Tú",
+    "tapConfirmLabel": "Tocar dos veces para confirmar",
+    "tapConfirmHint": "Toca una vez para previsualizar y otra para colocar"
   },
   "pt": {
     "name": "Português",
@@ -1280,8 +1304,8 @@ const messages = {
     "ioDownloadTxtDesc": "Salve a lista de lances em arquivo de texto",
     "ioDownloadedTxt": "Notação .txt baixada!",
     "ioImportTitle": "Importar notação / posição",
-    "ioImportHint": "Cole uma lista de lances (1. H8 2. I9), código do tabuleiro ou link (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... ou ?pos= / ?m=",
+    "ioImportHint": "Cole uma lista de lances (1. H8 2. I9), código do tabuleiro ou link compartilhado.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Carregar notação / tabuleiro",
     "ioImportLoaded": "Posição carregada!",
     "ioImportEmpty": "Cole primeiro uma lista de lances, código ou link.",
@@ -1308,7 +1332,11 @@ const messages = {
     "undoReqSent": "Pedido enviado. Aguardando o oponente…",
     "undoReqPrompt": "Seu oponente pediu para desfazer a última jogada.",
     "undoAccepted": "Desfazer aceito.",
-    "undoDeclined": "O oponente recusou desfazer a jogada."
+    "undoDeclined": "O oponente recusou desfazer a jogada.",
+    "evalThinking": "Avaliando…",
+    "youTag": "Você",
+    "tapConfirmLabel": "Tocar duas vezes para confirmar",
+    "tapConfirmHint": "Toque uma vez para pré-visualizar e outra para jogar"
   },
   "fr": {
     "name": "Français",
@@ -1467,8 +1495,8 @@ const messages = {
     "ioDownloadTxtDesc": "Enregistrer la liste des coups en fichier texte",
     "ioDownloadedTxt": "Notation .txt téléchargée !",
     "ioImportTitle": "Importer une notation / position",
-    "ioImportHint": "Collez une liste de coups (1. H8 2. I9), un code de plateau ou un lien (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... ou ?pos= / ?m=",
+    "ioImportHint": "Collez une liste de coups (1. H8 2. I9), un code de plateau ou un lien de partage.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Charger notation / plateau",
     "ioImportLoaded": "Position chargée !",
     "ioImportEmpty": "Collez d’abord une liste de coups, un code ou un lien.",
@@ -1495,7 +1523,11 @@ const messages = {
     "undoReqSent": "Demande envoyée. En attente de l’adversaire…",
     "undoReqPrompt": "Votre adversaire demande à annuler le dernier coup.",
     "undoAccepted": "Annulation acceptée.",
-    "undoDeclined": "L’adversaire a refusé l’annulation."
+    "undoDeclined": "L’adversaire a refusé l’annulation.",
+    "evalThinking": "Évaluation…",
+    "youTag": "Vous",
+    "tapConfirmLabel": "Appuyer deux fois pour confirmer",
+    "tapConfirmHint": "Un appui pour prévisualiser, un second pour poser"
   },
   "de": {
     "name": "Deutsch",
@@ -1654,8 +1686,8 @@ const messages = {
     "ioDownloadTxtDesc": "Zugliste als Textdatei speichern",
     "ioDownloadedTxt": ".txt-Notation heruntergeladen!",
     "ioImportTitle": "Notation / Stellung importieren",
-    "ioImportHint": "Zugliste (1. H8 2. I9), Brettcode oder Freigabelink (?pos= / ?m=) einfügen.",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... oder ?pos= / ?m=",
+    "ioImportHint": "Zugliste (1. H8 2. I9), Brettcode oder geteilten Link einfügen.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Notation / Brett laden",
     "ioImportLoaded": "Stellung geladen!",
     "ioImportEmpty": "Bitte zuerst eine Zugliste, einen Code oder Link einfügen.",
@@ -1682,7 +1714,11 @@ const messages = {
     "undoReqSent": "Rücknahme angefragt. Warte auf den Gegner…",
     "undoReqPrompt": "Der Gegner möchte den letzten Zug zurücknehmen.",
     "undoAccepted": "Rücknahme akzeptiert.",
-    "undoDeclined": "Der Gegner hat die Rücknahme abgelehnt."
+    "undoDeclined": "Der Gegner hat die Rücknahme abgelehnt.",
+    "evalThinking": "Bewerte…",
+    "youTag": "Du",
+    "tapConfirmLabel": "Zweimal tippen zum Bestätigen",
+    "tapConfirmHint": "Einmal für Vorschau, erneut tippen zum Setzen"
   },
   "it": {
     "name": "Italiano",
@@ -1841,8 +1877,8 @@ const messages = {
     "ioDownloadTxtDesc": "Salva l’elenco delle mosse come file di testo",
     "ioDownloadedTxt": "Notazione .txt scaricata!",
     "ioImportTitle": "Importa notazione / posizione",
-    "ioImportHint": "Incolla un elenco di mosse (1. H8 2. I9), un codice o un link (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... o ?pos= / ?m=",
+    "ioImportHint": "Incolla una lista di mosse (1. H8 2. I9), un codice scacchiera o un link condiviso.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Carica notazione / posizione",
     "ioImportLoaded": "Posizione caricata!",
     "ioImportEmpty": "Incolla prima mosse, codice o link.",
@@ -1869,7 +1905,11 @@ const messages = {
     "undoReqSent": "Richiesta inviata. In attesa dell’avversario…",
     "undoReqPrompt": "L’avversario chiede di annullare l’ultima mossa.",
     "undoAccepted": "Annullamento accettato.",
-    "undoDeclined": "L’avversario ha rifiutato l’annullamento."
+    "undoDeclined": "L’avversario ha rifiutato l’annullamento.",
+    "evalThinking": "Valutazione…",
+    "youTag": "Tu",
+    "tapConfirmLabel": "Tocca due volte per confermare",
+    "tapConfirmHint": "Un tocco per l’anteprima, un secondo per giocare"
   },
   "ru": {
     "name": "Русский",
@@ -2028,8 +2068,8 @@ const messages = {
     "ioDownloadTxtDesc": "Сохранить список ходов в текстовый файл",
     "ioDownloadedTxt": "Запись .txt скачана!",
     "ioImportTitle": "Импорт записи / позиции",
-    "ioImportHint": "Вставьте список ходов (1. H8 2. I9), код доски или ссылку (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... или ?pos= / ?m=",
+    "ioImportHint": "Вставьте запись ходов (1. H8 2. I9), код позиции или ссылку.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Загрузить запись / позицию",
     "ioImportLoaded": "Позиция загружена!",
     "ioImportEmpty": "Сначала вставьте список ходов, код или ссылку.",
@@ -2056,7 +2096,11 @@ const messages = {
     "undoReqSent": "Запрос отправлен. Ожидание соперника…",
     "undoReqPrompt": "Соперник просит отменить последний ход.",
     "undoAccepted": "Отмена хода принята.",
-    "undoDeclined": "Соперник отклонил отмену хода."
+    "undoDeclined": "Соперник отклонил отмену хода.",
+    "evalThinking": "Оценка…",
+    "youTag": "Вы",
+    "tapConfirmLabel": "Двойное нажатие для хода",
+    "tapConfirmHint": "Первое нажатие — предпросмотр, второе — ход"
   },
   "tr": {
     "name": "Türkçe",
@@ -2215,8 +2259,8 @@ const messages = {
     "ioDownloadTxtDesc": "Hamle listesini metin dosyası olarak kaydet",
     "ioDownloadedTxt": ".txt notasyonu indirildi!",
     "ioImportTitle": "Notasyon / konum içe aktar",
-    "ioImportHint": "Hamle listesi (1. H8 2. I9), tahta kodu veya paylaşım bağlantısı (?pos= / ?m=) yapıştırın.",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... veya ?pos= / ?m=",
+    "ioImportHint": "Hamle listesi (1. H8 2. I9), tahta kodu veya paylaşım bağlantısı yapıştırın.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Notasyonu / tahtayı yükle",
     "ioImportLoaded": "Konum yüklendi!",
     "ioImportEmpty": "Önce hamle listesi, tahta kodu veya bağlantı yapıştırın.",
@@ -2243,7 +2287,11 @@ const messages = {
     "undoReqSent": "Geri alma isteği gönderildi. Rakip bekleniyor…",
     "undoReqPrompt": "Rakibiniz son hamleyi geri almak istiyor.",
     "undoAccepted": "Geri alma kabul edildi.",
-    "undoDeclined": "Rakip geri alma isteğini reddetti."
+    "undoDeclined": "Rakip geri alma isteğini reddetti.",
+    "evalThinking": "Değerlendiriliyor…",
+    "youTag": "Sen",
+    "tapConfirmLabel": "Hamle için iki kez dokun",
+    "tapConfirmHint": "Önizleme için bir kez, yerleştirmek için tekrar dokun"
   },
   "ar": {
     "name": "العربية",
@@ -2402,8 +2450,8 @@ const messages = {
     "ioDownloadTxtDesc": "حفظ قائمة النقلات كملف نصي",
     "ioDownloadedTxt": "تم تنزيل ملف التدوين!",
     "ioImportTitle": "استيراد تدوين / وضعية",
-    "ioImportHint": "الصق قائمة نقلات (1. H8 2. I9) أو رمز الرقعة أو رابط المشاركة (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... أو ?pos= / ?m=",
+    "ioImportHint": "الصق قائمة النقلات (1. H8 2. I9) أو رمز اللوح أو رابط المشاركة.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "تحميل التدوين / الرقعة",
     "ioImportLoaded": "تم تحميل الوضعية!",
     "ioImportEmpty": "الصق قائمة نقلات أو رمزاً أو رابطاً أولاً.",
@@ -2430,7 +2478,11 @@ const messages = {
     "undoReqSent": "تم إرسال طلب التراجع. بانتظار الخصم…",
     "undoReqPrompt": "يطلب الخصم التراجع عن النقلة الأخيرة.",
     "undoAccepted": "تم قبول التراجع.",
-    "undoDeclined": "رفض الخصم طلب التراجع."
+    "undoDeclined": "رفض الخصم طلب التراجع.",
+    "evalThinking": "جارٍ التقييم…",
+    "youTag": "أنت",
+    "tapConfirmLabel": "انقر مرتين لتأكيد النقلة",
+    "tapConfirmHint": "نقرة للمعاينة، ونقرة ثانية لوضع الحجر"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2589,8 +2641,8 @@ const messages = {
     "ioDownloadTxtDesc": "चाल सूची को टेक्स्ट फ़ाइल के रूप में सहेजें",
     "ioDownloadedTxt": ".txt नोटेशन डाउनलोड हो गया!",
     "ioImportTitle": "नोटेशन / स्थिति आयात करें",
-    "ioImportHint": "चाल सूची (1. H8 2. I9), बोर्ड कोड, या शेयर लिंक (?pos= / ?m=) पेस्ट करें।",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... या ?pos= / ?m=",
+    "ioImportHint": "चालों की सूची (1. H8 2. I9), बोर्ड कोड या शेयर लिंक पेस्ट करें।",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "नोटेशन / बोर्ड लोड करें",
     "ioImportLoaded": "स्थिति लोड हो गई!",
     "ioImportEmpty": "पहले चाल सूची, बोर्ड कोड या लिंक पेस्ट करें।",
@@ -2617,7 +2669,11 @@ const messages = {
     "undoReqSent": "वापसी अनुरोध भेजा गया। प्रतिद्वंद्वी की प्रतीक्षा…",
     "undoReqPrompt": "प्रतिद्वंद्वी पिछली चाल वापस लेना चाहता है।",
     "undoAccepted": "चाल वापसी स्वीकार की गई।",
-    "undoDeclined": "प्रतिद्वंद्वी ने वापसी अस्वीकार कर दी।"
+    "undoDeclined": "प्रतिद्वंद्वी ने वापसी अस्वीकार कर दी।",
+    "evalThinking": "मूल्यांकन हो रहा है…",
+    "youTag": "आप",
+    "tapConfirmLabel": "चाल की पुष्टि के लिए दो बार टैप करें",
+    "tapConfirmHint": "पूर्वावलोकन के लिए एक बार, रखने के लिए फिर टैप करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2776,8 +2832,8 @@ const messages = {
     "ioDownloadTxtDesc": "চাল তালিকা টেক্সট ফাইল হিসেবে সংরক্ষণ করুন",
     "ioDownloadedTxt": ".txt নোটেশন ডাউনলোড হয়েছে!",
     "ioImportTitle": "নোটেশন / অবস্থান আমদানি",
-    "ioImportHint": "চাল তালিকা (1. H8 2. I9), বোর্ড কোড বা শেয়ার লিংক (?pos= / ?m=) পেস্ট করুন।",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... বা ?pos= / ?m=",
+    "ioImportHint": "চালের তালিকা (1. H8 2. I9), বোর্ড কোড বা শেয়ার লিংক পেস্ট করুন।",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "নোটেশন / বোর্ড লোড করুন",
     "ioImportLoaded": "অবস্থান লোড হয়েছে!",
     "ioImportEmpty": "আগে চাল তালিকা, বোর্ড কোড বা লিংক পেস্ট করুন।",
@@ -2804,7 +2860,11 @@ const messages = {
     "undoReqSent": "পূর্বাবস্থার অনুরোধ পাঠানো হয়েছে। প্রতিপক্ষের অপেক্ষায়…",
     "undoReqPrompt": "প্রতিপক্ষ শেষ চালটি ফিরিয়ে নিতে চাইছে।",
     "undoAccepted": "অনুরোধ গৃহীত হয়েছে।",
-    "undoDeclined": "প্রতিপক্ষ অনুরোধ প্রত্যাখ্যান করেছে।"
+    "undoDeclined": "প্রতিপক্ষ অনুরোধ প্রত্যাখ্যান করেছে।",
+    "evalThinking": "মূল্যায়ন চলছে…",
+    "youTag": "আপনি",
+    "tapConfirmLabel": "চাল নিশ্চিত করতে দুইবার ট্যাপ করুন",
+    "tapConfirmHint": "প্রিভিউ দেখতে একবার, বসাতে আবার ট্যাপ করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2963,8 +3023,8 @@ const messages = {
     "ioDownloadTxtDesc": "Simpan daftar langkah sebagai berkas teks",
     "ioDownloadedTxt": "Notasi .txt diunduh!",
     "ioImportTitle": "Impor notasi / posisi",
-    "ioImportHint": "Tempel daftar langkah (1. H8 2. I9), kode papan, atau tautan (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... atau ?pos= / ?m=",
+    "ioImportHint": "Tempel daftar langkah (1. H8 2. I9), kode papan, atau tautan berbagi.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Muat notasi / papan",
     "ioImportLoaded": "Posisi dimuat!",
     "ioImportEmpty": "Tempel daftar langkah, kode papan, atau tautan terlebih dahulu.",
@@ -2991,7 +3051,11 @@ const messages = {
     "undoReqSent": "Permintaan urungkan dikirim. Menunggu lawan…",
     "undoReqPrompt": "Lawan meminta untuk mengurungkan langkah terakhir.",
     "undoAccepted": "Urungkan diterima.",
-    "undoDeclined": "Lawan menolak permintaan urungkan."
+    "undoDeclined": "Lawan menolak permintaan urungkan.",
+    "evalThinking": "Mengevaluasi…",
+    "youTag": "Anda",
+    "tapConfirmLabel": "Ketuk dua kali untuk konfirmasi",
+    "tapConfirmHint": "Ketuk sekali untuk pratinjau, ketuk lagi untuk meletakkan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3150,8 +3214,8 @@ const messages = {
     "ioDownloadTxtDesc": "Lưu danh sách nước đi thành tệp văn bản",
     "ioDownloadedTxt": "Đã tải biên bản .txt!",
     "ioImportTitle": "Nhập biên bản / thế cờ",
-    "ioImportHint": "Dán danh sách nước đi (1. H8 2. I9), mã bàn cờ hoặc liên kết (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... hoặc ?pos= / ?m=",
+    "ioImportHint": "Dán danh sách nước đi (1. H8 2. I9), mã bàn cờ hoặc liên kết chia sẻ.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Nạp biên bản / bàn cờ",
     "ioImportLoaded": "Đã nạp thế cờ!",
     "ioImportEmpty": "Hãy dán danh sách nước đi, mã bàn cờ hoặc liên kết trước.",
@@ -3178,7 +3242,11 @@ const messages = {
     "undoReqSent": "Đã gửi yêu cầu đi lại. Đang chờ đối thủ…",
     "undoReqPrompt": "Đối thủ xin đi lại nước vừa rồi.",
     "undoAccepted": "Đã chấp nhận đi lại.",
-    "undoDeclined": "Đối thủ từ chối đi lại."
+    "undoDeclined": "Đối thủ từ chối đi lại.",
+    "evalThinking": "Đang đánh giá…",
+    "youTag": "Bạn",
+    "tapConfirmLabel": "Chạm hai lần để xác nhận nước đi",
+    "tapConfirmHint": "Chạm một lần để xem trước, chạm lại để đặt quân"
   },
   "th": {
     "name": "ไทย",
@@ -3337,8 +3405,8 @@ const messages = {
     "ioDownloadTxtDesc": "บันทึกรายการตาเดินเป็นไฟล์ข้อความ",
     "ioDownloadedTxt": "ดาวน์โหลดไฟล์ .txt แล้ว!",
     "ioImportTitle": "นำเข้าบันทึกหมาก / ตำแหน่ง",
-    "ioImportHint": "วางรายการตาเดิน (1. H8 2. I9) รหัสกระดาน หรือลิงก์แชร์ (?pos= / ?m=)",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... หรือ ?pos= / ?m=",
+    "ioImportHint": "วางรายการตาเดิน (1. H8 2. I9) รหัสกระดาน หรือลิงก์แชร์",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "โหลดบันทึกหมาก / กระดาน",
     "ioImportLoaded": "โหลดตำแหน่งแล้ว!",
     "ioImportEmpty": "กรุณาวางรายการตาเดิน รหัสกระดาน หรือลิงก์ก่อน",
@@ -3365,7 +3433,11 @@ const messages = {
     "undoReqSent": "ส่งคำขอเดินใหม่แล้ว กำลังรอคู่แข่ง…",
     "undoReqPrompt": "คู่แข่งขอเดินตาที่แล้วใหม่ คุณยอมรับหรือไม่?",
     "undoAccepted": "ยอมรับการเดินใหม่แล้ว",
-    "undoDeclined": "คู่แข่งปฏิเสธคำขอเดินใหม่"
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอเดินใหม่",
+    "evalThinking": "กำลังประเมิน…",
+    "youTag": "คุณ",
+    "tapConfirmLabel": "แตะสองครั้งเพื่อยืนยันตาเดิน",
+    "tapConfirmHint": "แตะครั้งแรกรับชมตัวอย่าง แตะซ้ำเพื่อวางหมาก"
   }
 };
 

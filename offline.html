@@ -169,8 +169,8 @@ select {
   max-width: 9rem;
 }
 
-#language { max-width: 8rem; }
-#levelSelect { max-width: 8.5rem; }
+#language { max-width: 12rem; }
+#levelSelect { max-width: 9.5rem; }
 
 #quickShareBtn, #help {
   min-width: var(--tap-min);
@@ -253,9 +253,9 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .mini-pill {
   min-width: 0;
-  min-height: 24px;
-  padding: 2px 9px;
-  font-size: 0.75rem;
+  min-height: 36px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
   font-weight: 600;
   border-radius: 999px;
   background: var(--accent);
@@ -284,15 +284,19 @@ button:disabled { opacity: 0.42; cursor: default; }
 
 .mini-sel {
   min-width: 0;
-  min-height: 24px;
-  max-width: 7.2rem;
-  padding: 1px 6px;
-  font-size: 0.74rem;
+  min-height: 36px;
+  max-width: 8.2rem;
+  padding: 4px 8px;
+  font-size: 0.78rem;
   font-weight: 600;
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
+}
+
+@media (pointer: coarse) {
+  .mini-pill, .mini-sel { min-height: var(--tap-min); }
 }
 
 .pvp-banner {
@@ -315,7 +319,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 .small-btn {
   min-width: 0;
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 4px 12px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -367,16 +371,19 @@ button:disabled { opacity: 0.42; cursor: default; }
 .move-chip {
   flex: 0 0 auto;
   min-width: 0;
-  min-height: 26px;
-  padding: 2px 8px;
+  min-height: 32px;
+  padding: 3px 9px;
   border-radius: 7px;
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   gap: 4px;
+}
+@media (pointer: coarse) {
+  .move-chip { min-height: 38px; padding: 4px 10px; }
 }
 
 .move-chip .chip-dot {
@@ -406,6 +413,7 @@ button:disabled { opacity: 0.42; cursor: default; }
   min-width: 0;
   width: 100%;
   overflow: hidden;
+  container-type: size;
 }
 
 .board-wrap {
@@ -421,6 +429,15 @@ button:disabled { opacity: 0.42; cursor: default; }
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+}
+
+@supports (width: 100cqh) {
+  .board-wrap {
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
+    max-width: 100%;
+    max-height: 100%;
+  }
 }
 
 #boardSvg {
@@ -889,6 +906,48 @@ p { margin: 0.25rem 0 0.75rem; }
 .error-escape-actions .primary-btn { flex: 1 1 auto; min-height: var(--tap-min); font-size: 0.85rem; font-weight: 600; }
 
 /* Help & PWA install controls */
+.help-prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.help-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--tap-min);
+}
+.help-pref-row label, .help-check-copy strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.help-check-row { cursor: pointer; }
+.help-check-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.help-check-copy small {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+#tapConfirmToggle {
+  min-width: 22px;
+  min-height: 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
 #offline {
   display: flex;
   width: 100%;
@@ -967,14 +1026,9 @@ footer a, summary { color: var(--accent); cursor: pointer; }
     margin-inline-start: 0;
   }
   #levelSelect {
-    flex: 1.3 1 0;
-    min-width: 0;
-    max-width: none;
-  }
-  #language {
     flex: 1 1 0;
     min-width: 0;
-    max-width: 114px;
+    max-width: none;
   }
   .status-area {
     grid-column: 2;
@@ -1108,7 +1162,6 @@ footer a, summary { color: var(--accent); cursor: pointer; }
       </div>
       <div class="top-controls">
         <select id="levelSelect" aria-label="AI Level"></select>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -1257,6 +1310,19 @@ footer a, summary { color: var(--accent); cursor: pointer; }
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
     </form>
+    <div class="help-prefs">
+      <div class="help-pref-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <label class="help-pref-row help-check-row" for="tapConfirmToggle">
+        <span class="help-check-copy">
+          <strong data-text="tapConfirmLabel">Tap twice to confirm move</strong>
+          <small data-text="tapConfirmHint">Tap once to preview, tap again to place</small>
+        </span>
+        <input id="tapConfirmToggle" type="checkbox">
+      </label>
+    </div>
     <h3 data-text="rulesTitle">Rules</h3>
     <p data-text="rulesFreeDesc"></p>
     <p data-text="rulesRenjuDesc"></p>
@@ -1339,10 +1405,6 @@ SOFTWARE.</pre></details>
         <strong data-text="ioTitle">Save / load notation</strong>
         <span data-text="ioDesc">Copy or download moves, or paste a move list, board code, or share URL</span>
       </button>
-      <button id="notationModeBtn" type="button" class="menu-item">
-        <strong data-text="shareTitle">Share &amp; notation</strong>
-        <span data-text="shareDesc">Share board image, QR code, position link, or copy game notation</span>
-      </button>
     </div>
   </dialog>
 
@@ -1379,7 +1441,7 @@ SOFTWARE.</pre></details>
     </div>
     <div class="io-import-section">
       <h3 data-text="ioImportTitle">Import notation / position</h3>
-      <p class="muted" data-text="ioImportHint">Paste a move list (1. H8 2. I9), board code, or share URL (?pos= / ?m=).</p>
+      <p class="muted" data-text="ioImportHint">Paste a move list (1. H8 2. I9), board code, or share link.</p>
       <textarea id="ioImportInput" class="io-textarea" rows="4" spellcheck="false" dir="ltr"></textarea>
       <button id="ioImportBtn" type="button" class="primary-btn full-btn" data-text="ioImportBtn">Load notation / board</button>
     </div>
@@ -1529,7 +1591,7 @@ SOFTWARE.</pre></details>
     </div>
   </aside>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1692,8 +1754,8 @@ const messages = {
     "ioDownloadTxtDesc": "Save the move list as a plain text file",
     "ioDownloadedTxt": "Notation .txt downloaded!",
     "ioImportTitle": "Import notation / position",
-    "ioImportHint": "Paste a move list (1. H8 2. I9), board code, or share URL (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... or ?pos=... or ?m=...",
+    "ioImportHint": "Paste a move list (1. H8 2. I9), board code, or share link.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Load notation / board",
     "ioImportLoaded": "Position loaded!",
     "ioImportEmpty": "Paste a move list, board code, or share URL first.",
@@ -1720,7 +1782,11 @@ const messages = {
     "undoReqSent": "Undo request sent. Waiting for opponent…",
     "undoReqPrompt": "Your opponent asks to undo the last move.",
     "undoAccepted": "Undo accepted.",
-    "undoDeclined": "Opponent declined the undo request."
+    "undoDeclined": "Opponent declined the undo request.",
+    "evalThinking": "Evaluating…",
+    "youTag": "You",
+    "tapConfirmLabel": "Tap twice to confirm move",
+    "tapConfirmHint": "Tap once to preview, tap again to place"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1879,8 +1945,8 @@ const messages = {
     "ioDownloadTxtDesc": "將目前著手紀錄存為純文字檔",
     "ioDownloadedTxt": "已下載 .txt 棋譜！",
     "ioImportTitle": "匯入棋譜／盤面",
-    "ioImportHint": "貼上著手紀錄（如 1. H8 2. I9）、RLE 盤面代碼，或完整分享連結（?pos= / ?m=）。",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... 或貼上盤面代碼／分享連結",
+    "ioImportHint": "貼上棋譜（1. H8 2. I9）、盤面代碼或分享連結。",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "載入棋譜／盤面",
     "ioImportLoaded": "已載入棋譜／盤面！",
     "ioImportEmpty": "請先貼上棋譜、盤面代碼或分享連結。",
@@ -1907,7 +1973,11 @@ const messages = {
     "undoReqSent": "已送出悔棋請求，等待對手同意…",
     "undoReqPrompt": "對手請求悔棋一步，是否同意？",
     "undoAccepted": "已同意悔棋。",
-    "undoDeclined": "對手拒絕悔棋。"
+    "undoDeclined": "對手拒絕悔棋。",
+    "evalThinking": "評估中…",
+    "youTag": "你",
+    "tapConfirmLabel": "點選確認落子",
+    "tapConfirmHint": "點一下預覽落點，再點同格確認落子"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2066,8 +2136,8 @@ const messages = {
     "ioDownloadTxtDesc": "将当前着法记录保存为纯文本文件",
     "ioDownloadedTxt": "已下载 .txt 棋谱！",
     "ioImportTitle": "导入棋谱／盘面",
-    "ioImportHint": "粘贴着法记录（如 1. H8 2. I9）、RLE 盘面代码，或完整分享链接（?pos= / ?m=）。",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... 或粘贴盘面代码／分享链接",
+    "ioImportHint": "粘贴棋谱（1. H8 2. I9）、盘面代码或分享链接。",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "载入棋谱／盘面",
     "ioImportLoaded": "已载入棋谱／盘面！",
     "ioImportEmpty": "请先粘贴棋谱、盘面代码或分享链接。",
@@ -2094,7 +2164,11 @@ const messages = {
     "undoReqSent": "已发送悔棋请求，等待对手同意…",
     "undoReqPrompt": "对手请求悔棋一步，是否同意？",
     "undoAccepted": "已同意悔棋。",
-    "undoDeclined": "对手拒绝悔棋。"
+    "undoDeclined": "对手拒绝悔棋。",
+    "evalThinking": "评估中…",
+    "youTag": "你",
+    "tapConfirmLabel": "点选确认落子",
+    "tapConfirmHint": "点一下预览落点，再点同格确认落子"
   },
   "ja": {
     "name": "日本語",
@@ -2253,8 +2327,8 @@ const messages = {
     "ioDownloadTxtDesc": "手順をテキストファイルとして保存",
     "ioDownloadedTxt": ".txt 棋譜を保存しました！",
     "ioImportTitle": "棋譜／局面の読込",
-    "ioImportHint": "手順（1. H8 2. I9）、局面コード、または共有URL（?pos= / ?m=）を貼り付けます。",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... または ?pos= / ?m=",
+    "ioImportHint": "棋譜（1. H8 2. I9）、局面コード、または共有リンクを貼り付け。",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "棋譜／局面を読み込む",
     "ioImportLoaded": "局面を読み込みました！",
     "ioImportEmpty": "手順、局面コード、または共有URLを貼り付けてください。",
@@ -2281,7 +2355,11 @@ const messages = {
     "undoReqSent": "待ったの申請を送信しました。相手の承認待ち…",
     "undoReqPrompt": "相手が「待った」を申請しています。承認しますか？",
     "undoAccepted": "待ったが承認されました。",
-    "undoDeclined": "相手が待ったを辞退しました。"
+    "undoDeclined": "相手が待ったを辞退しました。",
+    "evalThinking": "評価中…",
+    "youTag": "あなた",
+    "tapConfirmLabel": "2回タップで着手確定",
+    "tapConfirmHint": "1回目でプレビュー、同じ交点を再タップで確定"
   },
   "ko": {
     "name": "한국어",
@@ -2440,8 +2518,8 @@ const messages = {
     "ioDownloadTxtDesc": "수순을 텍스트 파일로 저장",
     "ioDownloadedTxt": ".txt 기보를 저장했습니다!",
     "ioImportTitle": "기보／국면 불러오기",
-    "ioImportHint": "수순(1. H8 2. I9), 국면 코드 또는 공유 링크(?pos= / ?m=)를 붙여넣으세요.",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... 또는 ?pos= / ?m=",
+    "ioImportHint": "기보(1. H8 2. I9), 보드 코드 또는 공유 링크를 붙여넣으세요.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "기보／국면 불러오기",
     "ioImportLoaded": "국면을 불러왔습니다!",
     "ioImportEmpty": "수순, 국면 코드 또는 공유 링크를 먼저 붙여넣으세요.",
@@ -2468,7 +2546,11 @@ const messages = {
     "undoReqSent": "무르기 요청을 보냈습니다. 상대 응답 대기 중…",
     "undoReqPrompt": "상대가 한 수 무르기를 요청했습니다.",
     "undoAccepted": "무르기가 수락되었습니다.",
-    "undoDeclined": "상대가 무르기를 거절했습니다."
+    "undoDeclined": "상대가 무르기를 거절했습니다.",
+    "evalThinking": "평가 중…",
+    "youTag": "나",
+    "tapConfirmLabel": "두 번 탭하여 착수 확인",
+    "tapConfirmHint": "한 번 탭해 미리 보고, 같은 자리를 다시 탭해 착수"
   },
   "es": {
     "name": "Español",
@@ -2627,8 +2709,8 @@ const messages = {
     "ioDownloadTxtDesc": "Guarda la lista de jugadas como archivo de texto",
     "ioDownloadedTxt": "¡Notación .txt descargada!",
     "ioImportTitle": "Importar notación / posición",
-    "ioImportHint": "Pega una lista de jugadas (1. H8 2. I9), código de tablero o enlace (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... o ?pos= / ?m=",
+    "ioImportHint": "Pega una lista de jugadas (1. H8 2. I9), código de tablero o enlace compartido.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Cargar notación / tablero",
     "ioImportLoaded": "¡Posición cargada!",
     "ioImportEmpty": "Pega primero una lista de jugadas, código o enlace.",
@@ -2655,7 +2737,11 @@ const messages = {
     "undoReqSent": "Solicitud enviada. Esperando al oponente…",
     "undoReqPrompt": "Tu oponente pide deshacer la última jugada.",
     "undoAccepted": "Deshacer aceptado.",
-    "undoDeclined": "El oponente rechazó deshacer la jugada."
+    "undoDeclined": "El oponente rechazó deshacer la jugada.",
+    "evalThinking": "Evaluando…",
+    "youTag": "Tú",
+    "tapConfirmLabel": "Tocar dos veces para confirmar",
+    "tapConfirmHint": "Toca una vez para previsualizar y otra para colocar"
   },
   "pt": {
     "name": "Português",
@@ -2814,8 +2900,8 @@ const messages = {
     "ioDownloadTxtDesc": "Salve a lista de lances em arquivo de texto",
     "ioDownloadedTxt": "Notação .txt baixada!",
     "ioImportTitle": "Importar notação / posição",
-    "ioImportHint": "Cole uma lista de lances (1. H8 2. I9), código do tabuleiro ou link (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... ou ?pos= / ?m=",
+    "ioImportHint": "Cole uma lista de lances (1. H8 2. I9), código do tabuleiro ou link compartilhado.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Carregar notação / tabuleiro",
     "ioImportLoaded": "Posição carregada!",
     "ioImportEmpty": "Cole primeiro uma lista de lances, código ou link.",
@@ -2842,7 +2928,11 @@ const messages = {
     "undoReqSent": "Pedido enviado. Aguardando o oponente…",
     "undoReqPrompt": "Seu oponente pediu para desfazer a última jogada.",
     "undoAccepted": "Desfazer aceito.",
-    "undoDeclined": "O oponente recusou desfazer a jogada."
+    "undoDeclined": "O oponente recusou desfazer a jogada.",
+    "evalThinking": "Avaliando…",
+    "youTag": "Você",
+    "tapConfirmLabel": "Tocar duas vezes para confirmar",
+    "tapConfirmHint": "Toque uma vez para pré-visualizar e outra para jogar"
   },
   "fr": {
     "name": "Français",
@@ -3001,8 +3091,8 @@ const messages = {
     "ioDownloadTxtDesc": "Enregistrer la liste des coups en fichier texte",
     "ioDownloadedTxt": "Notation .txt téléchargée !",
     "ioImportTitle": "Importer une notation / position",
-    "ioImportHint": "Collez une liste de coups (1. H8 2. I9), un code de plateau ou un lien (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... ou ?pos= / ?m=",
+    "ioImportHint": "Collez une liste de coups (1. H8 2. I9), un code de plateau ou un lien de partage.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Charger notation / plateau",
     "ioImportLoaded": "Position chargée !",
     "ioImportEmpty": "Collez d’abord une liste de coups, un code ou un lien.",
@@ -3029,7 +3119,11 @@ const messages = {
     "undoReqSent": "Demande envoyée. En attente de l’adversaire…",
     "undoReqPrompt": "Votre adversaire demande à annuler le dernier coup.",
     "undoAccepted": "Annulation acceptée.",
-    "undoDeclined": "L’adversaire a refusé l’annulation."
+    "undoDeclined": "L’adversaire a refusé l’annulation.",
+    "evalThinking": "Évaluation…",
+    "youTag": "Vous",
+    "tapConfirmLabel": "Appuyer deux fois pour confirmer",
+    "tapConfirmHint": "Un appui pour prévisualiser, un second pour poser"
   },
   "de": {
     "name": "Deutsch",
@@ -3188,8 +3282,8 @@ const messages = {
     "ioDownloadTxtDesc": "Zugliste als Textdatei speichern",
     "ioDownloadedTxt": ".txt-Notation heruntergeladen!",
     "ioImportTitle": "Notation / Stellung importieren",
-    "ioImportHint": "Zugliste (1. H8 2. I9), Brettcode oder Freigabelink (?pos= / ?m=) einfügen.",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... oder ?pos= / ?m=",
+    "ioImportHint": "Zugliste (1. H8 2. I9), Brettcode oder geteilten Link einfügen.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Notation / Brett laden",
     "ioImportLoaded": "Stellung geladen!",
     "ioImportEmpty": "Bitte zuerst eine Zugliste, einen Code oder Link einfügen.",
@@ -3216,7 +3310,11 @@ const messages = {
     "undoReqSent": "Rücknahme angefragt. Warte auf den Gegner…",
     "undoReqPrompt": "Der Gegner möchte den letzten Zug zurücknehmen.",
     "undoAccepted": "Rücknahme akzeptiert.",
-    "undoDeclined": "Der Gegner hat die Rücknahme abgelehnt."
+    "undoDeclined": "Der Gegner hat die Rücknahme abgelehnt.",
+    "evalThinking": "Bewerte…",
+    "youTag": "Du",
+    "tapConfirmLabel": "Zweimal tippen zum Bestätigen",
+    "tapConfirmHint": "Einmal für Vorschau, erneut tippen zum Setzen"
   },
   "it": {
     "name": "Italiano",
@@ -3375,8 +3473,8 @@ const messages = {
     "ioDownloadTxtDesc": "Salva l’elenco delle mosse come file di testo",
     "ioDownloadedTxt": "Notazione .txt scaricata!",
     "ioImportTitle": "Importa notazione / posizione",
-    "ioImportHint": "Incolla un elenco di mosse (1. H8 2. I9), un codice o un link (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... o ?pos= / ?m=",
+    "ioImportHint": "Incolla una lista di mosse (1. H8 2. I9), un codice scacchiera o un link condiviso.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Carica notazione / posizione",
     "ioImportLoaded": "Posizione caricata!",
     "ioImportEmpty": "Incolla prima mosse, codice o link.",
@@ -3403,7 +3501,11 @@ const messages = {
     "undoReqSent": "Richiesta inviata. In attesa dell’avversario…",
     "undoReqPrompt": "L’avversario chiede di annullare l’ultima mossa.",
     "undoAccepted": "Annullamento accettato.",
-    "undoDeclined": "L’avversario ha rifiutato l’annullamento."
+    "undoDeclined": "L’avversario ha rifiutato l’annullamento.",
+    "evalThinking": "Valutazione…",
+    "youTag": "Tu",
+    "tapConfirmLabel": "Tocca due volte per confermare",
+    "tapConfirmHint": "Un tocco per l’anteprima, un secondo per giocare"
   },
   "ru": {
     "name": "Русский",
@@ -3562,8 +3664,8 @@ const messages = {
     "ioDownloadTxtDesc": "Сохранить список ходов в текстовый файл",
     "ioDownloadedTxt": "Запись .txt скачана!",
     "ioImportTitle": "Импорт записи / позиции",
-    "ioImportHint": "Вставьте список ходов (1. H8 2. I9), код доски или ссылку (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... или ?pos= / ?m=",
+    "ioImportHint": "Вставьте запись ходов (1. H8 2. I9), код позиции или ссылку.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Загрузить запись / позицию",
     "ioImportLoaded": "Позиция загружена!",
     "ioImportEmpty": "Сначала вставьте список ходов, код или ссылку.",
@@ -3590,7 +3692,11 @@ const messages = {
     "undoReqSent": "Запрос отправлен. Ожидание соперника…",
     "undoReqPrompt": "Соперник просит отменить последний ход.",
     "undoAccepted": "Отмена хода принята.",
-    "undoDeclined": "Соперник отклонил отмену хода."
+    "undoDeclined": "Соперник отклонил отмену хода.",
+    "evalThinking": "Оценка…",
+    "youTag": "Вы",
+    "tapConfirmLabel": "Двойное нажатие для хода",
+    "tapConfirmHint": "Первое нажатие — предпросмотр, второе — ход"
   },
   "tr": {
     "name": "Türkçe",
@@ -3749,8 +3855,8 @@ const messages = {
     "ioDownloadTxtDesc": "Hamle listesini metin dosyası olarak kaydet",
     "ioDownloadedTxt": ".txt notasyonu indirildi!",
     "ioImportTitle": "Notasyon / konum içe aktar",
-    "ioImportHint": "Hamle listesi (1. H8 2. I9), tahta kodu veya paylaşım bağlantısı (?pos= / ?m=) yapıştırın.",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... veya ?pos= / ?m=",
+    "ioImportHint": "Hamle listesi (1. H8 2. I9), tahta kodu veya paylaşım bağlantısı yapıştırın.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Notasyonu / tahtayı yükle",
     "ioImportLoaded": "Konum yüklendi!",
     "ioImportEmpty": "Önce hamle listesi, tahta kodu veya bağlantı yapıştırın.",
@@ -3777,7 +3883,11 @@ const messages = {
     "undoReqSent": "Geri alma isteği gönderildi. Rakip bekleniyor…",
     "undoReqPrompt": "Rakibiniz son hamleyi geri almak istiyor.",
     "undoAccepted": "Geri alma kabul edildi.",
-    "undoDeclined": "Rakip geri alma isteğini reddetti."
+    "undoDeclined": "Rakip geri alma isteğini reddetti.",
+    "evalThinking": "Değerlendiriliyor…",
+    "youTag": "Sen",
+    "tapConfirmLabel": "Hamle için iki kez dokun",
+    "tapConfirmHint": "Önizleme için bir kez, yerleştirmek için tekrar dokun"
   },
   "ar": {
     "name": "العربية",
@@ -3936,8 +4046,8 @@ const messages = {
     "ioDownloadTxtDesc": "حفظ قائمة النقلات كملف نصي",
     "ioDownloadedTxt": "تم تنزيل ملف التدوين!",
     "ioImportTitle": "استيراد تدوين / وضعية",
-    "ioImportHint": "الصق قائمة نقلات (1. H8 2. I9) أو رمز الرقعة أو رابط المشاركة (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... أو ?pos= / ?m=",
+    "ioImportHint": "الصق قائمة النقلات (1. H8 2. I9) أو رمز اللوح أو رابط المشاركة.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "تحميل التدوين / الرقعة",
     "ioImportLoaded": "تم تحميل الوضعية!",
     "ioImportEmpty": "الصق قائمة نقلات أو رمزاً أو رابطاً أولاً.",
@@ -3964,7 +4074,11 @@ const messages = {
     "undoReqSent": "تم إرسال طلب التراجع. بانتظار الخصم…",
     "undoReqPrompt": "يطلب الخصم التراجع عن النقلة الأخيرة.",
     "undoAccepted": "تم قبول التراجع.",
-    "undoDeclined": "رفض الخصم طلب التراجع."
+    "undoDeclined": "رفض الخصم طلب التراجع.",
+    "evalThinking": "جارٍ التقييم…",
+    "youTag": "أنت",
+    "tapConfirmLabel": "انقر مرتين لتأكيد النقلة",
+    "tapConfirmHint": "نقرة للمعاينة، ونقرة ثانية لوضع الحجر"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4123,8 +4237,8 @@ const messages = {
     "ioDownloadTxtDesc": "चाल सूची को टेक्स्ट फ़ाइल के रूप में सहेजें",
     "ioDownloadedTxt": ".txt नोटेशन डाउनलोड हो गया!",
     "ioImportTitle": "नोटेशन / स्थिति आयात करें",
-    "ioImportHint": "चाल सूची (1. H8 2. I9), बोर्ड कोड, या शेयर लिंक (?pos= / ?m=) पेस्ट करें।",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... या ?pos= / ?m=",
+    "ioImportHint": "चालों की सूची (1. H8 2. I9), बोर्ड कोड या शेयर लिंक पेस्ट करें।",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "नोटेशन / बोर्ड लोड करें",
     "ioImportLoaded": "स्थिति लोड हो गई!",
     "ioImportEmpty": "पहले चाल सूची, बोर्ड कोड या लिंक पेस्ट करें।",
@@ -4151,7 +4265,11 @@ const messages = {
     "undoReqSent": "वापसी अनुरोध भेजा गया। प्रतिद्वंद्वी की प्रतीक्षा…",
     "undoReqPrompt": "प्रतिद्वंद्वी पिछली चाल वापस लेना चाहता है।",
     "undoAccepted": "चाल वापसी स्वीकार की गई।",
-    "undoDeclined": "प्रतिद्वंद्वी ने वापसी अस्वीकार कर दी।"
+    "undoDeclined": "प्रतिद्वंद्वी ने वापसी अस्वीकार कर दी।",
+    "evalThinking": "मूल्यांकन हो रहा है…",
+    "youTag": "आप",
+    "tapConfirmLabel": "चाल की पुष्टि के लिए दो बार टैप करें",
+    "tapConfirmHint": "पूर्वावलोकन के लिए एक बार, रखने के लिए फिर टैप करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -4310,8 +4428,8 @@ const messages = {
     "ioDownloadTxtDesc": "চাল তালিকা টেক্সট ফাইল হিসেবে সংরক্ষণ করুন",
     "ioDownloadedTxt": ".txt নোটেশন ডাউনলোড হয়েছে!",
     "ioImportTitle": "নোটেশন / অবস্থান আমদানি",
-    "ioImportHint": "চাল তালিকা (1. H8 2. I9), বোর্ড কোড বা শেয়ার লিংক (?pos= / ?m=) পেস্ট করুন।",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... বা ?pos= / ?m=",
+    "ioImportHint": "চালের তালিকা (1. H8 2. I9), বোর্ড কোড বা শেয়ার লিংক পেস্ট করুন।",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "নোটেশন / বোর্ড লোড করুন",
     "ioImportLoaded": "অবস্থান লোড হয়েছে!",
     "ioImportEmpty": "আগে চাল তালিকা, বোর্ড কোড বা লিংক পেস্ট করুন।",
@@ -4338,7 +4456,11 @@ const messages = {
     "undoReqSent": "পূর্বাবস্থার অনুরোধ পাঠানো হয়েছে। প্রতিপক্ষের অপেক্ষায়…",
     "undoReqPrompt": "প্রতিপক্ষ শেষ চালটি ফিরিয়ে নিতে চাইছে।",
     "undoAccepted": "অনুরোধ গৃহীত হয়েছে।",
-    "undoDeclined": "প্রতিপক্ষ অনুরোধ প্রত্যাখ্যান করেছে।"
+    "undoDeclined": "প্রতিপক্ষ অনুরোধ প্রত্যাখ্যান করেছে।",
+    "evalThinking": "মূল্যায়ন চলছে…",
+    "youTag": "আপনি",
+    "tapConfirmLabel": "চাল নিশ্চিত করতে দুইবার ট্যাপ করুন",
+    "tapConfirmHint": "প্রিভিউ দেখতে একবার, বসাতে আবার ট্যাপ করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4497,8 +4619,8 @@ const messages = {
     "ioDownloadTxtDesc": "Simpan daftar langkah sebagai berkas teks",
     "ioDownloadedTxt": "Notasi .txt diunduh!",
     "ioImportTitle": "Impor notasi / posisi",
-    "ioImportHint": "Tempel daftar langkah (1. H8 2. I9), kode papan, atau tautan (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... atau ?pos= / ?m=",
+    "ioImportHint": "Tempel daftar langkah (1. H8 2. I9), kode papan, atau tautan berbagi.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Muat notasi / papan",
     "ioImportLoaded": "Posisi dimuat!",
     "ioImportEmpty": "Tempel daftar langkah, kode papan, atau tautan terlebih dahulu.",
@@ -4525,7 +4647,11 @@ const messages = {
     "undoReqSent": "Permintaan urungkan dikirim. Menunggu lawan…",
     "undoReqPrompt": "Lawan meminta untuk mengurungkan langkah terakhir.",
     "undoAccepted": "Urungkan diterima.",
-    "undoDeclined": "Lawan menolak permintaan urungkan."
+    "undoDeclined": "Lawan menolak permintaan urungkan.",
+    "evalThinking": "Mengevaluasi…",
+    "youTag": "Anda",
+    "tapConfirmLabel": "Ketuk dua kali untuk konfirmasi",
+    "tapConfirmHint": "Ketuk sekali untuk pratinjau, ketuk lagi untuk meletakkan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4684,8 +4810,8 @@ const messages = {
     "ioDownloadTxtDesc": "Lưu danh sách nước đi thành tệp văn bản",
     "ioDownloadedTxt": "Đã tải biên bản .txt!",
     "ioImportTitle": "Nhập biên bản / thế cờ",
-    "ioImportHint": "Dán danh sách nước đi (1. H8 2. I9), mã bàn cờ hoặc liên kết (?pos= / ?m=).",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... hoặc ?pos= / ?m=",
+    "ioImportHint": "Dán danh sách nước đi (1. H8 2. I9), mã bàn cờ hoặc liên kết chia sẻ.",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "Nạp biên bản / bàn cờ",
     "ioImportLoaded": "Đã nạp thế cờ!",
     "ioImportEmpty": "Hãy dán danh sách nước đi, mã bàn cờ hoặc liên kết trước.",
@@ -4712,7 +4838,11 @@ const messages = {
     "undoReqSent": "Đã gửi yêu cầu đi lại. Đang chờ đối thủ…",
     "undoReqPrompt": "Đối thủ xin đi lại nước vừa rồi.",
     "undoAccepted": "Đã chấp nhận đi lại.",
-    "undoDeclined": "Đối thủ từ chối đi lại."
+    "undoDeclined": "Đối thủ từ chối đi lại.",
+    "evalThinking": "Đang đánh giá…",
+    "youTag": "Bạn",
+    "tapConfirmLabel": "Chạm hai lần để xác nhận nước đi",
+    "tapConfirmHint": "Chạm một lần để xem trước, chạm lại để đặt quân"
   },
   "th": {
     "name": "ไทย",
@@ -4871,8 +5001,8 @@ const messages = {
     "ioDownloadTxtDesc": "บันทึกรายการตาเดินเป็นไฟล์ข้อความ",
     "ioDownloadedTxt": "ดาวน์โหลดไฟล์ .txt แล้ว!",
     "ioImportTitle": "นำเข้าบันทึกหมาก / ตำแหน่ง",
-    "ioImportHint": "วางรายการตาเดิน (1. H8 2. I9) รหัสกระดาน หรือลิงก์แชร์ (?pos= / ?m=)",
-    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ... หรือ ?pos= / ?m=",
+    "ioImportHint": "วางรายการตาเดิน (1. H8 2. I9) รหัสกระดาน หรือลิงก์แชร์",
+    "ioImportPlaceholder": "1. H8 2. I9 3. G8 ...",
     "ioImportBtn": "โหลดบันทึกหมาก / กระดาน",
     "ioImportLoaded": "โหลดตำแหน่งแล้ว!",
     "ioImportEmpty": "กรุณาวางรายการตาเดิน รหัสกระดาน หรือลิงก์ก่อน",
@@ -4899,7 +5029,11 @@ const messages = {
     "undoReqSent": "ส่งคำขอเดินใหม่แล้ว กำลังรอคู่แข่ง…",
     "undoReqPrompt": "คู่แข่งขอเดินตาที่แล้วใหม่ คุณยอมรับหรือไม่?",
     "undoAccepted": "ยอมรับการเดินใหม่แล้ว",
-    "undoDeclined": "คู่แข่งปฏิเสธคำขอเดินใหม่"
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอเดินใหม่",
+    "evalThinking": "กำลังประเมิน…",
+    "youTag": "คุณ",
+    "tapConfirmLabel": "แตะสองครั้งเพื่อยืนยันตาเดิน",
+    "tapConfirmHint": "แตะครั้งแรกรับชมตัวอย่าง แตะซ้ำเพื่อวางหมาก"
   }
 };
 
@@ -8565,6 +8699,12 @@ if (typeof module !== 'undefined' && module.exports) {
   const Classics = typeof GomokuClassics !== 'undefined' ? GomokuClassics : { GAMES: [], getTitle: g => g.id, getNote: () => '' };
   const P2P = GomokuP2P;
 
+  function isCoarsePointer() {
+    try {
+      return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    } catch { return false; }
+  }
+
   // --- Safe versioned preferences persistence ---
   function loadPrefs() {
     const defaults = {
@@ -8573,7 +8713,8 @@ if (typeof module !== 'undefined' && module.exports) {
       level: 3,
       rule: E.RULES.FREE,
       evalStrength: 'deep',
-      showForbidden: true
+      showForbidden: true,
+      tapConfirm: null
     };
     let parsed = null;
     try {
@@ -8593,7 +8734,8 @@ if (typeof module !== 'undefined' && module.exports) {
         rule: (parsed.rule === E.RULES.RENJU || parsed.rule === E.RULES.FREE) ? parsed.rule : defaults.rule,
         evalStrength: (parsed.evalStrength === 'fast' || parsed.evalStrength === 'deep' || parsed.evalStrength === 'ultra')
           ? parsed.evalStrength : defaults.evalStrength,
-        showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden
+        showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden,
+        tapConfirm: typeof parsed.tapConfirm === 'boolean' ? parsed.tapConfirm : null
       };
     }
     // Migrate legacy individual keys safely if present
@@ -8654,11 +8796,20 @@ if (typeof module !== 'undefined' && module.exports) {
   let aiTimer = null;
   let evalOn = false;
   let evalResults = [];
+  let evalThinking = false;
+  let evalTimer = null;
+  let evalToken = 0;
   let evalStrength = savedEvalStrength;
   let showForbidden = prefs.showForbidden;
+  let tapConfirmChoice = prefs.tapConfirm; // null = auto (on for coarse pointer)
+  let pendingTap = null; // { r, c } preview before confirmation
   let toastTimer = null;
   let toastFadeTimer = null;
   let lastActionEl = null;
+
+  function isTapConfirmEnabled() {
+    return typeof tapConfirmChoice === 'boolean' ? tapConfirmChoice : isCoarsePointer();
+  }
 
   // Study mode state
   let studyGame = null;
@@ -8749,6 +8900,16 @@ if (typeof module !== 'undefined' && module.exports) {
   el('evalStrengthSelect').value = evalStrength;
   el('pvpRuleSelect').value = state.rule;
   el('pvpLocalRuleSelect').value = state.rule;
+  const tapConfirmToggle = el('tapConfirmToggle');
+  if (tapConfirmToggle) {
+    tapConfirmToggle.checked = isTapConfirmEnabled();
+    tapConfirmToggle.onchange = () => {
+      tapConfirmChoice = Boolean(tapConfirmToggle.checked);
+      pendingTap = null;
+      savePrefs({ tapConfirm: tapConfirmChoice });
+      renderBoard();
+    };
+  }
 
   // --- Anchored Top-Layer Toast (#appToast) ---
   function hideToast() {
@@ -8993,13 +9154,32 @@ if (typeof module !== 'undefined' && module.exports) {
         if (lastMove && lastMove.r === r && lastMove.c === c) {
           stoneGroup.appendChild(svgEl('circle', {
             cx: x, cy: y, r: 3.4,
-            fill: cell === E.BLACK ? '#f2c14e' : '#c64638',
-            'data-share-omit': '1'
+            fill: cell === E.BLACK ? '#f2c14e' : '#c64638'
           }));
         }
       }
     }
     svg.appendChild(stoneGroup);
+
+    // Tap-to-confirm ghost stone preview
+    if (pendingTap && state.status === 'playing' && mode !== 'setup' &&
+        state.board[pendingTap.r * E.SIZE + pendingTap.c] === E.EMPTY) {
+      const { x, y } = coordXY(pendingTap.r, pendingTap.c);
+      const pg = svgEl('g', { 'data-share-omit': '1', 'pointer-events': 'none' });
+      pg.appendChild(svgEl('circle', {
+        cx: x, cy: y, r: 12.6,
+        fill: state.turn === E.BLACK ? 'url(#blackStone)' : 'url(#whiteStone)',
+        opacity: 0.48
+      }));
+      pg.appendChild(svgEl('circle', {
+        cx: x, cy: y, r: 14.2,
+        fill: 'none',
+        stroke: '#38574a',
+        'stroke-width': 2,
+        'stroke-dasharray': '4 3'
+      }));
+      svg.appendChild(pg);
+    }
 
     // Interactive click targets on empty cells (or all 225 cells in setup mode)
     const hitGroup = svgEl('g', { 'data-share-omit': '1' });
@@ -9034,7 +9214,7 @@ if (typeof module !== 'undefined' && module.exports) {
         });
         label.textContent = ev.forcedWin ? tr('forcedWinTag') : (ev.winPct + '%');
         g.appendChild(label);
-        g.addEventListener('click', () => handleCellClick(ev.r, ev.c));
+        g.addEventListener('click', () => handleCellClick(ev.r, ev.c, { direct: true }));
         eg.appendChild(g);
       });
       svg.appendChild(eg);
@@ -9138,7 +9318,8 @@ if (typeof module !== 'undefined' && module.exports) {
       modeBadge.textContent = tr('modeLocal') + ' · ' + ruleTxt;
       modeBadge.className = 'mode-badge' + (state.rule === E.RULES.RENJU ? ' is-renju' : '');
     } else {
-      modeBadge.textContent = tr('modeAi') + ' · ' + ruleTxt;
+      const sideMark = humanColor === E.BLACK ? '● ' : '○ ';
+      modeBadge.textContent = sideMark + tr('modeAi') + ' · ' + ruleTxt;
       modeBadge.className = 'mode-badge' + (state.rule === E.RULES.RENJU ? ' is-renju' : '');
     }
 
@@ -9186,15 +9367,23 @@ if (typeof module !== 'undefined' && module.exports) {
       const turnLabel = state.turn === E.BLACK ? tr('turnBlack') : tr('turnWhite');
       const specTxt = pvpSpectatorCount > 0 ? ' · ' + tr('pvpSpectators') + ' ' + pvpSpectatorCount : '';
       st.textContent = turnLabel + specTxt;
+    } else if (mode === 'ai') {
+      dot.className = 'stone-dot ' + (state.turn === E.BLACK ? 'black' : 'white');
+      const turnLabel = state.turn === E.BLACK ? tr('turnBlack') : tr('turnWhite');
+      st.textContent = state.turn === humanColor
+        ? (turnLabel + ' (' + tr('youTag') + ')')
+        : (turnLabel + ' (AI)');
     } else {
       dot.className = 'stone-dot ' + (state.turn === E.BLACK ? 'black' : 'white');
       st.textContent = state.turn === E.BLACK ? tr('turnBlack') : tr('turnWhite');
     }
 
     const totalPlies = state.history.length + state.redoStack.length;
-    el('statusMeta').textContent = state.redoStack.length > 0
-      ? (state.history.length + ' / ' + totalPlies)
-      : (tr('movesCount') + ' ' + state.history.length);
+    el('statusMeta').textContent = evalThinking
+      ? tr('evalThinking')
+      : (state.redoStack.length > 0
+        ? (state.history.length + ' / ' + totalPlies)
+        : (tr('movesCount') + ' ' + state.history.length));
 
     el('undoBtn').disabled = aiThinking || state.history.length === 0 || (mode === 'online' && pvpRole === 'spectator');
     el('redoBtn').disabled = aiThinking || state.redoStack.length === 0 || mode === 'online';
@@ -9207,23 +9396,64 @@ if (typeof module !== 'undefined' && module.exports) {
     return 1100;
   }
 
-  function refreshEval() {
+  function cancelEval() {
+    evalToken++;
+    if (evalTimer) { clearTimeout(evalTimer); evalTimer = null; }
+    evalThinking = false;
+  }
+
+  function scheduleEval() {
+    cancelEval();
     evalResults = [];
-    if (evalOn && state.status === 'playing' && !aiThinking && canUseEval()) {
-      evalResults = AI.evaluateMoves(state, 6, {
-        timeMs: evalBudgetMs(),
-        opponentLevel: mode === 'ai' ? aiLevel : 6
+    if (!(evalOn && state.status === 'playing' && !aiThinking && canUseEval())) return;
+    evalThinking = true;
+    const myToken = evalToken;
+    const expectedKey = E.positionKey(state);
+    const snapshot = E.cloneState(state);
+    const budget = evalBudgetMs();
+    const oppLevel = mode === 'ai' ? aiLevel : 6;
+
+    const run = () => {
+      evalTimer = setTimeout(() => {
+        evalTimer = null;
+        if (myToken !== evalToken) return;
+        const results = AI.evaluateMoves(snapshot, 6, {
+          timeMs: budget,
+          opponentLevel: oppLevel
+        });
+        if (myToken !== evalToken || !evalOn || aiThinking || state.status !== 'playing' || !canUseEval()) return;
+        if (E.positionKey(state) !== expectedKey) return;
+        evalResults = results;
+        evalThinking = false;
+        updateStatus();
+        renderBoard();
+      }, 0);
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        if (myToken === evalToken) run();
       });
+    } else {
+      run();
     }
   }
 
   function renderAll() {
-    refreshEval();
+    cancelEval();
+    evalResults = [];
+    if (pendingTap && (state.status !== 'playing' || mode === 'setup' ||
+        state.board[pendingTap.r * E.SIZE + pendingTap.c] !== E.EMPTY)) {
+      pendingTap = null;
+    }
+    const shouldEval = evalOn && state.status === 'playing' && !aiThinking && canUseEval();
+    if (shouldEval) evalThinking = true;
     updateStatus();
     if (mode === 'study') renderStudyBar();
     else if (mode === 'setup') updateSetupUI();
     else renderMoveLog();
     renderBoard();
+    if (shouldEval) scheduleEval();
   }
 
   function cancelAI() {
@@ -9235,6 +9465,8 @@ if (typeof module !== 'undefined' && module.exports) {
     if (mode !== 'ai' || state.status !== 'playing') return;
     if (state.turn === humanColor) return;
     cancelAI();
+    cancelEval();
+    evalResults = [];
     aiThinking = true;
     updateStatus();
     aiTimer = setTimeout(() => {
@@ -9248,8 +9480,9 @@ if (typeof module !== 'undefined' && module.exports) {
     }, 50);
   }
 
-  function handleCellClick(r, c) {
+  function handleCellClick(r, c, opts) {
     if (mode === 'setup') {
+      pendingTap = null;
       const idx = E.idxOf(r, c);
       setupBoard[idx] = setupBoard[idx] === setupBrush ? E.EMPTY : setupBrush;
       state = E.loadCustomPosition(setupBoard, setupTurn, setupRule);
@@ -9259,6 +9492,14 @@ if (typeof module !== 'undefined' && module.exports) {
 
     if (mode === 'study') {
       if (!studyGuess || studyPly >= studyStates.length - 1 || !studyGame) return;
+      if (isTapConfirmEnabled() && !(opts && opts.direct)) {
+        if (!pendingTap || pendingTap.r !== r || pendingTap.c !== c) {
+          pendingTap = { r, c };
+          renderBoard();
+          return;
+        }
+        pendingTap = null;
+      }
       const expected = String(studyGame.moves[studyPly] || '').toUpperCase();
       const clicked = E.coordLabel(r, c);
       if (clicked === expected) {
@@ -9267,6 +9508,7 @@ if (typeof module !== 'undefined' && module.exports) {
         el('studyStatus').textContent = tr('studyGuessRight');
       } else {
         el('studyStatus').textContent = tr('studyGuessWrong');
+        renderBoard();
       }
       return;
     }
@@ -9276,9 +9518,19 @@ if (typeof module !== 'undefined' && module.exports) {
       if (!pvpSession || !pvpConnected || pvpRole === 'spectator') return;
       if (state.turn !== pvpMyColor) return;
     } else if (mode === 'ai' && state.turn !== humanColor) {
-      // Allow playing from a reviewed historical position on AI's turn by switching human side? No, let user click board directly to branch!
       // If reviewing history (redoStack > 0), allow branching freely; otherwise wait for AI.
       if (state.redoStack.length === 0) return;
+    }
+
+    if (isTapConfirmEnabled() && !(opts && opts.direct)) {
+      if (!pendingTap || pendingTap.r !== r || pendingTap.c !== c) {
+        pendingTap = { r, c };
+        renderBoard();
+        return;
+      }
+      pendingTap = null;
+    } else {
+      pendingTap = null;
     }
 
     const plyBefore = state.history.length;
@@ -9451,10 +9703,6 @@ if (typeof module !== 'undefined' && module.exports) {
   el('ioModeBtn').onclick = () => {
     modesDialog.close();
     openIoDialog();
-  };
-  el('notationModeBtn').onclick = () => {
-    modesDialog.close();
-    openShareDialog();
   };
 
   // --- Study Mode (名局打譜) ---
@@ -9917,9 +10165,11 @@ if (typeof module !== 'undefined' && module.exports) {
         ctx.font = '600 26px system-ui, -apple-system, sans-serif';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
-        const caption = tr('appTitle') + ' · ' + (state.rule === E.RULES.RENJU ? tr('ruleRenju') : tr('ruleFree')) + ' (' + state.history.length + ')';
+        let caption = tr('appTitle') + ' · ' + (state.rule === E.RULES.RENJU ? tr('ruleRenju') : tr('ruleFree')) + ' (' + state.history.length + ')';
+        if (state.status === 'win') caption += ' · ' + (state.winner === E.BLACK ? tr('winBlack') : tr('winWhite'));
+        else if (state.status === 'draw') caption += ' · ' + tr('drawGame');
         ctx.fillText(caption, 24, 960 + footerH / 2);
-        ctx.fillStyle = '#6c655a';
+        ctx.fillStyle = '#5f584e';
         ctx.font = '500 22px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText('TaiOne Gomoku', 936, 960 + footerH / 2);

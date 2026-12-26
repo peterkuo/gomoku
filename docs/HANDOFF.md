@@ -1,6 +1,6 @@
 # Gomoku（五子棋）專案交接現況
 
-> 最後更新：2026-12-25｜現行版本：`v002`｜授權：`MIT`
+> 最後更新：2026-12-26｜現行版本：`v003`｜授權：`MIT`
 > 正式站：https://peterkuo.github.io/gomoku/
 > 閱讀順序：`AGENTS.md` → `docs/HANDOFF.md` → `docs/KNOWLEDGE.md` → `../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md`
 
@@ -17,7 +17,11 @@
   - 快捷鍵 `?` 開啟說明、`Esc` 關彈窗／清除 Toast、`Ctrl/⌘+S` 下載離線單檔。
   - 線上 P2P 悔棋改走 `undo_req`/`undo_res` 雙方同意橫幅（保留舊版 `undo` 相容接收）。
   - 18 語系補齊 11 個新鍵；新增 `.github/workflows/verify.yml` CI；修復 `tools/audit-mutation.mjs` 的 `M11` 目標字串漂移；已封存 `v001` 至 `history/v001.html`。
-- **公開清單（`webApps`）**：本輪依協調者指示未修改，待協調者統一批次同步版號至 `v002`。
+- **已完成（`v003` 依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕）**：
+  - **消除 `◎ 評估` 落子凍結（Top 1）**：拆分 `renderAll()` 繪製與評估時序；落子後立即同步更新狀態列、棋譜與棋盤新棋子，並以 `requestAnimationFrame` + `setTimeout(..., 0)` 非同步執行 `AI.evaluateMoves()`（含 `evalToken` 與 `positionKey` 過期取消保護），計算期間於 `#statusMeta` 顯示「評估中…」，完成後補畫建議徽章。
+  - **頂欄與選單 80/20 瘦身（Top 2）**：將超低頻 `#language` 移入 `#helpDialog` 頂端設定區（釋放 390px 手機頂欄空間避免折行）；移除 `#modesDialog` 中與頂部 `#quickShareBtn`／`#ioDialog` 重複的 `#notationModeBtn`；18 語系 `ioImportHint`/`ioImportPlaceholder` 去除 `(?pos= / ?m=)` 技術參數腔。
+  - **觸控人體工學、我方執色標示與 PNG 分享強化（Top 3）**：提升 `.mini-pill`／`.mini-sel`（36px，`pointer: coarse` 達 44px）、`.small-btn`（44px）與 `.move-chip` 觸控高度；`.board-stage` 改用 CSS `container-type: size` + `min(100cqw, 100cqh)` 消除硬寫 `204px` magic number；單人對戰於 `#modeBadge`（`●`/`○`）與 `#statusText`（`你`/`AI`）明示執色；於 `#helpDialog` 新增「點選確認落子」開關（`pointer: coarse` 預設開啟，顯示半透明預覽棋子＋虛線框防 21px 誤觸，桌機維持一鍵落子）；分享 PNG 保留最後一手標記、頁尾附上勝負結果並對齊 `--muted`（`#5f584e`）；18 語系同步補齊 `evalThinking`、`youTag`、`tapConfirmLabel`、`tapConfirmHint`。
+- **公開清單（`webApps`）**：本輪留待總控統一同步公開清單版號至 `v003`。
 
 ## 常用指令
 
@@ -39,10 +43,9 @@ node tools/preview.mjs --lan <LAN_IP>
 
 ## 已測項目與結果
 
-- 靜態與離線測試（`tools/verify.mjs`＋`tests/gomoku.test.mjs`）：**32/32 PASS**。
-- 6 道稽核（`tools/audit-gomoku.mjs`）：**100% PASS**（1,600 局／117,948 手／514 禁手、40/40 對稱、36/36 戰術、8 故障注入）。
-- 突變測試（`tools/audit-mutation.mjs`）：**12/12 KILLED (100%)**。
-- 無頭 Edge CDP 煙霧測試：桌面 `1280×800` 與手機 `390×844` 零水平溢位、0 `console.error`/`pageerror`/失敗請求、`v002`、OG 標籤、觸控 ≥ 44×44px、落子＋AI 回應、R053 分享＋1.8s Toast 淡出、`?`/`Esc` 快捷鍵、`gomoku.prefs`（`schemaVersion: 1`）重整還原與損毀 JSON 降級、全域錯誤逃生出口 `#errorEscape`、終局 `#shareGameBtn`、QR SVG 渲染、`file://` 離線單檔與 `history/v001.html` 封存檔皆 PASS。
+- 靜態與離線測試（`tools/verify.mjs`＋`tests/gomoku.test.mjs`）：**32/32 PASS**（含 `v003` 離線單檔一致性與 18 語系全鍵驗證）。
+- 共用庫穩定性檢查：`stability-lint gomoku` **PASS（0 error, 0 warn）**；`stability-smoke gomoku` **PASS（5/5 gates）**。
+- 6 道稽核（`tools/audit-gomoku.mjs`、`engine.js` 未改動）：**100% PASS**；突變測試（`tools/audit-mutation.mjs`）：**12/12 KILLED (100%)**。
 
 ## 已知限制
 
