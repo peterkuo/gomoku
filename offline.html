@@ -417,6 +417,7 @@ button:disabled { opacity: 0.42; cursor: default; }
 }
 
 .board-wrap {
+  position: relative;
   width: 100%;
   height: auto;
   max-width: min(100%, calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - 204px));
@@ -429,6 +430,25 @@ button:disabled { opacity: 0.42; cursor: default; }
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+}
+
+.eval-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(245, 242, 234, 0.9);
+  pointer-events: none;
+  z-index: 4;
+}
+.eval-bar-fill {
+  height: 100%;
+  width: 50%;
+  background: #1d1f21;
+  transition: width 220ms ease, height 220ms ease;
 }
 
 @supports (width: 100cqh) {
@@ -1005,6 +1025,7 @@ footer a, summary { color: var(--accent); cursor: pointer; }
     grid-row: 1 / 5;
     height: 100%;
     min-height: 0;
+    padding-inline-start: 18px;
   }
   .board-wrap {
     height: 100%;
@@ -1012,6 +1033,18 @@ footer a, summary { color: var(--accent); cursor: pointer; }
     max-width: 100%;
     max-height: 100%;
   }
+  .eval-bar {
+    top: 2%;
+    bottom: 2%;
+    left: -16px;
+    right: auto;
+    width: 10px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .eval-bar-fill { width: 100%; height: 50%; }
   .topbar {
     grid-column: 2;
     grid-row: 1;
@@ -1142,6 +1175,105 @@ footer a, summary { color: var(--accent); cursor: pointer; }
   }
 }
 
+.help-setting-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.help-setting-stack > span { font-size: 0.9rem; font-weight: 600; }
+.bg-theme-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; }
+.bg-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bg-swatch {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+.bg-swatch[aria-checked="true"] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.bg-custom-label { display: inline-flex; align-items: center; }
+#bgColorPicker {
+  width: 38px;
+  height: 34px;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.eval-basis-note { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.help-footer-links { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* R163 Dark mode surface & contrast sync */
+body[data-bg-dark="1"] #boardSvg { filter: brightness(0.93); }
+body[data-bg-dark="1"] dialog { border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); }
+body[data-bg-dark="1"] .pvp-banner { background: #3d311c; border-color: #7c6031; color: #f6e0b3; }
+body[data-bg-dark="1"] .subtle-pill.active { background: #3d311c; color: #f6e0b3; border-color: #7c6031; }
+body[data-bg-dark="1"] .error-escape { background: #3b2422; color: var(--ink); }
+body[data-bg-dark="1"] .qr-box { background: #f7f5ee; }
+
+/* Mobile Portrait 5-Layer Flex Layout (fixes 75px topbar & 166px gap) */
+@media (max-width: 719px), (orientation: portrait) {
+  :root { --top-gap: 6px; }
+  body {
+    padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+             max(6px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom))
+             max(6px, env(safe-area-inset-left));
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    min-height: 0;
+  }
+  .topbar {
+    order: 1;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    max-height: 52px;
+    gap: 6px;
+  }
+  .title-group { flex-wrap: nowrap; gap: 5px; overflow: hidden; }
+  .version-line { display: none; }
+  .top-controls { flex-shrink: 0; flex-wrap: nowrap; margin-inline-start: 0; gap: 4px; }
+  #levelSelect { min-width: 0; max-width: 6.4rem; padding-inline: 6px; font-size: 0.8rem; }
+  .status-area { order: 2; flex: 0 0 auto; }
+  .board-stage {
+    order: 3;
+    flex: 0 0 auto;
+    width: 100%;
+    container-type: normal;
+  }
+  .board-wrap {
+    width: 100%;
+    height: auto;
+    max-width: min(100%, 56dvh);
+    max-height: none;
+    aspect-ratio: 1 / 1;
+  }
+  .move-log {
+    order: 4;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: flex-start;
+    align-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #playBar, #setupBar, #studyBar { order: 5; flex: 0 0 auto; margin-top: auto; }
+  #playBar button { min-height: 44px; max-height: 56px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1202,6 +1334,9 @@ footer a, summary { color: var(--accent); cursor: pointer; }
 
     <section class="board-stage" aria-label="Gomoku Board">
       <div id="boardWrap" class="board-wrap">
+        <div id="evalBar" class="eval-bar" hidden aria-label="Win probability">
+          <div id="evalBarFill" class="eval-bar-fill"></div>
+        </div>
         <svg id="boardSvg" viewBox="0 0 480 480" role="application" aria-label="15 by 15 Gomoku board"></svg>
       </div>
     </section>
@@ -1322,6 +1457,23 @@ footer a, summary { color: var(--accent); cursor: pointer; }
         </span>
         <input id="tapConfirmToggle" type="checkbox">
       </label>
+      <div class="help-setting-stack">
+        <span data-text="bgThemeLabel">Eye-care background</span>
+        <div class="bg-theme-controls">
+          <div class="bg-swatches" role="radiogroup" aria-label="Eye-care background">
+            <button type="button" class="bg-swatch" data-bg-theme="warm" aria-checked="true" style="background:#f4f1e8" title="Warm ivory"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="parchment" aria-checked="false" style="background:#dfd9cb" title="Parchment"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="sage" aria-checked="false" style="background:#d3dfd4" title="Sage green"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="slate" aria-checked="false" style="background:#d4dce3" title="Slate mist"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="walnut" aria-checked="false" style="background:#231f1b" title="Dark walnut"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="charcoal" aria-checked="false" style="background:#161918" title="Night charcoal"></button>
+          </div>
+          <label class="bg-custom-label" for="bgColorPicker">
+            <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom color">
+          </label>
+        </div>
+      </div>
+      <p class="eval-basis-note" data-text="evalBasisNote"></p>
     </div>
     <h3 data-text="rulesTitle">Rules</h3>
     <p data-text="rulesFreeDesc"></p>
@@ -1329,7 +1481,8 @@ footer a, summary { color: var(--accent); cursor: pointer; }
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
-      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+      <div class="help-footer-links">
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
 Copyright (c) 2026 TaiOne
 
@@ -1350,6 +1503,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
+        <a id="otherAppsLink" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">View more apps by TaiOne ↗</a>
+      </div>
     </footer>
   </dialog>
 
@@ -1591,7 +1746,7 @@ SOFTWARE.</pre></details>
     </div>
   </aside>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1786,7 +1941,18 @@ const messages = {
     "evalThinking": "Evaluating…",
     "youTag": "You",
     "tapConfirmLabel": "Tap twice to confirm move",
-    "tapConfirmHint": "Tap once to preview, tap again to place"
+    "tapConfirmHint": "Tap once to preview, tap again to place",
+    "bgThemeLabel": "Page background",
+    "bgWarm": "Warm ivory",
+    "bgParchment": "Parchment",
+    "bgSage": "Sage green",
+    "bgSlate": "Mist blue",
+    "bgWalnut": "Study dark wood",
+    "bgCharcoal": "Midnight charcoal",
+    "bgCustom": "Custom color",
+    "evalBasisNote": "Win% reflects opponent difficulty on Lv.1–5; Lv.6, two-player, and study use objective engine win%.",
+    "evalBarLabel": "Red win rate {pct}%",
+    "otherApps": "View more apps by TaiOne ↗"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1977,7 +2143,18 @@ const messages = {
     "evalThinking": "評估中…",
     "youTag": "你",
     "tapConfirmLabel": "點選確認落子",
-    "tapConfirmHint": "點一下預覽落點，再點同格確認落子"
+    "tapConfirmHint": "點一下預覽落點，再點同格確認落子",
+    "bgThemeLabel": "護眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "護眼羊皮紙",
+    "bgSage": "護眼豆沙綠",
+    "bgSlate": "霧藍冷灰",
+    "bgWalnut": "書房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自訂顏色",
+    "evalBasisNote": "單人 Lv.1–5 評估勝率會依對手難度換算；Lv.6、雙人與打譜顯示客觀引擎勝率。",
+    "evalBarLabel": "紅方勝率 {pct}%",
+    "otherApps": "查看 TaiOne 的其他應用程式 ↗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2168,7 +2345,18 @@ const messages = {
     "evalThinking": "评估中…",
     "youTag": "你",
     "tapConfirmLabel": "点选确认落子",
-    "tapConfirmHint": "点一下预览落点，再点同格确认落子"
+    "tapConfirmHint": "点一下预览落点，再点同格确认落子",
+    "bgThemeLabel": "护眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "护眼羊皮纸",
+    "bgSage": "护眼豆沙绿",
+    "bgSlate": "雾蓝冷灰",
+    "bgWalnut": "书房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自定义颜色",
+    "evalBasisNote": "单人 Lv.1–5 评估胜率会按对手难度换算；Lv.6、双人与打谱显示客观引擎胜率。",
+    "evalBarLabel": "红方胜率 {pct}%",
+    "otherApps": "查看 TaiOne 的其他应用 ↗"
   },
   "ja": {
     "name": "日本語",
@@ -2359,7 +2547,18 @@ const messages = {
     "evalThinking": "評価中…",
     "youTag": "あなた",
     "tapConfirmLabel": "2回タップで着手確定",
-    "tapConfirmHint": "1回目でプレビュー、同じ交点を再タップで確定"
+    "tapConfirmHint": "1回目でプレビュー、同じ交点を再タップで確定",
+    "bgThemeLabel": "背景テーマ",
+    "bgWarm": "ウォームアイボリー",
+    "bgParchment": "パーチメント",
+    "bgSage": "セージグリーン",
+    "bgSlate": "ミストブルー",
+    "bgWalnut": "書斎ダークウッド",
+    "bgCharcoal": "ミッドナイト墨",
+    "bgCustom": "カスタム色",
+    "evalBasisNote": "Lv.1–5の勝率は相手の強さを反映し、Lv.6・対人・棋譜研究は客観評価です。",
+    "evalBarLabel": "紅の勝率 {pct}%",
+    "otherApps": "TaiOne の他のアプリを見る ↗"
   },
   "ko": {
     "name": "한국어",
@@ -2550,7 +2749,18 @@ const messages = {
     "evalThinking": "평가 중…",
     "youTag": "나",
     "tapConfirmLabel": "두 번 탭하여 착수 확인",
-    "tapConfirmHint": "한 번 탭해 미리 보고, 같은 자리를 다시 탭해 착수"
+    "tapConfirmHint": "한 번 탭해 미리 보고, 같은 자리를 다시 탭해 착수",
+    "bgThemeLabel": "배경 색상",
+    "bgWarm": "따뜻한 아이보리",
+    "bgParchment": "양피지",
+    "bgSage": "세이지 그린",
+    "bgSlate": "미스트 블루",
+    "bgWalnut": "다크 우드",
+    "bgCharcoal": "미드나잇 차콜",
+    "bgCustom": "사용자 지정 색",
+    "evalBasisNote": "Lv.1–5 승률은 상대 난이도를 반영하며 Lv.6·대인전·복기는 객관적 엔진 승률입니다.",
+    "evalBarLabel": "홍 승률 {pct}%",
+    "otherApps": "TaiOne의 다른 앱 보기 ↗"
   },
   "es": {
     "name": "Español",
@@ -2741,7 +2951,18 @@ const messages = {
     "evalThinking": "Evaluando…",
     "youTag": "Tú",
     "tapConfirmLabel": "Tocar dos veces para confirmar",
-    "tapConfirmHint": "Toca una vez para previsualizar y otra para colocar"
+    "tapConfirmHint": "Toca una vez para previsualizar y otra para colocar",
+    "bgThemeLabel": "Fondo de página",
+    "bgWarm": "Marfil cálido",
+    "bgParchment": "Pergamino",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Azul bruma",
+    "bgWalnut": "Madera oscura",
+    "bgCharcoal": "Carbón nocturno",
+    "bgCustom": "Color personalizado",
+    "evalBasisNote": "En Nv.1–5 el % refleja la fuerza rival; en Nv.6, 2 jugadores y estudio es objetivo.",
+    "evalBarLabel": "Victoria de Rojas {pct}%",
+    "otherApps": "Ver más apps de TaiOne ↗"
   },
   "pt": {
     "name": "Português",
@@ -2932,7 +3153,18 @@ const messages = {
     "evalThinking": "Avaliando…",
     "youTag": "Você",
     "tapConfirmLabel": "Tocar duas vezes para confirmar",
-    "tapConfirmHint": "Toque uma vez para pré-visualizar e outra para jogar"
+    "tapConfirmHint": "Toque uma vez para pré-visualizar e outra para jogar",
+    "bgThemeLabel": "Fundo da página",
+    "bgWarm": "Marfim quente",
+    "bgParchment": "Pergaminho",
+    "bgSage": "Verde sálvia",
+    "bgSlate": "Azul névoa",
+    "bgWalnut": "Madeira escura",
+    "bgCharcoal": "Carvão noturno",
+    "bgCustom": "Cor personalizada",
+    "evalBasisNote": "No Nv.1–5 a taxa reflete o nível rival; no Nv.6, 2 jogadores e estudo é objetiva.",
+    "evalBarLabel": "Vitória das Vermelhas {pct}%",
+    "otherApps": "Ver mais apps de TaiOne ↗"
   },
   "fr": {
     "name": "Français",
@@ -3123,7 +3355,18 @@ const messages = {
     "evalThinking": "Évaluation…",
     "youTag": "Vous",
     "tapConfirmLabel": "Appuyer deux fois pour confirmer",
-    "tapConfirmHint": "Un appui pour prévisualiser, un second pour poser"
+    "tapConfirmHint": "Un appui pour prévisualiser, un second pour poser",
+    "bgThemeLabel": "Fond de page",
+    "bgWarm": "Ivoire chaud",
+    "bgParchment": "Parchemin",
+    "bgSage": "Vert sauge",
+    "bgSlate": "Bleu brume",
+    "bgWalnut": "Bois sombre",
+    "bgCharcoal": "Charbon nocturne",
+    "bgCustom": "Couleur personnalisée",
+    "evalBasisNote": "Niv.1–5 reflète la force adverse ; Niv.6, 2 joueurs et étude sont objectifs.",
+    "evalBarLabel": "Victoire des Rouges {pct}%",
+    "otherApps": "Voir d’autres apps de TaiOne ↗"
   },
   "de": {
     "name": "Deutsch",
@@ -3314,7 +3557,18 @@ const messages = {
     "evalThinking": "Bewerte…",
     "youTag": "Du",
     "tapConfirmLabel": "Zweimal tippen zum Bestätigen",
-    "tapConfirmHint": "Einmal für Vorschau, erneut tippen zum Setzen"
+    "tapConfirmHint": "Einmal für Vorschau, erneut tippen zum Setzen",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgWarm": "Warmes Elfenbein",
+    "bgParchment": "Pergament",
+    "bgSage": "Salbeigrün",
+    "bgSlate": "Nebelblau",
+    "bgWalnut": "Dunkles Holz",
+    "bgCharcoal": "Mitternachtskohle",
+    "bgCustom": "Eigene Farbe",
+    "evalBasisNote": "Stufe 1–5 berücksichtigt die Gegnerstärke; Stufe 6, 2 Spieler & Studium sind objektiv.",
+    "evalBarLabel": "Rot-Siegquote {pct}%",
+    "otherApps": "Weitere Apps von TaiOne ↗"
   },
   "it": {
     "name": "Italiano",
@@ -3505,7 +3759,18 @@ const messages = {
     "evalThinking": "Valutazione…",
     "youTag": "Tu",
     "tapConfirmLabel": "Tocca due volte per confermare",
-    "tapConfirmHint": "Un tocco per l’anteprima, un secondo per giocare"
+    "tapConfirmHint": "Un tocco per l’anteprima, un secondo per giocare",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgWarm": "Avorio caldo",
+    "bgParchment": "Pergamena",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Blu nebbia",
+    "bgWalnut": "Legno scuro",
+    "bgCharcoal": "Carbone notturno",
+    "bgCustom": "Colore personalizzato",
+    "evalBasisNote": "Lv.1–5 riflette la forza avversaria; Lv.6, 2 giocatori e studio sono oggettivi.",
+    "evalBarLabel": "Vittoria Rossi {pct}%",
+    "otherApps": "Altre app di TaiOne ↗"
   },
   "ru": {
     "name": "Русский",
@@ -3696,7 +3961,18 @@ const messages = {
     "evalThinking": "Оценка…",
     "youTag": "Вы",
     "tapConfirmLabel": "Двойное нажатие для хода",
-    "tapConfirmHint": "Первое нажатие — предпросмотр, второе — ход"
+    "tapConfirmHint": "Первое нажатие — предпросмотр, второе — ход",
+    "bgThemeLabel": "Фон страницы",
+    "bgWarm": "Тёплый кремовый",
+    "bgParchment": "Пергамент",
+    "bgSage": "Шалфейный",
+    "bgSlate": "Дымчато-синий",
+    "bgWalnut": "Тёмное дерево",
+    "bgCharcoal": "Ночной уголь",
+    "bgCustom": "Свой цвет",
+    "evalBasisNote": "На ур. 1–5 учитывается сила соперника; ур. 6, 2 игрока и разбор объективны.",
+    "evalBarLabel": "Шанс Красных {pct}%",
+    "otherApps": "Другие приложения TaiOne ↗"
   },
   "tr": {
     "name": "Türkçe",
@@ -3887,7 +4163,18 @@ const messages = {
     "evalThinking": "Değerlendiriliyor…",
     "youTag": "Sen",
     "tapConfirmLabel": "Hamle için iki kez dokun",
-    "tapConfirmHint": "Önizleme için bir kez, yerleştirmek için tekrar dokun"
+    "tapConfirmHint": "Önizleme için bir kez, yerleştirmek için tekrar dokun",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgWarm": "Sıcak fildişi",
+    "bgParchment": "Parşömen",
+    "bgSage": "Adaçayı yeşili",
+    "bgSlate": "Sis mavisi",
+    "bgWalnut": "Koyu ahşap",
+    "bgCharcoal": "Gece kömürü",
+    "bgCustom": "Özel renk",
+    "evalBasisNote": "Sv.1–5 rakip gücünü yansıtır; Sv.6, 2 oyuncu ve analiz nesnel oran gösterir.",
+    "evalBarLabel": "Kırmızı kazanma {pct}%",
+    "otherApps": "TaiOne’un diğer uygulamaları ↗"
   },
   "ar": {
     "name": "العربية",
@@ -4078,7 +4365,18 @@ const messages = {
     "evalThinking": "جارٍ التقييم…",
     "youTag": "أنت",
     "tapConfirmLabel": "انقر مرتين لتأكيد النقلة",
-    "tapConfirmHint": "نقرة للمعاينة، ونقرة ثانية لوضع الحجر"
+    "tapConfirmHint": "نقرة للمعاينة، ونقرة ثانية لوضع الحجر",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgWarm": "عاجي دافئ",
+    "bgParchment": "رق قديم",
+    "bgSage": "أخضر مريمي",
+    "bgSlate": "أزرق ضبابي",
+    "bgWalnut": "خشب داكن",
+    "bgCharcoal": "فحمي ليلي",
+    "bgCustom": "لون مخصص",
+    "evalBasisNote": "المستويات 1–5 تعكس قوة الخصم؛ المستوى 6 واللعب الثنائي والدراسة تقييم موضوعي.",
+    "evalBarLabel": "احتمال فوز الأحمر {pct}%",
+    "otherApps": "تطبيقات أخرى من TaiOne ↗"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4269,7 +4567,18 @@ const messages = {
     "evalThinking": "मूल्यांकन हो रहा है…",
     "youTag": "आप",
     "tapConfirmLabel": "चाल की पुष्टि के लिए दो बार टैप करें",
-    "tapConfirmHint": "पूर्वावलोकन के लिए एक बार, रखने के लिए फिर टैप करें"
+    "tapConfirmHint": "पूर्वावलोकन के लिए एक बार, रखने के लिए फिर टैप करें",
+    "bgThemeLabel": "पृष्ठ पृष्ठभूमि",
+    "bgWarm": "हल्का आइवरी",
+    "bgParchment": "पार्चमेंट",
+    "bgSage": "सेज हरा",
+    "bgSlate": "धुंधला नीला",
+    "bgWalnut": "गहरी लकड़ी",
+    "bgCharcoal": "रात्रि चारकोल",
+    "bgCustom": "कस्टम रंग",
+    "evalBasisNote": "स्तर 1–5 प्रतिद्वंद्वी क्षमता दिखाता है; स्तर 6, 2-खिलाड़ी और अध्ययन निष्पक्ष हैं।",
+    "evalBarLabel": "लाल जीत दर {pct}%",
+    "otherApps": "TaiOne के अन्य ऐप देखें ↗"
   },
   "bn": {
     "name": "বাংলা",
@@ -4460,7 +4769,18 @@ const messages = {
     "evalThinking": "মূল্যায়ন চলছে…",
     "youTag": "আপনি",
     "tapConfirmLabel": "চাল নিশ্চিত করতে দুইবার ট্যাপ করুন",
-    "tapConfirmHint": "প্রিভিউ দেখতে একবার, বসাতে আবার ট্যাপ করুন"
+    "tapConfirmHint": "প্রিভিউ দেখতে একবার, বসাতে আবার ট্যাপ করুন",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgWarm": "উষ্ণ আইভরি",
+    "bgParchment": "পার্চমেন্ট",
+    "bgSage": "সেজ সবুজ",
+    "bgSlate": "কুয়াশা নীল",
+    "bgWalnut": "গাঢ় কাঠ",
+    "bgCharcoal": "রাতের চারকোল",
+    "bgCustom": "কাস্টম রঙ",
+    "evalBasisNote": "স্তর ১–৫ প্রতিপক্ষের মান দেখায়; স্তর ৬, ২-খেলোয়াড় ও অধ্যয়ন নিরপেক্ষ।",
+    "evalBarLabel": "লাল জয়ের হার {pct}%",
+    "otherApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4651,7 +4971,18 @@ const messages = {
     "evalThinking": "Mengevaluasi…",
     "youTag": "Anda",
     "tapConfirmLabel": "Ketuk dua kali untuk konfirmasi",
-    "tapConfirmHint": "Ketuk sekali untuk pratinjau, ketuk lagi untuk meletakkan"
+    "tapConfirmHint": "Ketuk sekali untuk pratinjau, ketuk lagi untuk meletakkan",
+    "bgThemeLabel": "Latar halaman",
+    "bgWarm": "Gading hangat",
+    "bgParchment": "Perkamen",
+    "bgSage": "Hijau sage",
+    "bgSlate": "Biru kabut",
+    "bgWalnut": "Kayu gelap",
+    "bgCharcoal": "Arang malam",
+    "bgCustom": "Warna kustom",
+    "evalBasisNote": "Lv.1–5 menyesuaikan kekuatan lawan; Lv.6, 2 pemain & studi bersifat objektif.",
+    "evalBarLabel": "Peluang menang Merah {pct}%",
+    "otherApps": "Lihat aplikasi lain oleh TaiOne ↗"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4842,7 +5173,18 @@ const messages = {
     "evalThinking": "Đang đánh giá…",
     "youTag": "Bạn",
     "tapConfirmLabel": "Chạm hai lần để xác nhận nước đi",
-    "tapConfirmHint": "Chạm một lần để xem trước, chạm lại để đặt quân"
+    "tapConfirmHint": "Chạm một lần để xem trước, chạm lại để đặt quân",
+    "bgThemeLabel": "Nền trang",
+    "bgWarm": "Trắng ngà ấm",
+    "bgParchment": "Giấy da",
+    "bgSage": "Xanh xô thơm",
+    "bgSlate": "Xanh sương",
+    "bgWalnut": "Gỗ tối",
+    "bgCharcoal": "Than đêm",
+    "bgCustom": "Màu tùy chỉnh",
+    "evalBasisNote": "Cấp 1–5 tính theo sức đối thủ; Cấp 6, 2 người và xem ván là đánh giá khách quan.",
+    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%",
+    "otherApps": "Xem thêm ứng dụng của TaiOne ↗"
   },
   "th": {
     "name": "ไทย",
@@ -5033,7 +5375,18 @@ const messages = {
     "evalThinking": "กำลังประเมิน…",
     "youTag": "คุณ",
     "tapConfirmLabel": "แตะสองครั้งเพื่อยืนยันตาเดิน",
-    "tapConfirmHint": "แตะครั้งแรกรับชมตัวอย่าง แตะซ้ำเพื่อวางหมาก"
+    "tapConfirmHint": "แตะครั้งแรกรับชมตัวอย่าง แตะซ้ำเพื่อวางหมาก",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgWarm": "งาช้างอุ่น",
+    "bgParchment": "กระดาษเก่า",
+    "bgSage": "เขียวเสจ",
+    "bgSlate": "ฟ้าหมอก",
+    "bgWalnut": "ไม้เข้ม",
+    "bgCharcoal": "ถ่านยามค่ำ",
+    "bgCustom": "สีที่กำหนดเอง",
+    "evalBasisNote": "ระดับ 1–5 ปรับตามคู่ต่อสู้ ส่วนระดับ 6 เล่น 2 คน และศึกษาเกมเป็นค่าประเมินกลาง",
+    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%",
+    "otherApps": "ดูแอปอื่นของ TaiOne ↗"
   }
 };
 
@@ -8714,7 +9067,9 @@ if (typeof module !== 'undefined' && module.exports) {
       rule: E.RULES.FREE,
       evalStrength: 'deep',
       showForbidden: true,
-      tapConfirm: null
+      tapConfirm: null,
+      bgTheme: 'warm',
+      bgCustom: '#f4f1e8'
     };
     let parsed = null;
     try {
@@ -8735,7 +9090,9 @@ if (typeof module !== 'undefined' && module.exports) {
         evalStrength: (parsed.evalStrength === 'fast' || parsed.evalStrength === 'deep' || parsed.evalStrength === 'ultra')
           ? parsed.evalStrength : defaults.evalStrength,
         showForbidden: typeof parsed.showForbidden === 'boolean' ? parsed.showForbidden : defaults.showForbidden,
-        tapConfirm: typeof parsed.tapConfirm === 'boolean' ? parsed.tapConfirm : null
+        tapConfirm: typeof parsed.tapConfirm === 'boolean' ? parsed.tapConfirm : null,
+        bgTheme: ['warm','parchment','sage','slate','walnut','charcoal','custom'].includes(parsed.bgTheme) ? parsed.bgTheme : 'warm',
+        bgCustom: (typeof parsed.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(parsed.bgCustom)) ? parsed.bgCustom : '#f4f1e8'
       };
     }
     // Migrate legacy individual keys safely if present
@@ -8908,6 +9265,92 @@ if (typeof module !== 'undefined' && module.exports) {
       pendingTap = null;
       savePrefs({ tapConfirm: tapConfirmChoice });
       renderBoard();
+    };
+  }
+
+  // R163 eye-care background presets & WCAG luminance derivation
+  let bgTheme = prefs.bgTheme || 'warm';
+  let bgCustom = prefs.bgCustom || '#f4f1e8';
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', btn: '#e7e2d5', btnHover: '#dfd9ca', btnActive: '#dcd5c4', ink: '#2c2a26', muted: '#5f584e', line: '#d6cfc0', accent: '#38574a', accentHover: '#2f4b3f', accentInk: '#ffffff', danger: '#a53d33', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', btn: '#d5cebe', btnHover: '#ccc4b2', btnActive: '#cac1af', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentHover: '#283f35', accentInk: '#ffffff', danger: '#9b2c23', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', btn: '#c8d6c9', btnHover: '#bdd0bf', btnActive: '#bacbbb', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentHover: '#214130', accentInk: '#ffffff', danger: '#9b2c23', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', btn: '#c8d2dc', btnHover: '#bcc8d4', btnActive: '#bac6d2', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentHover: '#213e57', accentInk: '#ffffff', danger: '#9b2c23', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', btn: '#3a332b', btnHover: '#453d34', btnActive: '#463e34', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentHover: '#6a937a', accentInk: '#141c17', danger: '#e06c62', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', btn: '#2a312e', btnHover: '#333b38', btnActive: '#343d39', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentHover: '#669f82', accentInk: '#111814', danger: '#e06c62', dark: true }
+  };
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      btn: sh(dark ? 26 : -14),
+      btnHover: sh(dark ? 34 : -22),
+      btnActive: sh(dark ? 38 : -26),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentHover: dark ? '#679f82' : '#233f32',
+      accentInk: dark ? '#101814' : '#ffffff',
+      danger: dark ? '#e06c62' : '#a53d33',
+      dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-hover', p.btnHover);
+    rs.setProperty('--btn-active', p.btnActive);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-hover', p.accentHover);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--danger', p.danger);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    const picker = el('bgColorPicker');
+    if (picker) picker.value = key === 'custom' ? p.bg : (BG_PRESETS[key]?.bg || '#f4f1e8');
+    document.querySelectorAll('.bg-swatch').forEach(btn => {
+      btn.setAttribute('aria-checked', String(btn.dataset.bgTheme === key));
+    });
+  }
+  applyBgTheme(bgTheme, bgCustom);
+  document.querySelectorAll('.bg-swatch').forEach(btn => {
+    btn.onclick = () => {
+      bgTheme = btn.dataset.bgTheme || 'warm';
+      applyBgTheme(bgTheme, bgCustom);
+      savePrefs({ bgTheme });
+    };
+  });
+  if (el('bgColorPicker')) {
+    el('bgColorPicker').oninput = ev => {
+      bgCustom = ev.target.value;
+      bgTheme = 'custom';
+      applyBgTheme(bgTheme, bgCustom);
+      savePrefs({ bgTheme, bgCustom });
     };
   }
 
@@ -9197,8 +9640,25 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     svg.appendChild(hitGroup);
 
-    // Move Evaluation circular badges (top 3) — clicking a badge plays that move!
-    if (evalOn && state.status === 'playing' && evalResults.length > 0 && canUseEval()) {
+    // Zero-shift evalBar & Move Evaluation circular badges (top 3) — clicking a badge plays that move!
+    const evalBar = el('evalBar');
+    const evalBarFill = el('evalBarFill');
+    const guessHide = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (evalBar && evalBarFill) {
+      if (!(evalOn && state.status === 'playing' && evalResults.length > 0 && canUseEval() && !guessHide)) {
+        evalBar.hidden = true;
+      } else {
+        const best = evalResults[0];
+        const rawPct = best.forcedWin ? 98 : best.winPct;
+        const blackPct = Math.max(2, Math.min(98, state.turn === E.BLACK ? rawPct : 100 - rawPct));
+        const isDesktop = window.matchMedia && window.matchMedia('(min-width: 720px) and (orientation: landscape)').matches;
+        evalBarFill.style.width = isDesktop ? '100%' : blackPct + '%';
+        evalBarFill.style.height = isDesktop ? blackPct + '%' : '100%';
+        evalBar.title = `${tr('evalBarLabel')}: ${tr('black')} ${Math.round(blackPct)}%`;
+        evalBar.hidden = false;
+      }
+    }
+    if (evalOn && state.status === 'playing' && evalResults.length > 0 && canUseEval() && !guessHide) {
       const eg = svgEl('g', { 'data-share-omit': '1' });
       evalResults.forEach((ev, idx) => {
         if (state.board[ev.r * E.SIZE + ev.c] !== E.EMPTY) return;
@@ -9405,7 +9865,8 @@ if (typeof module !== 'undefined' && module.exports) {
   function scheduleEval() {
     cancelEval();
     evalResults = [];
-    if (!(evalOn && state.status === 'playing' && !aiThinking && canUseEval())) return;
+    const guessHideEval = mode === 'study' && studyGuess && studyPly < studyStates.length - 1;
+    if (!(evalOn && state.status === 'playing' && !aiThinking && canUseEval() && !guessHideEval)) return;
     evalThinking = true;
     const myToken = evalToken;
     const expectedKey = E.positionKey(state);
@@ -9943,7 +10404,22 @@ if (typeof module !== 'undefined' && module.exports) {
     renderAll();
   };
   el('setupShareBtn').onclick = () => openShareDialog();
-  el('setupClearBtn').onclick = () => {
+  let setupClearConfirmUntil = 0;
+  let setupClearConfirmTimer = null;
+  el('setupClearBtn').onclick = ev => {
+    const hasStones = setupBoard.some(v => v !== E.EMPTY);
+    const btn = ev.currentTarget;
+    if (hasStones && Date.now() > setupClearConfirmUntil) {
+      setupClearConfirmUntil = Date.now() + 3000;
+      btn.classList.add('confirm-pending');
+      showToast(tr('setupClear'), { warn: true, anchor: btn });
+      if (setupClearConfirmTimer) clearTimeout(setupClearConfirmTimer);
+      setupClearConfirmTimer = setTimeout(() => { setupClearConfirmUntil = 0; btn.classList.remove('confirm-pending'); }, 3000);
+      return;
+    }
+    setupClearConfirmUntil = 0;
+    btn.classList.remove('confirm-pending');
+    if (setupClearConfirmTimer) { clearTimeout(setupClearConfirmTimer); setupClearConfirmTimer = null; }
     setupBoard = new Uint8Array(E.CELLS);
     state = E.loadCustomPosition(setupBoard, setupTurn, setupRule);
     renderAll();
@@ -10549,6 +11025,13 @@ if (typeof module !== 'undefined' && module.exports) {
     if (mode === 'study') renderStudyBar();
     else if (mode === 'setup') updateSetupUI();
     else renderMoveLog();
+    const swatchNames = { warm: 'bgWarm', parchment: 'bgParchment', sage: 'bgSage', slate: 'bgSlate', walnut: 'bgWalnut', charcoal: 'bgCharcoal' };
+    document.querySelectorAll('.bg-swatch').forEach(btn => {
+      const lbl = t[swatchNames[btn.dataset.bgTheme]];
+      if (lbl) { btn.title = lbl; btn.setAttribute('aria-label', lbl); }
+    });
+    if (el('bgColorPicker')) el('bgColorPicker').setAttribute('aria-label', t.bgCustom || t.bgThemeLabel);
+    if (el('evalBar')) el('evalBar').setAttribute('aria-label', t.evalBarLabel || t.evaluate);
     if (studyDialog.open) renderStudyLibrary();
     if (evalOn) renderBoard();
   }

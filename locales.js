@@ -190,7 +190,18 @@ const messages = {
     "evalThinking": "Evaluating…",
     "youTag": "You",
     "tapConfirmLabel": "Tap twice to confirm move",
-    "tapConfirmHint": "Tap once to preview, tap again to place"
+    "tapConfirmHint": "Tap once to preview, tap again to place",
+    "bgThemeLabel": "Page background",
+    "bgWarm": "Warm ivory",
+    "bgParchment": "Parchment",
+    "bgSage": "Sage green",
+    "bgSlate": "Mist blue",
+    "bgWalnut": "Study dark wood",
+    "bgCharcoal": "Midnight charcoal",
+    "bgCustom": "Custom color",
+    "evalBasisNote": "Win% reflects opponent difficulty on Lv.1–5; Lv.6, two-player, and study use objective engine win%.",
+    "evalBarLabel": "Red win rate {pct}%",
+    "otherApps": "View more apps by TaiOne ↗"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -381,7 +392,18 @@ const messages = {
     "evalThinking": "評估中…",
     "youTag": "你",
     "tapConfirmLabel": "點選確認落子",
-    "tapConfirmHint": "點一下預覽落點，再點同格確認落子"
+    "tapConfirmHint": "點一下預覽落點，再點同格確認落子",
+    "bgThemeLabel": "護眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "護眼羊皮紙",
+    "bgSage": "護眼豆沙綠",
+    "bgSlate": "霧藍冷灰",
+    "bgWalnut": "書房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自訂顏色",
+    "evalBasisNote": "單人 Lv.1–5 評估勝率會依對手難度換算；Lv.6、雙人與打譜顯示客觀引擎勝率。",
+    "evalBarLabel": "紅方勝率 {pct}%",
+    "otherApps": "查看 TaiOne 的其他應用程式 ↗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -572,7 +594,18 @@ const messages = {
     "evalThinking": "评估中…",
     "youTag": "你",
     "tapConfirmLabel": "点选确认落子",
-    "tapConfirmHint": "点一下预览落点，再点同格确认落子"
+    "tapConfirmHint": "点一下预览落点，再点同格确认落子",
+    "bgThemeLabel": "护眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "护眼羊皮纸",
+    "bgSage": "护眼豆沙绿",
+    "bgSlate": "雾蓝冷灰",
+    "bgWalnut": "书房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自定义颜色",
+    "evalBasisNote": "单人 Lv.1–5 评估胜率会按对手难度换算；Lv.6、双人与打谱显示客观引擎胜率。",
+    "evalBarLabel": "红方胜率 {pct}%",
+    "otherApps": "查看 TaiOne 的其他应用 ↗"
   },
   "ja": {
     "name": "日本語",
@@ -763,7 +796,18 @@ const messages = {
     "evalThinking": "評価中…",
     "youTag": "あなた",
     "tapConfirmLabel": "2回タップで着手確定",
-    "tapConfirmHint": "1回目でプレビュー、同じ交点を再タップで確定"
+    "tapConfirmHint": "1回目でプレビュー、同じ交点を再タップで確定",
+    "bgThemeLabel": "背景テーマ",
+    "bgWarm": "ウォームアイボリー",
+    "bgParchment": "パーチメント",
+    "bgSage": "セージグリーン",
+    "bgSlate": "ミストブルー",
+    "bgWalnut": "書斎ダークウッド",
+    "bgCharcoal": "ミッドナイト墨",
+    "bgCustom": "カスタム色",
+    "evalBasisNote": "Lv.1–5の勝率は相手の強さを反映し、Lv.6・対人・棋譜研究は客観評価です。",
+    "evalBarLabel": "紅の勝率 {pct}%",
+    "otherApps": "TaiOne の他のアプリを見る ↗"
   },
   "ko": {
     "name": "한국어",
@@ -954,7 +998,18 @@ const messages = {
     "evalThinking": "평가 중…",
     "youTag": "나",
     "tapConfirmLabel": "두 번 탭하여 착수 확인",
-    "tapConfirmHint": "한 번 탭해 미리 보고, 같은 자리를 다시 탭해 착수"
+    "tapConfirmHint": "한 번 탭해 미리 보고, 같은 자리를 다시 탭해 착수",
+    "bgThemeLabel": "배경 색상",
+    "bgWarm": "따뜻한 아이보리",
+    "bgParchment": "양피지",
+    "bgSage": "세이지 그린",
+    "bgSlate": "미스트 블루",
+    "bgWalnut": "다크 우드",
+    "bgCharcoal": "미드나잇 차콜",
+    "bgCustom": "사용자 지정 색",
+    "evalBasisNote": "Lv.1–5 승률은 상대 난이도를 반영하며 Lv.6·대인전·복기는 객관적 엔진 승률입니다.",
+    "evalBarLabel": "홍 승률 {pct}%",
+    "otherApps": "TaiOne의 다른 앱 보기 ↗"
   },
   "es": {
     "name": "Español",
@@ -1145,7 +1200,18 @@ const messages = {
     "evalThinking": "Evaluando…",
     "youTag": "Tú",
     "tapConfirmLabel": "Tocar dos veces para confirmar",
-    "tapConfirmHint": "Toca una vez para previsualizar y otra para colocar"
+    "tapConfirmHint": "Toca una vez para previsualizar y otra para colocar",
+    "bgThemeLabel": "Fondo de página",
+    "bgWarm": "Marfil cálido",
+    "bgParchment": "Pergamino",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Azul bruma",
+    "bgWalnut": "Madera oscura",
+    "bgCharcoal": "Carbón nocturno",
+    "bgCustom": "Color personalizado",
+    "evalBasisNote": "En Nv.1–5 el % refleja la fuerza rival; en Nv.6, 2 jugadores y estudio es objetivo.",
+    "evalBarLabel": "Victoria de Rojas {pct}%",
+    "otherApps": "Ver más apps de TaiOne ↗"
   },
   "pt": {
     "name": "Português",
@@ -1336,7 +1402,18 @@ const messages = {
     "evalThinking": "Avaliando…",
     "youTag": "Você",
     "tapConfirmLabel": "Tocar duas vezes para confirmar",
-    "tapConfirmHint": "Toque uma vez para pré-visualizar e outra para jogar"
+    "tapConfirmHint": "Toque uma vez para pré-visualizar e outra para jogar",
+    "bgThemeLabel": "Fundo da página",
+    "bgWarm": "Marfim quente",
+    "bgParchment": "Pergaminho",
+    "bgSage": "Verde sálvia",
+    "bgSlate": "Azul névoa",
+    "bgWalnut": "Madeira escura",
+    "bgCharcoal": "Carvão noturno",
+    "bgCustom": "Cor personalizada",
+    "evalBasisNote": "No Nv.1–5 a taxa reflete o nível rival; no Nv.6, 2 jogadores e estudo é objetiva.",
+    "evalBarLabel": "Vitória das Vermelhas {pct}%",
+    "otherApps": "Ver mais apps de TaiOne ↗"
   },
   "fr": {
     "name": "Français",
@@ -1527,7 +1604,18 @@ const messages = {
     "evalThinking": "Évaluation…",
     "youTag": "Vous",
     "tapConfirmLabel": "Appuyer deux fois pour confirmer",
-    "tapConfirmHint": "Un appui pour prévisualiser, un second pour poser"
+    "tapConfirmHint": "Un appui pour prévisualiser, un second pour poser",
+    "bgThemeLabel": "Fond de page",
+    "bgWarm": "Ivoire chaud",
+    "bgParchment": "Parchemin",
+    "bgSage": "Vert sauge",
+    "bgSlate": "Bleu brume",
+    "bgWalnut": "Bois sombre",
+    "bgCharcoal": "Charbon nocturne",
+    "bgCustom": "Couleur personnalisée",
+    "evalBasisNote": "Niv.1–5 reflète la force adverse ; Niv.6, 2 joueurs et étude sont objectifs.",
+    "evalBarLabel": "Victoire des Rouges {pct}%",
+    "otherApps": "Voir d’autres apps de TaiOne ↗"
   },
   "de": {
     "name": "Deutsch",
@@ -1718,7 +1806,18 @@ const messages = {
     "evalThinking": "Bewerte…",
     "youTag": "Du",
     "tapConfirmLabel": "Zweimal tippen zum Bestätigen",
-    "tapConfirmHint": "Einmal für Vorschau, erneut tippen zum Setzen"
+    "tapConfirmHint": "Einmal für Vorschau, erneut tippen zum Setzen",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgWarm": "Warmes Elfenbein",
+    "bgParchment": "Pergament",
+    "bgSage": "Salbeigrün",
+    "bgSlate": "Nebelblau",
+    "bgWalnut": "Dunkles Holz",
+    "bgCharcoal": "Mitternachtskohle",
+    "bgCustom": "Eigene Farbe",
+    "evalBasisNote": "Stufe 1–5 berücksichtigt die Gegnerstärke; Stufe 6, 2 Spieler & Studium sind objektiv.",
+    "evalBarLabel": "Rot-Siegquote {pct}%",
+    "otherApps": "Weitere Apps von TaiOne ↗"
   },
   "it": {
     "name": "Italiano",
@@ -1909,7 +2008,18 @@ const messages = {
     "evalThinking": "Valutazione…",
     "youTag": "Tu",
     "tapConfirmLabel": "Tocca due volte per confermare",
-    "tapConfirmHint": "Un tocco per l’anteprima, un secondo per giocare"
+    "tapConfirmHint": "Un tocco per l’anteprima, un secondo per giocare",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgWarm": "Avorio caldo",
+    "bgParchment": "Pergamena",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Blu nebbia",
+    "bgWalnut": "Legno scuro",
+    "bgCharcoal": "Carbone notturno",
+    "bgCustom": "Colore personalizzato",
+    "evalBasisNote": "Lv.1–5 riflette la forza avversaria; Lv.6, 2 giocatori e studio sono oggettivi.",
+    "evalBarLabel": "Vittoria Rossi {pct}%",
+    "otherApps": "Altre app di TaiOne ↗"
   },
   "ru": {
     "name": "Русский",
@@ -2100,7 +2210,18 @@ const messages = {
     "evalThinking": "Оценка…",
     "youTag": "Вы",
     "tapConfirmLabel": "Двойное нажатие для хода",
-    "tapConfirmHint": "Первое нажатие — предпросмотр, второе — ход"
+    "tapConfirmHint": "Первое нажатие — предпросмотр, второе — ход",
+    "bgThemeLabel": "Фон страницы",
+    "bgWarm": "Тёплый кремовый",
+    "bgParchment": "Пергамент",
+    "bgSage": "Шалфейный",
+    "bgSlate": "Дымчато-синий",
+    "bgWalnut": "Тёмное дерево",
+    "bgCharcoal": "Ночной уголь",
+    "bgCustom": "Свой цвет",
+    "evalBasisNote": "На ур. 1–5 учитывается сила соперника; ур. 6, 2 игрока и разбор объективны.",
+    "evalBarLabel": "Шанс Красных {pct}%",
+    "otherApps": "Другие приложения TaiOne ↗"
   },
   "tr": {
     "name": "Türkçe",
@@ -2291,7 +2412,18 @@ const messages = {
     "evalThinking": "Değerlendiriliyor…",
     "youTag": "Sen",
     "tapConfirmLabel": "Hamle için iki kez dokun",
-    "tapConfirmHint": "Önizleme için bir kez, yerleştirmek için tekrar dokun"
+    "tapConfirmHint": "Önizleme için bir kez, yerleştirmek için tekrar dokun",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgWarm": "Sıcak fildişi",
+    "bgParchment": "Parşömen",
+    "bgSage": "Adaçayı yeşili",
+    "bgSlate": "Sis mavisi",
+    "bgWalnut": "Koyu ahşap",
+    "bgCharcoal": "Gece kömürü",
+    "bgCustom": "Özel renk",
+    "evalBasisNote": "Sv.1–5 rakip gücünü yansıtır; Sv.6, 2 oyuncu ve analiz nesnel oran gösterir.",
+    "evalBarLabel": "Kırmızı kazanma {pct}%",
+    "otherApps": "TaiOne’un diğer uygulamaları ↗"
   },
   "ar": {
     "name": "العربية",
@@ -2482,7 +2614,18 @@ const messages = {
     "evalThinking": "جارٍ التقييم…",
     "youTag": "أنت",
     "tapConfirmLabel": "انقر مرتين لتأكيد النقلة",
-    "tapConfirmHint": "نقرة للمعاينة، ونقرة ثانية لوضع الحجر"
+    "tapConfirmHint": "نقرة للمعاينة، ونقرة ثانية لوضع الحجر",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgWarm": "عاجي دافئ",
+    "bgParchment": "رق قديم",
+    "bgSage": "أخضر مريمي",
+    "bgSlate": "أزرق ضبابي",
+    "bgWalnut": "خشب داكن",
+    "bgCharcoal": "فحمي ليلي",
+    "bgCustom": "لون مخصص",
+    "evalBasisNote": "المستويات 1–5 تعكس قوة الخصم؛ المستوى 6 واللعب الثنائي والدراسة تقييم موضوعي.",
+    "evalBarLabel": "احتمال فوز الأحمر {pct}%",
+    "otherApps": "تطبيقات أخرى من TaiOne ↗"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2673,7 +2816,18 @@ const messages = {
     "evalThinking": "मूल्यांकन हो रहा है…",
     "youTag": "आप",
     "tapConfirmLabel": "चाल की पुष्टि के लिए दो बार टैप करें",
-    "tapConfirmHint": "पूर्वावलोकन के लिए एक बार, रखने के लिए फिर टैप करें"
+    "tapConfirmHint": "पूर्वावलोकन के लिए एक बार, रखने के लिए फिर टैप करें",
+    "bgThemeLabel": "पृष्ठ पृष्ठभूमि",
+    "bgWarm": "हल्का आइवरी",
+    "bgParchment": "पार्चमेंट",
+    "bgSage": "सेज हरा",
+    "bgSlate": "धुंधला नीला",
+    "bgWalnut": "गहरी लकड़ी",
+    "bgCharcoal": "रात्रि चारकोल",
+    "bgCustom": "कस्टम रंग",
+    "evalBasisNote": "स्तर 1–5 प्रतिद्वंद्वी क्षमता दिखाता है; स्तर 6, 2-खिलाड़ी और अध्ययन निष्पक्ष हैं।",
+    "evalBarLabel": "लाल जीत दर {pct}%",
+    "otherApps": "TaiOne के अन्य ऐप देखें ↗"
   },
   "bn": {
     "name": "বাংলা",
@@ -2864,7 +3018,18 @@ const messages = {
     "evalThinking": "মূল্যায়ন চলছে…",
     "youTag": "আপনি",
     "tapConfirmLabel": "চাল নিশ্চিত করতে দুইবার ট্যাপ করুন",
-    "tapConfirmHint": "প্রিভিউ দেখতে একবার, বসাতে আবার ট্যাপ করুন"
+    "tapConfirmHint": "প্রিভিউ দেখতে একবার, বসাতে আবার ট্যাপ করুন",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgWarm": "উষ্ণ আইভরি",
+    "bgParchment": "পার্চমেন্ট",
+    "bgSage": "সেজ সবুজ",
+    "bgSlate": "কুয়াশা নীল",
+    "bgWalnut": "গাঢ় কাঠ",
+    "bgCharcoal": "রাতের চারকোল",
+    "bgCustom": "কাস্টম রঙ",
+    "evalBasisNote": "স্তর ১–৫ প্রতিপক্ষের মান দেখায়; স্তর ৬, ২-খেলোয়াড় ও অধ্যয়ন নিরপেক্ষ।",
+    "evalBarLabel": "লাল জয়ের হার {pct}%",
+    "otherApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3055,7 +3220,18 @@ const messages = {
     "evalThinking": "Mengevaluasi…",
     "youTag": "Anda",
     "tapConfirmLabel": "Ketuk dua kali untuk konfirmasi",
-    "tapConfirmHint": "Ketuk sekali untuk pratinjau, ketuk lagi untuk meletakkan"
+    "tapConfirmHint": "Ketuk sekali untuk pratinjau, ketuk lagi untuk meletakkan",
+    "bgThemeLabel": "Latar halaman",
+    "bgWarm": "Gading hangat",
+    "bgParchment": "Perkamen",
+    "bgSage": "Hijau sage",
+    "bgSlate": "Biru kabut",
+    "bgWalnut": "Kayu gelap",
+    "bgCharcoal": "Arang malam",
+    "bgCustom": "Warna kustom",
+    "evalBasisNote": "Lv.1–5 menyesuaikan kekuatan lawan; Lv.6, 2 pemain & studi bersifat objektif.",
+    "evalBarLabel": "Peluang menang Merah {pct}%",
+    "otherApps": "Lihat aplikasi lain oleh TaiOne ↗"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3246,7 +3422,18 @@ const messages = {
     "evalThinking": "Đang đánh giá…",
     "youTag": "Bạn",
     "tapConfirmLabel": "Chạm hai lần để xác nhận nước đi",
-    "tapConfirmHint": "Chạm một lần để xem trước, chạm lại để đặt quân"
+    "tapConfirmHint": "Chạm một lần để xem trước, chạm lại để đặt quân",
+    "bgThemeLabel": "Nền trang",
+    "bgWarm": "Trắng ngà ấm",
+    "bgParchment": "Giấy da",
+    "bgSage": "Xanh xô thơm",
+    "bgSlate": "Xanh sương",
+    "bgWalnut": "Gỗ tối",
+    "bgCharcoal": "Than đêm",
+    "bgCustom": "Màu tùy chỉnh",
+    "evalBasisNote": "Cấp 1–5 tính theo sức đối thủ; Cấp 6, 2 người và xem ván là đánh giá khách quan.",
+    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%",
+    "otherApps": "Xem thêm ứng dụng của TaiOne ↗"
   },
   "th": {
     "name": "ไทย",
@@ -3437,7 +3624,18 @@ const messages = {
     "evalThinking": "กำลังประเมิน…",
     "youTag": "คุณ",
     "tapConfirmLabel": "แตะสองครั้งเพื่อยืนยันตาเดิน",
-    "tapConfirmHint": "แตะครั้งแรกรับชมตัวอย่าง แตะซ้ำเพื่อวางหมาก"
+    "tapConfirmHint": "แตะครั้งแรกรับชมตัวอย่าง แตะซ้ำเพื่อวางหมาก",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgWarm": "งาช้างอุ่น",
+    "bgParchment": "กระดาษเก่า",
+    "bgSage": "เขียวเสจ",
+    "bgSlate": "ฟ้าหมอก",
+    "bgWalnut": "ไม้เข้ม",
+    "bgCharcoal": "ถ่านยามค่ำ",
+    "bgCustom": "สีที่กำหนดเอง",
+    "evalBasisNote": "ระดับ 1–5 ปรับตามคู่ต่อสู้ ส่วนระดับ 6 เล่น 2 คน และศึกษาเกมเป็นค่าประเมินกลาง",
+    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%",
+    "otherApps": "ดูแอปอื่นของ TaiOne ↗"
   }
 };
 
