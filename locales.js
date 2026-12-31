@@ -201,7 +201,8 @@ const messages = {
     "bgCustom": "Custom color",
     "evalBasisNote": "Win% reflects opponent difficulty on Lv.1–5; Lv.6, two-player, and study use objective engine win%.",
     "evalBarLabel": "Red win rate {pct}%",
-    "otherApps": "View more apps by TaiOne ↗"
+    "otherApps": "View more apps by TaiOne ↗",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -403,7 +404,8 @@ const messages = {
     "bgCustom": "自訂顏色",
     "evalBasisNote": "單人 Lv.1–5 評估勝率會依對手難度換算；Lv.6、雙人與打譜顯示客觀引擎勝率。",
     "evalBarLabel": "紅方勝率 {pct}%",
-    "otherApps": "查看 TaiOne 的其他應用程式 ↗"
+    "otherApps": "查看 TaiOne 的其他應用程式 ↗",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -605,7 +607,8 @@ const messages = {
     "bgCustom": "自定义颜色",
     "evalBasisNote": "单人 Lv.1–5 评估胜率会按对手难度换算；Lv.6、双人与打谱显示客观引擎胜率。",
     "evalBarLabel": "红方胜率 {pct}%",
-    "otherApps": "查看 TaiOne 的其他应用 ↗"
+    "otherApps": "查看 TaiOne 的其他应用 ↗",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "name": "日本語",
@@ -807,7 +810,8 @@ const messages = {
     "bgCustom": "カスタム色",
     "evalBasisNote": "Lv.1–5の勝率は相手の強さを反映し、Lv.6・対人・棋譜研究は客観評価です。",
     "evalBarLabel": "紅の勝率 {pct}%",
-    "otherApps": "TaiOne の他のアプリを見る ↗"
+    "otherApps": "TaiOne の他のアプリを見る ↗",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "name": "한국어",
@@ -1009,7 +1013,8 @@ const messages = {
     "bgCustom": "사용자 지정 색",
     "evalBasisNote": "Lv.1–5 승률은 상대 난이도를 반영하며 Lv.6·대인전·복기는 객관적 엔진 승률입니다.",
     "evalBarLabel": "홍 승률 {pct}%",
-    "otherApps": "TaiOne의 다른 앱 보기 ↗"
+    "otherApps": "TaiOne의 다른 앱 보기 ↗",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "name": "Español",
@@ -1211,7 +1216,8 @@ const messages = {
     "bgCustom": "Color personalizado",
     "evalBasisNote": "En Nv.1–5 el % refleja la fuerza rival; en Nv.6, 2 jugadores y estudio es objetivo.",
     "evalBarLabel": "Victoria de Rojas {pct}%",
-    "otherApps": "Ver más apps de TaiOne ↗"
+    "otherApps": "Ver más apps de TaiOne ↗",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "name": "Português",
@@ -1413,7 +1419,8 @@ const messages = {
     "bgCustom": "Cor personalizada",
     "evalBasisNote": "No Nv.1–5 a taxa reflete o nível rival; no Nv.6, 2 jogadores e estudo é objetiva.",
     "evalBarLabel": "Vitória das Vermelhas {pct}%",
-    "otherApps": "Ver mais apps de TaiOne ↗"
+    "otherApps": "Ver mais apps de TaiOne ↗",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "name": "Français",
@@ -1615,7 +1622,8 @@ const messages = {
     "bgCustom": "Couleur personnalisée",
     "evalBasisNote": "Niv.1–5 reflète la force adverse ; Niv.6, 2 joueurs et étude sont objectifs.",
     "evalBarLabel": "Victoire des Rouges {pct}%",
-    "otherApps": "Voir d’autres apps de TaiOne ↗"
+    "otherApps": "Voir d’autres apps de TaiOne ↗",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "name": "Deutsch",
@@ -1817,7 +1825,8 @@ const messages = {
     "bgCustom": "Eigene Farbe",
     "evalBasisNote": "Stufe 1–5 berücksichtigt die Gegnerstärke; Stufe 6, 2 Spieler & Studium sind objektiv.",
     "evalBarLabel": "Rot-Siegquote {pct}%",
-    "otherApps": "Weitere Apps von TaiOne ↗"
+    "otherApps": "Weitere Apps von TaiOne ↗",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "name": "Italiano",
@@ -2019,7 +2028,8 @@ const messages = {
     "bgCustom": "Colore personalizzato",
     "evalBasisNote": "Lv.1–5 riflette la forza avversaria; Lv.6, 2 giocatori e studio sono oggettivi.",
     "evalBarLabel": "Vittoria Rossi {pct}%",
-    "otherApps": "Altre app di TaiOne ↗"
+    "otherApps": "Altre app di TaiOne ↗",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "name": "Русский",
@@ -2221,7 +2231,8 @@ const messages = {
     "bgCustom": "Свой цвет",
     "evalBasisNote": "На ур. 1–5 учитывается сила соперника; ур. 6, 2 игрока и разбор объективны.",
     "evalBarLabel": "Шанс Красных {pct}%",
-    "otherApps": "Другие приложения TaiOne ↗"
+    "otherApps": "Другие приложения TaiOne ↗",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "name": "Türkçe",
@@ -2423,7 +2434,8 @@ const messages = {
     "bgCustom": "Özel renk",
     "evalBasisNote": "Sv.1–5 rakip gücünü yansıtır; Sv.6, 2 oyuncu ve analiz nesnel oran gösterir.",
     "evalBarLabel": "Kırmızı kazanma {pct}%",
-    "otherApps": "TaiOne’un diğer uygulamaları ↗"
+    "otherApps": "TaiOne’un diğer uygulamaları ↗",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "name": "العربية",
@@ -2625,7 +2637,8 @@ const messages = {
     "bgCustom": "لون مخصص",
     "evalBasisNote": "المستويات 1–5 تعكس قوة الخصم؛ المستوى 6 واللعب الثنائي والدراسة تقييم موضوعي.",
     "evalBarLabel": "احتمال فوز الأحمر {pct}%",
-    "otherApps": "تطبيقات أخرى من TaiOne ↗"
+    "otherApps": "تطبيقات أخرى من TaiOne ↗",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2827,7 +2840,8 @@ const messages = {
     "bgCustom": "कस्टम रंग",
     "evalBasisNote": "स्तर 1–5 प्रतिद्वंद्वी क्षमता दिखाता है; स्तर 6, 2-खिलाड़ी और अध्ययन निष्पक्ष हैं।",
     "evalBarLabel": "लाल जीत दर {pct}%",
-    "otherApps": "TaiOne के अन्य ऐप देखें ↗"
+    "otherApps": "TaiOne के अन्य ऐप देखें ↗",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "name": "বাংলা",
@@ -3029,7 +3043,8 @@ const messages = {
     "bgCustom": "কাস্টম রঙ",
     "evalBasisNote": "স্তর ১–৫ প্রতিপক্ষের মান দেখায়; স্তর ৬, ২-খেলোয়াড় ও অধ্যয়ন নিরপেক্ষ।",
     "evalBarLabel": "লাল জয়ের হার {pct}%",
-    "otherApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗"
+    "otherApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3231,7 +3246,8 @@ const messages = {
     "bgCustom": "Warna kustom",
     "evalBasisNote": "Lv.1–5 menyesuaikan kekuatan lawan; Lv.6, 2 pemain & studi bersifat objektif.",
     "evalBarLabel": "Peluang menang Merah {pct}%",
-    "otherApps": "Lihat aplikasi lain oleh TaiOne ↗"
+    "otherApps": "Lihat aplikasi lain oleh TaiOne ↗",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3433,7 +3449,8 @@ const messages = {
     "bgCustom": "Màu tùy chỉnh",
     "evalBasisNote": "Cấp 1–5 tính theo sức đối thủ; Cấp 6, 2 người và xem ván là đánh giá khách quan.",
     "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%",
-    "otherApps": "Xem thêm ứng dụng của TaiOne ↗"
+    "otherApps": "Xem thêm ứng dụng của TaiOne ↗",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "name": "ไทย",
@@ -3635,7 +3652,8 @@ const messages = {
     "bgCustom": "สีที่กำหนดเอง",
     "evalBasisNote": "ระดับ 1–5 ปรับตามคู่ต่อสู้ ส่วนระดับ 6 เล่น 2 คน และศึกษาเกมเป็นค่าประเมินกลาง",
     "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%",
-    "otherApps": "ดูแอปอื่นของ TaiOne ↗"
+    "otherApps": "ดูแอปอื่นของ TaiOne ↗",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
